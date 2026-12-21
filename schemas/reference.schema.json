@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "resource_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Resource Id",
+      "type": "string"
+    },
+    "digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Digest",
+      "type": "string"
+    },
+    "block_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Block Id"
+    },
+    "row_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Row Id"
+    },
+    "column_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Column Id"
+    },
+    "kind": {
+      "default": "resource",
+      "enum": [
+        "resource",
+        "block",
+        "row",
+        "schema",
+        "query"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    }
+  },
+  "required": [
+    "resource_id",
+    "digest",
+    "label"
+  ],
+  "title": "Reference",
+  "type": "object"
+}

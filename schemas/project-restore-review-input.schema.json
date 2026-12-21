@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "parent_path": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Parent Path",
+      "type": "string"
+    },
+    "folder_name": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9가-힣][A-Za-z0-9가-힣._ -]{0,79}$",
+      "title": "Folder Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "parent_path",
+    "folder_name"
+  ],
+  "title": "ProjectRestoreReviewInput",
+  "type": "object"
+}

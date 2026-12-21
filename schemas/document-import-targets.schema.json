@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DocumentImportTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 512,
+          "title": "Title",
+          "type": "string"
+        },
+        "module": {
+          "maxLength": 64,
+          "title": "Module",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "draft",
+            "review",
+            "approved",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 8388608,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "block_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Block Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_id",
+        "title",
+        "module",
+        "status",
+        "sha256",
+        "size_bytes",
+        "block_count"
+      ],
+      "title": "DocumentImportTarget",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "storage_mode": {
+      "const": "local",
+      "title": "Storage Mode",
+      "type": "string"
+    },
+    "targets": {
+      "items": {
+        "$ref": "#/$defs/DocumentImportTarget"
+      },
+      "maxItems": 128,
+      "title": "Targets",
+      "type": "array"
+    },
+    "truncated": {
+      "title": "Truncated",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "project_id",
+    "storage_mode",
+    "targets",
+    "truncated"
+  ],
+  "title": "DocumentImportTargets",
+  "type": "object"
+}

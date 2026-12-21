@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "GitDiffHunk": {
+      "additionalProperties": false,
+      "properties": {
+        "old_start": {
+          "minimum": 0,
+          "title": "Old Start",
+          "type": "integer"
+        },
+        "old_count": {
+          "minimum": 0,
+          "title": "Old Count",
+          "type": "integer"
+        },
+        "new_start": {
+          "minimum": 0,
+          "title": "New Start",
+          "type": "integer"
+        },
+        "new_count": {
+          "minimum": 0,
+          "title": "New Count",
+          "type": "integer"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/GitDiffLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "old_start",
+        "old_count",
+        "new_start",
+        "new_count",
+        "lines"
+      ],
+      "title": "GitDiffHunk",
+      "type": "object"
+    },
+    "GitDiffLine": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "context",
+            "add",
+            "remove"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "old_line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Old Line"
+        },
+        "new_line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "New Line"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "old_line",
+        "new_line",
+        "text"
+      ],
+      "title": "GitDiffLine",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "title": "Path",
+      "type": "string"
+    },
+    "change": {
+      "enum": [
+        "added",
+        "modified",
+        "deleted"
+      ],
+      "title": "Change",
+      "type": "string"
+    },
+    "renamed_from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "커밋 전 문서의 파일명·모듈이 바뀌었으면 비교한 HEAD의 옛 경로입니다. 줄 차이는 옛 파일과 비교합니다.",
+      "title": "Renamed From"
+    },
+    "base_oid": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "비교 기준 커밋입니다. 첫 커밋의 비교는 null입니다.",
+      "title": "Base Oid"
+    },
+    "target_oid": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "비교 대상 커밋입니다. 커밋 전 변경이면 null입니다.",
+      "title": "Target Oid"
+    },
+    "binary": {
+      "description": "줄 단위로 비교하지 않는 미디어·이진 파일입니다.",
+      "title": "Binary",
+      "type": "boolean"
+    },
+    "old_size": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Old Size"
+    },
+    "new_size": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "New Size"
+    },
+    "too_large": {
+      "description": "비교 한도보다 커서 줄 비교를 생략했습니다.",
+      "title": "Too Large",
+      "type": "boolean"
+    },
+    "truncated": {
+      "description": "표시 한도에서 줄 목록을 잘랐습니다.",
+      "title": "Truncated",
+      "type": "boolean"
+    },
+    "hunks": {
+      "items": {
+        "$ref": "#/$defs/GitDiffHunk"
+      },
+      "title": "Hunks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "path",
+    "change",
+    "renamed_from",
+    "base_oid",
+    "target_oid",
+    "binary",
+    "old_size",
+    "new_size",
+    "too_large",
+    "truncated",
+    "hunks"
+  ],
+  "title": "GitFileDiff",
+  "type": "object"
+}

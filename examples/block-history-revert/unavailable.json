@@ -1,0 +1,14 @@
+{
+  "available": false,
+  "project_id": "proj_history_example",
+  "document_id": "doc_history_example",
+  "block_id": "blk_history_example",
+  "reason": "moved_owner",
+  "current_location": {
+    "project_id": "proj_history_example",
+    "document_id": "doc_current_owner",
+    "block_id": "blk_history_example",
+    "title": "현재 블록 소유 문서",
+    "path": "docs/combat/doc_current_owner.md"
+  }
+}

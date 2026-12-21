@@ -1,0 +1,44 @@
+.sheet-export-panel { position: fixed; z-index: 90; top: 20px; right: 20px; bottom: 20px; width: min(600px, calc(100vw - 40px)); padding: 24px; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #d9e2ec; border-radius: 16px; background: #fafcff; color: #2b3b50; box-shadow: 0 16px 70px #22344a30; font-size: 13px; line-height: 1.7; }
+.sheet-export-heading { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.sheet-export-heading p { margin: 0 0 4px; color: #6d7f97; overflow-wrap: anywhere; }
+.sheet-export-heading h2 { margin: 0; color: #263c56; font-size: 23px; letter-spacing: -.04em; }
+.sheet-export-panel button { border: 1px solid #cfdced; border-radius: 7px; padding: 8px 12px; background: white; color: #375d8f; font: inherit; cursor: pointer; }
+.sheet-export-panel button:hover { background: #eef4fd; }
+.sheet-export-panel button:focus-visible { outline: 3px solid #aac7ff; outline-offset: 3px; }
+.sheet-export-panel button:disabled { opacity: .55; cursor: wait; }
+.sheet-export-panel .sheet-export-close { padding: 0 6px; border: 0; background: transparent; font-size: 27px; line-height: 1.3; }
+.sheet-export-intro { margin: 16px 0; color: #667b92; }
+.sheet-export-card { margin: 14px 0; padding: 17px; border: 1px solid #e1e8f3; border-radius: 10px; background: white; }
+.sheet-export-card h3 { margin: 0 0 8px; font-size: 15px; }
+.sheet-export-card p { margin: 8px 0 0; }
+.sheet-export-card ul { margin: 0; padding-left: 18px; color: #61748d; }
+.sheet-export-card li { margin-top: 7px; }
+.sheet-export-panel code { overflow-wrap: anywhere; white-space: pre-wrap; font-size: 12px; }
+.sheet-export-muted { color: #76869b; font-size: 11px; }
+.sheet-export-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+.sheet-export-actions button:first-child { background: #376ae8; border-color: #376ae8; color: white; }
+.sheet-export-actions button:first-child:hover { background: #2859d3; }
+.sheet-export-notice, .sheet-export-error { margin: 12px 0; border-radius: 7px; padding: 10px 12px; }
+.sheet-export-notice { background: #edf4ff; color: #42638c; }
+.sheet-export-error { background: #fff0e7; color: #92583d; }
+.sheet-export-panel footer { border-top: 1px solid #e0e7ef; padding-top: 12px; margin-top: 18px; }
+@media (max-width: 560px) {
+  .sheet-export-panel { top: 8px; right: 8px; bottom: 8px; width: calc(100vw - 16px); padding: 16px; border-radius: 12px; }
+  .sheet-export-card { padding: 13px; }
+  .sheet-export-heading h2 { font-size: 21px; }
+}
+.doc-document-heading:has(> .sheet-export-trigger) { flex-wrap: wrap; }
+.doc-document-heading > .sheet-export-trigger { align-self: center; flex: 0 0 auto; margin-top: 0; white-space: nowrap; }
+@media (max-width: 760px) {
+  .sheet-export-panel { inset: 8px; width: auto; padding: 14px; border-radius: 10px; line-height: 1.5; }
+  .sheet-export-heading { gap: 10px; }
+  .sheet-export-heading > div { min-width: 0; }
+  .sheet-export-heading h2 { font-size: 18px; line-height: 1.35; }
+  .sheet-export-panel button { min-height: 44px; padding: 6px 10px; font-size: 12px; }
+  .sheet-export-panel .sheet-export-close { flex-shrink: 0; min-width: 44px; font-size: 24px; }
+  .sheet-export-intro { margin: 12px 0; }
+  .sheet-export-card { margin: 12px 0; padding: 12px; border-radius: 8px; }
+  .sheet-export-card h3 { font-size: 14px; }
+  .sheet-export-actions { gap: 8px; margin-top: 12px; }
+  .sheet-export-panel footer { margin-top: 14px; }
+}

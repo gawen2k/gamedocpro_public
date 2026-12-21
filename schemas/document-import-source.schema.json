@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DocumentImportIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_utf8",
+            "file_limit",
+            "invalid_metadata",
+            "embedded_id",
+            "unsupported_mode",
+            "target_missing",
+            "identity_conflict",
+            "module_mismatch",
+            "block_set",
+            "duplicate_block",
+            "unissued_block",
+            "reference_missing",
+            "invalid_original",
+            "operation_size",
+            "source_changed"
+          ],
+          "title": "Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "DocumentImportIssue",
+      "type": "object"
+    },
+    "DocumentImportSourcePreview": {
+      "additionalProperties": false,
+      "properties": {
+        "excerpt": {
+          "maxLength": 4096,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "excerpt_truncated": {
+          "title": "Excerpt Truncated",
+          "type": "boolean"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Document Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Title"
+        },
+        "module": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Module"
+        },
+        "metadata_truncated": {
+          "default": false,
+          "title": "Metadata Truncated",
+          "type": "boolean"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "idea",
+                "draft",
+                "review",
+                "approved",
+                "archived"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status"
+        },
+        "block_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Block Count",
+          "type": "integer"
+        },
+        "unsupported_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Unsupported Count",
+          "type": "integer"
+        },
+        "bom": {
+          "title": "Bom",
+          "type": "boolean"
+        },
+        "newline": {
+          "enum": [
+            "lf",
+            "crlf",
+            "mixed",
+            "none"
+          ],
+          "title": "Newline",
+          "type": "string"
+        },
+        "ends_with_newline": {
+          "title": "Ends With Newline",
+          "type": "boolean"
+        },
+        "errors": {
+          "items": {
+            "$ref": "#/$defs/DocumentImportIssue"
+          },
+          "maxItems": 100,
+          "title": "Errors",
+          "type": "array"
+        },
+        "error_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "excerpt",
+        "excerpt_truncated",
+        "document_id",
+        "title",
+        "module",
+        "status",
+        "block_count",
+        "unsupported_count",
+        "bom",
+        "newline",
+        "ends_with_newline",
+        "errors",
+        "error_count"
+      ],
+      "title": "DocumentImportSourcePreview",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^idsource_[a-f0-9]{32}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "storage_mode": {
+      "const": "local",
+      "title": "Storage Mode",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "size_bytes": {
+      "maximum": 8388608,
+      "minimum": 0,
+      "title": "Size Bytes",
+      "type": "integer"
+    },
+    "created_at": {
+      "maxLength": 32,
+      "title": "Created At",
+      "type": "string"
+    },
+    "preview": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DocumentImportSourcePreview"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "storage_mode",
+    "request_id",
+    "sha256",
+    "size_bytes",
+    "created_at"
+  ],
+  "title": "DocumentImportSourceView",
+  "type": "object"
+}

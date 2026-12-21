@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ArchiveFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 17179869184,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            384,
+            420,
+            493
+          ],
+          "title": "Mode",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "size_bytes",
+        "sha256",
+        "mode"
+      ],
+      "title": "ArchiveFile",
+      "type": "object"
+    },
+    "ArchiveGit": {
+      "additionalProperties": false,
+      "properties": {
+        "object_format": {
+          "enum": [
+            "sha1",
+            "sha256"
+          ],
+          "title": "Object Format",
+          "type": "string"
+        },
+        "head": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Head",
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "$ref": "#/$defs/ArchiveRef"
+          },
+          "maxItems": 200000,
+          "title": "Refs",
+          "type": "array"
+        },
+        "object_count": {
+          "maximum": 200000,
+          "minimum": 0,
+          "title": "Object Count",
+          "type": "integer"
+        },
+        "lfs_objects": {
+          "items": {
+            "$ref": "#/$defs/ArchiveLFS"
+          },
+          "maxItems": 200000,
+          "title": "Lfs Objects",
+          "type": "array"
+        },
+        "index_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index Sha256"
+        },
+        "index_size_bytes": {
+          "anyOf": [
+            {
+              "maximum": 17179869184,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index Size Bytes"
+        }
+      },
+      "required": [
+        "object_format",
+        "head",
+        "refs",
+        "object_count",
+        "lfs_objects"
+      ],
+      "title": "ArchiveGit",
+      "type": "object"
+    },
+    "ArchiveLFS": {
+      "additionalProperties": false,
+      "properties": {
+        "oid": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Oid",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 17179869184,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "oid",
+        "size_bytes"
+      ],
+      "title": "ArchiveLFS",
+      "type": "object"
+    },
+    "ArchiveNoop": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "key": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "fingerprint": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "generation": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        },
+        "files": {
+          "additionalProperties": {
+            "type": "null"
+          },
+          "title": "Files",
+          "type": "object"
+        },
+        "expected": {
+          "additionalProperties": {
+            "type": "null"
+          },
+          "title": "Expected",
+          "type": "object"
+        },
+        "saved": {
+          "const": true,
+          "title": "Saved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "operation_id",
+        "request_id",
+        "key",
+        "fingerprint",
+        "message",
+        "generation",
+        "files",
+        "expected",
+        "saved"
+      ],
+      "title": "ArchiveNoop",
+      "type": "object"
+    },
+    "ArchiveRef": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 4096,
+          "minLength": 6,
+          "title": "Name",
+          "type": "string"
+        },
+        "oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Oid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "oid"
+      ],
+      "title": "ArchiveRef",
+      "type": "object"
+    },
+    "ArchiveState": {
+      "additionalProperties": false,
+      "properties": {
+        "format_version": {
+          "const": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "project_id": {
+          "pattern": "^proj_[a-f0-9]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "storage_mode": {
+          "const": "local",
+          "title": "Storage Mode",
+          "type": "string"
+        },
+        "captured_repo": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Captured Repo",
+          "type": "string"
+        },
+        "captured_state": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Captured State",
+          "type": "string"
+        },
+        "logical_repo": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Logical Repo",
+          "type": "string"
+        },
+        "logical_state": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Logical State",
+          "type": "string"
+        },
+        "inventory_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Inventory Digest",
+          "type": "string"
+        },
+        "file_count": {
+          "maximum": 200000,
+          "minimum": 0,
+          "title": "File Count",
+          "type": "integer"
+        },
+        "total_bytes": {
+          "maximum": 34359738368,
+          "minimum": 0,
+          "title": "Total Bytes",
+          "type": "integer"
+        },
+        "journal_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Journal Sha256"
+        },
+        "pending_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Pending Count",
+          "type": "integer"
+        },
+        "saved": {
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "problem": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Problem"
+        },
+        "excluded": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200000,
+          "title": "Excluded",
+          "type": "array"
+        },
+        "noop_receipts": {
+          "items": {
+            "$ref": "#/$defs/ArchiveNoop"
+          },
+          "maxItems": 1024,
+          "title": "Noop Receipts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format_version",
+        "project_id",
+        "storage_mode",
+        "captured_repo",
+        "captured_state",
+        "logical_repo",
+        "logical_state",
+        "inventory_digest",
+        "file_count",
+        "total_bytes",
+        "journal_sha256",
+        "pending_count",
+        "saved",
+        "problem",
+        "excluded",
+        "noop_receipts"
+      ],
+      "title": "ArchiveState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "profile": {
+      "const": "parkd-project-backup-v1",
+      "default": "parkd-project-backup-v1",
+      "title": "Profile",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^proj_[a-f0-9]{32}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "created_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T.*Z$",
+      "title": "Created At",
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/ArchiveFile"
+      },
+      "maxItems": 200000,
+      "title": "Files",
+      "type": "array"
+    },
+    "git": {
+      "$ref": "#/$defs/ArchiveGit"
+    },
+    "state": {
+      "$ref": "#/$defs/ArchiveState"
+    },
+    "omitted": {
+      "default": [
+        "search-cache",
+        "ai-runtime"
+      ],
+      "items": {
+        "enum": [
+          "search-cache",
+          "ai-runtime"
+        ],
+        "type": "string"
+      },
+      "title": "Omitted",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "created_at",
+    "files",
+    "git",
+    "state"
+  ],
+  "title": "ArchiveManifest",
+  "type": "object"
+}

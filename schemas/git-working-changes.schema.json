@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "GitChangeResource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "doc",
+            "sheet",
+            "asset",
+            "view"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title"
+      ],
+      "title": "GitChangeResource",
+      "type": "object"
+    },
+    "GitChangedFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "change": {
+          "description": "기록된 HEAD 대비 변경 종류입니다.",
+          "enum": [
+            "added",
+            "modified",
+            "deleted"
+          ],
+          "title": "Change",
+          "type": "string"
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "저장된 내용의 크기입니다. 삭제면 null입니다.",
+          "title": "Size Bytes"
+        },
+        "operation_ids": {
+          "description": "이 파일을 바꾼 저장 작업(저장 순서)입니다.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Operation Ids",
+          "type": "array"
+        },
+        "linked_paths": {
+          "description": "같은 저장 작업으로 함께 바뀌어 같이 커밋해야 하는 다른 파일입니다.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Linked Paths",
+          "type": "array"
+        },
+        "saved": {
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "same_as_head": {
+          "description": "저장된 내용이 HEAD와 같습니다(예: 지웠다 되살린 파일). 커밋하면 새 기록 없이 목록에서 정리됩니다.",
+          "title": "Same As Head",
+          "type": "boolean"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GitChangeResource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "파일이 속한 자료입니다. 파일명·모듈이 바뀌어 사라진 옛 경로도 같은 문서를 가리킵니다. 확인할 수 없으면 null입니다."
+        },
+        "renamed_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "문서의 파일명·모듈이 바뀐 새 경로이면 HEAD에 있던 옛 경로입니다(ADR 0126). 옛 경로는 deleted로 함께 나옵니다.",
+          "title": "Renamed From"
+        },
+        "restorable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GitRestorable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "커밋 전에 지운 문서·미디어의 원본 파일이면 HEAD 내용으로 되살릴 수 있는 자료입니다(ADR 0120)."
+        },
+        "first_saved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "이 파일을 바꾼 커밋 전 저장 중 가장 이른 저장 시각(UTC)입니다. 시각을 기록하기 전의 저장뿐이면 null입니다(ADR 0130).",
+          "title": "First Saved At"
+        },
+        "last_saved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "이 파일을 바꾼 커밋 전 저장 중 가장 늦은 저장 시각(UTC)입니다.",
+          "title": "Last Saved At"
+        },
+        "saved_at_unknown": {
+          "description": "저장 시각이 기록되지 않은 예전 저장 작업이 섞여 있습니다.",
+          "title": "Saved At Unknown",
+          "type": "boolean"
+        },
+        "contributors": {
+          "description": "이 파일을 바꾼 저장 작업의 수정자 이름입니다(저장 순서, 중복 없음).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Contributors",
+          "type": "array"
+        },
+        "contributors_unknown": {
+          "description": "수정자를 확인할 수 없는 저장 작업이 섞여 있습니다.",
+          "title": "Contributors Unknown",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "change",
+        "size_bytes",
+        "operation_ids",
+        "linked_paths",
+        "saved",
+        "same_as_head",
+        "resource",
+        "renamed_from",
+        "restorable",
+        "first_saved_at",
+        "last_saved_at",
+        "saved_at_unknown",
+        "contributors",
+        "contributors_unknown"
+      ],
+      "title": "GitChangedFile",
+      "type": "object"
+    },
+    "GitRestorable": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "document",
+            "media"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "HEAD에 기록된 제목입니다. 읽지 못하면 빈 문자열입니다.",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "title"
+      ],
+      "title": "GitRestorable",
+      "type": "object"
+    },
+    "GitWorkingStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "generation": {
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        },
+        "pending_count": {
+          "description": "커밋을 기다리는 저장 작업 수입니다. 파일 수가 아닙니다(한 파일을 여러 번 저장하면 여러 개).",
+          "minimum": 0,
+          "title": "Pending Count",
+          "type": "integer"
+        },
+        "pending_file_count": {
+          "description": "커밋을 기다리는 서로 다른 파일 수입니다(ADR 0130).",
+          "minimum": 0,
+          "title": "Pending File Count",
+          "type": "integer"
+        },
+        "saved": {
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "committed": {
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "head": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Head"
+        },
+        "synced": {
+          "title": "Synced",
+          "type": "boolean"
+        },
+        "recovery_required": {
+          "title": "Recovery Required",
+          "type": "boolean"
+        },
+        "reconciliation_required": {
+          "title": "Reconciliation Required",
+          "type": "boolean"
+        },
+        "external_changes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "External Changes",
+          "type": "array"
+        },
+        "initial_dirty_paths": {
+          "description": "앱이 이 프로젝트를 처음 관리할 때 이미 HEAD와 달랐던(수정·staging·미추적) 파일입니다. 앱은 이 파일을 고치지 않습니다.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Initial Dirty Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generation",
+        "pending_count",
+        "pending_file_count",
+        "saved",
+        "committed",
+        "head",
+        "synced",
+        "recovery_required",
+        "reconciliation_required",
+        "external_changes",
+        "initial_dirty_paths"
+      ],
+      "title": "GitWorkingStatus",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "generation": {
+      "description": "커밋 요청의 expected_generation으로 보냅니다.",
+      "minimum": 0,
+      "title": "Generation",
+      "type": "integer"
+    },
+    "head": {
+      "description": "커밋의 부모가 될 기록된 HEAD입니다.",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Head",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/GitWorkingStatus"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/GitChangedFile"
+      },
+      "title": "Files",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generation",
+    "head",
+    "status",
+    "files"
+  ],
+  "title": "GitWorkingChanges",
+  "type": "object"
+}

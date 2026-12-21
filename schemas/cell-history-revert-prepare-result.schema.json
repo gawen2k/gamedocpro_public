@@ -1,0 +1,741 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CellHistoryRevertCheckpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "initial_head_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Initial Head Oid",
+          "type": "string"
+        },
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/CellHistoryRevertCheckpointFile"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Files",
+          "type": "array"
+        },
+        "committed": {
+          "const": true,
+          "default": true,
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "verified_at": {
+          "title": "Verified At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "initial_head_oid",
+        "commit_oid",
+        "sheet_id",
+        "files",
+        "verified_at"
+      ],
+      "title": "CellHistoryRevertCheckpoint",
+      "type": "object"
+    },
+    "CellHistoryRevertCheckpointFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 4096,
+          "title": "Path",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "digest"
+      ],
+      "title": "CellHistoryRevertCheckpointFile",
+      "type": "object"
+    },
+    "CellHistoryRevertExecution": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "deterministic_cell_history_revert",
+          "default": "deterministic_cell_history_revert",
+          "title": "Kind",
+          "type": "string"
+        },
+        "provider": {
+          "const": "none",
+          "default": "none",
+          "title": "Provider",
+          "type": "string"
+        },
+        "model_invoked": {
+          "const": false,
+          "default": false,
+          "title": "Model Invoked",
+          "type": "boolean"
+        },
+        "real_cli_blocked": {
+          "const": true,
+          "default": true,
+          "title": "Real Cli Blocked",
+          "type": "boolean"
+        }
+      },
+      "title": "CellHistoryRevertExecution",
+      "type": "object"
+    },
+    "CellHistoryRevertLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_jobs": {
+          "const": 32,
+          "default": 32,
+          "title": "Max Jobs",
+          "type": "integer"
+        },
+        "max_actions": {
+          "const": 32,
+          "default": 32,
+          "title": "Max Actions",
+          "type": "integer"
+        },
+        "max_record_bytes": {
+          "const": 33554432,
+          "default": 33554432,
+          "title": "Max Record Bytes",
+          "type": "integer"
+        },
+        "max_total_record_bytes": {
+          "const": 268435456,
+          "default": 268435456,
+          "title": "Max Total Record Bytes",
+          "type": "integer"
+        },
+        "max_public_bytes": {
+          "const": 4194304,
+          "default": 4194304,
+          "title": "Max Public Bytes",
+          "type": "integer"
+        },
+        "max_schema_bytes": {
+          "const": 262144,
+          "default": 262144,
+          "title": "Max Schema Bytes",
+          "type": "integer"
+        },
+        "max_shard_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Shard Bytes",
+          "type": "integer"
+        },
+        "max_cell_bytes": {
+          "const": 65536,
+          "default": 65536,
+          "title": "Max Cell Bytes",
+          "type": "integer"
+        },
+        "max_diff_bytes": {
+          "const": 262144,
+          "default": 262144,
+          "title": "Max Diff Bytes",
+          "type": "integer"
+        }
+      },
+      "title": "CellHistoryRevertLimits",
+      "type": "object"
+    },
+    "CellHistoryRevertPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "row_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 1000,
+          "title": "Title",
+          "type": "string"
+        },
+        "schema_path": {
+          "maxLength": 4096,
+          "title": "Schema Path",
+          "type": "string"
+        },
+        "shard_path": {
+          "maxLength": 4096,
+          "title": "Shard Path",
+          "type": "string"
+        },
+        "head_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Head Oid",
+          "type": "string"
+        },
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "parent_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Parent Oid",
+          "type": "string"
+        },
+        "schema_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Schema Digest",
+          "type": "string"
+        },
+        "row_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Row Digest",
+          "type": "string"
+        },
+        "schema_source_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Schema Source Digest",
+          "type": "string"
+        },
+        "shard_source_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Shard Source Digest",
+          "type": "string"
+        },
+        "projected_shard_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Projected Shard Digest",
+          "type": "string"
+        },
+        "current_schema_source": {
+          "maxLength": 262144,
+          "title": "Current Schema Source",
+          "type": "string"
+        },
+        "current_shard_source": {
+          "maxLength": 1048576,
+          "title": "Current Shard Source",
+          "type": "string"
+        },
+        "projected_shard_source": {
+          "maxLength": 1048576,
+          "title": "Projected Shard Source",
+          "type": "string"
+        },
+        "historical_before": {
+          "$ref": "#/$defs/SheetHistoryCellSide"
+        },
+        "historical_after": {
+          "$ref": "#/$defs/SheetHistoryCellSide"
+        },
+        "current_cell": {
+          "$ref": "#/$defs/SheetHistoryCellSide"
+        },
+        "after": {
+          "$ref": "#/$defs/SheetHistoryCellSide"
+        },
+        "value_start": {
+          "maximum": 1048576,
+          "minimum": 0,
+          "title": "Value Start",
+          "type": "integer"
+        },
+        "value_end": {
+          "maximum": 1048576,
+          "minimum": 0,
+          "title": "Value End",
+          "type": "integer"
+        },
+        "diff": {
+          "maxLength": 262144,
+          "minLength": 1,
+          "title": "Diff",
+          "type": "string"
+        },
+        "changed_files": {
+          "const": 1,
+          "default": 1,
+          "title": "Changed Files",
+          "type": "integer"
+        },
+        "changed_resources": {
+          "const": 1,
+          "default": 1,
+          "title": "Changed Resources",
+          "type": "integer"
+        },
+        "read_count": {
+          "const": 2,
+          "default": 2,
+          "title": "Read Count",
+          "type": "integer"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "digest",
+        "sheet_id",
+        "row_id",
+        "column_id",
+        "title",
+        "schema_path",
+        "shard_path",
+        "head_oid",
+        "commit_oid",
+        "parent_oid",
+        "schema_digest",
+        "row_digest",
+        "schema_source_digest",
+        "shard_source_digest",
+        "projected_shard_digest",
+        "current_schema_source",
+        "current_shard_source",
+        "projected_shard_source",
+        "historical_before",
+        "historical_after",
+        "current_cell",
+        "after",
+        "value_start",
+        "value_end",
+        "diff"
+      ],
+      "title": "CellHistoryRevertPreview",
+      "type": "object"
+    },
+    "CellHistoryRevertUnavailable": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "const": false,
+          "default": false,
+          "title": "Available",
+          "type": "boolean"
+        },
+        "project_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "row_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "unsupported_commit",
+            "unsupported_change",
+            "target_missing",
+            "changed_cell",
+            "unsupported_target",
+            "no_change"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "historical_before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetHistoryCellSide"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "historical_after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetHistoryCellSide"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "current_cell": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetHistoryCellSide"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "project_id",
+        "sheet_id",
+        "row_id",
+        "column_id",
+        "reason"
+      ],
+      "title": "CellHistoryRevertUnavailable",
+      "type": "object"
+    },
+    "CellHistoryRevertView": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "const": true,
+          "default": true,
+          "title": "Available",
+          "type": "boolean"
+        },
+        "id": {
+          "pattern": "^crevert_[a-f0-9]{32}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "row_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "preview_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Preview Digest",
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "applied",
+            "discarded",
+            "conflicted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "current",
+            "historical",
+            "conflicted"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "preview": {
+          "$ref": "#/$defs/CellHistoryRevertPreview"
+        },
+        "checkpoint_status": {
+          "default": "not_started",
+          "enum": [
+            "not_started",
+            "pending",
+            "recorded"
+          ],
+          "title": "Checkpoint Status",
+          "type": "string"
+        },
+        "checkpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CellHistoryRevertCheckpoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "receipt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProposalReceipt"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProposalError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "execution": {
+          "$ref": "#/$defs/CellHistoryRevertExecution"
+        },
+        "limits": {
+          "$ref": "#/$defs/CellHistoryRevertLimits"
+        }
+      },
+      "required": [
+        "id",
+        "project_id",
+        "sheet_id",
+        "row_id",
+        "column_id",
+        "request_id",
+        "preview_digest",
+        "revision",
+        "status",
+        "freshness",
+        "created_at",
+        "preview"
+      ],
+      "title": "CellHistoryRevertView",
+      "type": "object"
+    },
+    "ProposalError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProposalError",
+      "type": "object"
+    },
+    "ProposalReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        },
+        "saved": {
+          "const": true,
+          "default": true,
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "committed": {
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "synced": {
+          "const": false,
+          "default": false,
+          "title": "Synced",
+          "type": "boolean"
+        },
+        "commit_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit Oid"
+        }
+      },
+      "required": [
+        "operation_id",
+        "generation",
+        "committed"
+      ],
+      "title": "ProposalReceipt",
+      "type": "object"
+    },
+    "SheetHistoryCellSide": {
+      "additionalProperties": false,
+      "properties": {
+        "present": {
+          "title": "Present",
+          "type": "boolean"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "column_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "text",
+                "integer",
+                "decimal",
+                "boolean",
+                "enum",
+                "ref",
+                "asset_ref",
+                "formula"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Column Kind"
+        },
+        "column_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Column Label"
+        }
+      },
+      "required": [
+        "present",
+        "value",
+        "column_kind",
+        "column_label"
+      ],
+      "title": "SheetHistoryCellSide",
+      "type": "object"
+    }
+  },
+  "description": "Unsupported targets never become a successful mutation review.",
+  "discriminator": {
+    "mapping": {
+      "False": "#/$defs/CellHistoryRevertUnavailable",
+      "True": "#/$defs/CellHistoryRevertView"
+    },
+    "propertyName": "available"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/CellHistoryRevertView"
+    },
+    {
+      "$ref": "#/$defs/CellHistoryRevertUnavailable"
+    }
+  ],
+  "title": "CellHistoryRevertPrepareResponse"
+}

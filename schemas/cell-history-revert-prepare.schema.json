@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "maxLength": 128,
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "head_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Head Oid",
+      "type": "string"
+    },
+    "commit_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Commit Oid",
+      "type": "string"
+    },
+    "row_id": {
+      "maxLength": 128,
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Row Id",
+      "type": "string"
+    },
+    "column_id": {
+      "maxLength": 128,
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Column Id",
+      "type": "string"
+    },
+    "expected_schema_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Expected Schema Digest",
+      "type": "string"
+    },
+    "expected_row_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Expected Row Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "head_oid",
+    "commit_oid",
+    "row_id",
+    "column_id",
+    "expected_schema_digest",
+    "expected_row_digest"
+  ],
+  "title": "CellHistoryRevertPrepareInput",
+  "type": "object"
+}

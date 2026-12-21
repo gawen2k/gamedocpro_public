@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UIVersion",
+  "description": "Web-only identity of the initial module scripts and stylesheets in the current fixed production HTML. The fingerprint is SHA-256 of the UTF-8 compact JSON array of sorted unique ASCII asset paths, identical to JSON.stringify(assets).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "assets", "fingerprint"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "description": "Sorted root-relative initial type=module .js script and stylesheet .css link paths. Module preloads, external URLs, relative URLs and dynamically loaded assets are excluded. At least one module script is required and every listed asset must be a regular file within the fixed build, without symlinks.",
+      "items": {
+        "type": "string",
+        "maxLength": 512,
+        "pattern": "^/assets/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(?:js|css)$"
+      }
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

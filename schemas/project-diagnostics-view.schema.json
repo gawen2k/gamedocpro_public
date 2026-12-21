@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DiagnosticCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "scope": {
+          "enum": [
+            "journal_and_pending_paths",
+            "local_tracked_git",
+            "original_metadata",
+            "cache_metadata",
+            "registered_runtime"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "codes": {
+          "items": {
+            "enum": [
+              "uninitialized",
+              "journal_invalid",
+              "pending_recovery",
+              "reconciliation_required",
+              "pending_conflict",
+              "git_unavailable",
+              "git_changed",
+              "source_invalid",
+              "source_limit",
+              "source_changed",
+              "cache_missing",
+              "cache_invalid",
+              "cache_sidecars",
+              "cache_changed",
+              "cache_stale",
+              "freshness_unknown",
+              "budget_exceeded",
+              "runtime_unverified"
+            ],
+            "type": "string"
+          },
+          "maxItems": 24,
+          "title": "Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "complete",
+        "scope",
+        "codes"
+      ],
+      "title": "DiagnosticCoverage",
+      "type": "object"
+    },
+    "DiagnosticsCache": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "limited",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/DiagnosticCoverage"
+        },
+        "state": {
+          "enum": [
+            "missing",
+            "current",
+            "stale",
+            "unknown",
+            "invalid",
+            "sidecars",
+            "changed"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Generation"
+        },
+        "indexed_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Indexed Count"
+        },
+        "source_generation": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Generation"
+        }
+      },
+      "required": [
+        "status",
+        "coverage",
+        "state",
+        "generation",
+        "indexed_count",
+        "source_generation"
+      ],
+      "title": "DiagnosticsCache",
+      "type": "object"
+    },
+    "DiagnosticsGit": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "limited",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/DiagnosticCoverage"
+        },
+        "head_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Head Oid"
+        },
+        "branch": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Branch"
+        },
+        "detached": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Detached"
+        },
+        "remote_configured": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Remote Configured"
+        },
+        "remote_sync": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Remote Sync",
+          "type": "string"
+        },
+        "tracked_changed_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tracked Changed Count"
+        },
+        "staged_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Staged Count"
+        },
+        "unstaged_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unstaged Count"
+        }
+      },
+      "required": [
+        "status",
+        "coverage",
+        "head_oid",
+        "branch",
+        "detached",
+        "remote_configured",
+        "tracked_changed_count",
+        "staged_count",
+        "unstaged_count"
+      ],
+      "title": "DiagnosticsGit",
+      "type": "object"
+    },
+    "DiagnosticsRuntime": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "limited",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/DiagnosticCoverage"
+        },
+        "app_version": {
+          "maxLength": 64,
+          "pattern": "^[0-9][0-9A-Za-z.+_-]*$",
+          "title": "App Version",
+          "type": "string"
+        },
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "python_version": {
+          "maxLength": 64,
+          "pattern": "^[0-9][0-9A-Za-z.+_-]*$",
+          "title": "Python Version",
+          "type": "string"
+        },
+        "sqlite_version": {
+          "maxLength": 64,
+          "pattern": "^[0-9][0-9A-Za-z.+_-]*$",
+          "title": "Sqlite Version",
+          "type": "string"
+        },
+        "sqlite_fts5": {
+          "title": "Sqlite Fts5",
+          "type": "boolean"
+        },
+        "git_version": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "pattern": "^git version [0-9][0-9A-Za-z.+_-]{0,100}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Git Version"
+        },
+        "lfs_version": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "pattern": "^git-lfs/[0-9][0-9A-Za-z.+_-]{0,80}(?: \\([A-Za-z0-9.; /_-]{1,100}\\))?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lfs Version"
+        },
+        "registered_providers": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Registered Providers",
+          "type": "array"
+        },
+        "ai_execution": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Ai Execution",
+          "type": "string"
+        },
+        "ai_authentication": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Ai Authentication",
+          "type": "string"
+        },
+        "ai_cli_versions": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Ai Cli Versions",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "coverage",
+        "app_version",
+        "python_version",
+        "sqlite_version",
+        "sqlite_fts5",
+        "git_version",
+        "lfs_version",
+        "registered_providers"
+      ],
+      "title": "DiagnosticsRuntime",
+      "type": "object"
+    },
+    "DiagnosticsSource": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "limited",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/DiagnosticCoverage"
+        },
+        "validated_files": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Validated Files",
+          "type": "integer"
+        },
+        "document_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Document Count",
+          "type": "integer"
+        },
+        "sheet_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Sheet Count",
+          "type": "integer"
+        },
+        "asset_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Asset Count",
+          "type": "integer"
+        },
+        "diagnostic_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Diagnostic Count",
+          "type": "integer"
+        },
+        "bytes_read": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Bytes Read",
+          "type": "integer"
+        },
+        "media_bytes_verified": {
+          "const": false,
+          "default": false,
+          "title": "Media Bytes Verified",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/DiagnosticsSourceIssue"
+          },
+          "maxItems": 100,
+          "title": "Issues",
+          "type": "array"
+        },
+        "issues_truncated": {
+          "title": "Issues Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "coverage",
+        "validated_files",
+        "document_count",
+        "sheet_count",
+        "asset_count",
+        "diagnostic_count",
+        "bytes_read",
+        "issues",
+        "issues_truncated"
+      ],
+      "title": "DiagnosticsSource",
+      "type": "object"
+    },
+    "DiagnosticsSourceIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "source_invalid",
+            "source_changed",
+            "source_limit"
+          ],
+          "title": "Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "code"
+      ],
+      "title": "DiagnosticsSourceIssue",
+      "type": "object"
+    },
+    "DiagnosticsStorage": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "limited",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/DiagnosticCoverage"
+        },
+        "journal": {
+          "enum": [
+            "initialized",
+            "uninitialized",
+            "unavailable"
+          ],
+          "title": "Journal",
+          "type": "string"
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Generation"
+        },
+        "pending_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pending Count"
+        },
+        "saved": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Saved"
+        },
+        "committed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Committed"
+        },
+        "recovery_required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recovery Required"
+        },
+        "reconciliation_required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reconciliation Required"
+        },
+        "pending_conflict_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pending Conflict Count"
+        },
+        "conflict_scope": {
+          "const": "pending_paths",
+          "default": "pending_paths",
+          "title": "Conflict Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "coverage",
+        "journal",
+        "generation",
+        "pending_count",
+        "saved",
+        "committed",
+        "recovery_required",
+        "reconciliation_required",
+        "pending_conflict_count"
+      ],
+      "title": "DiagnosticsStorage",
+      "type": "object"
+    },
+    "ProjectDiagnosticsLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_original_bytes": {
+          "const": 134217728,
+          "default": 134217728,
+          "title": "Max Original Bytes",
+          "type": "integer"
+        },
+        "max_paths": {
+          "const": 20000,
+          "default": 20000,
+          "title": "Max Paths",
+          "type": "integer"
+        },
+        "max_response_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Response Bytes",
+          "type": "integer"
+        },
+        "request_timeout_seconds": {
+          "const": 20,
+          "default": 20,
+          "title": "Request Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "ProjectDiagnosticsLimits",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "observed_at": {
+      "maxLength": 32,
+      "title": "Observed At",
+      "type": "string"
+    },
+    "project_path": {
+      "anyOf": [
+        {
+          "maxLength": 4096,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Project Path"
+    },
+    "storage": {
+      "$ref": "#/$defs/DiagnosticsStorage"
+    },
+    "git": {
+      "$ref": "#/$defs/DiagnosticsGit"
+    },
+    "source": {
+      "$ref": "#/$defs/DiagnosticsSource"
+    },
+    "cache": {
+      "$ref": "#/$defs/DiagnosticsCache"
+    },
+    "runtime": {
+      "$ref": "#/$defs/DiagnosticsRuntime"
+    },
+    "limits": {
+      "$ref": "#/$defs/ProjectDiagnosticsLimits"
+    }
+  },
+  "required": [
+    "project_id",
+    "observed_at",
+    "project_path",
+    "storage",
+    "git",
+    "source",
+    "cache",
+    "runtime"
+  ],
+  "title": "ProjectDiagnosticsView",
+  "type": "object"
+}

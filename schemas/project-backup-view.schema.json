@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ProjectBackupArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 34359738368,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "manifest_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Manifest Digest",
+          "type": "string"
+        },
+        "file_count": {
+          "maximum": 200000,
+          "minimum": 0,
+          "title": "File Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "size_bytes",
+        "manifest_digest",
+        "file_count"
+      ],
+      "title": "ProjectBackupArtifact",
+      "type": "object"
+    },
+    "ProjectBackupError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_archive",
+            "source_changed",
+            "missing_history",
+            "limit",
+            "storage_unavailable",
+            "cancelled",
+            "interrupted",
+            "destination_conflict",
+            "registration_conflict",
+            "authorization_changed",
+            "invalid_job"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProjectBackupError",
+      "type": "object"
+    },
+    "ProjectBackupProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "enum": [
+            "queued",
+            "upload",
+            "collect",
+            "git",
+            "state",
+            "archive",
+            "verify",
+            "extract",
+            "review",
+            "publish",
+            "complete",
+            "stopped"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "processed_bytes": {
+          "default": 0,
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Processed Bytes",
+          "type": "integer"
+        },
+        "total_bytes": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Bytes"
+        }
+      },
+      "required": [
+        "phase"
+      ],
+      "title": "ProjectBackupProgress",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^pbackup_[a-f0-9]{32}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "storage_mode": {
+      "const": "local",
+      "default": "local",
+      "title": "Storage Mode",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "collecting",
+        "ready",
+        "failed",
+        "cancelled",
+        "interrupted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "progress": {
+      "$ref": "#/$defs/ProjectBackupProgress"
+    },
+    "artifact": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProjectBackupArtifact"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProjectBackupError"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "created_at": {
+      "maxLength": 32,
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "maxLength": 32,
+      "title": "Updated At",
+      "type": "string"
+    },
+    "revision": {
+      "default": 1,
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "request_id",
+    "status",
+    "progress",
+    "created_at",
+    "updated_at"
+  ],
+  "title": "ProjectBackupView",
+  "type": "object"
+}

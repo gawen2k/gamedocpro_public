@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "default": "project",
+      "enum": [
+        "project",
+        "module"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "module": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Module"
+    }
+  },
+  "title": "SummaryScope",
+  "type": "object"
+}

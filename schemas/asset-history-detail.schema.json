@@ -1,0 +1,911 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "format_version": {
+          "const": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "audio",
+            "video",
+            "file"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "draft",
+            "review",
+            "approved",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "description_status": {
+          "enum": [
+            "provided",
+            "missing",
+            "needs_review"
+          ],
+          "title": "Description Status",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "source_capture_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Capture Id"
+        },
+        "blob": {
+          "$ref": "#/$defs/AssetBlob"
+        },
+        "original_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Filename"
+        }
+      },
+      "required": [
+        "format_version",
+        "id",
+        "kind",
+        "module",
+        "status",
+        "title",
+        "description",
+        "description_status",
+        "tags",
+        "source_capture_id",
+        "blob"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "AssetBlob": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "extension": {
+          "pattern": "^[a-z0-9]{1,10}$",
+          "title": "Extension",
+          "type": "string"
+        },
+        "mime_type": {
+          "title": "Mime Type",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "extension",
+        "mime_type",
+        "size_bytes"
+      ],
+      "title": "AssetBlob",
+      "type": "object"
+    },
+    "AssetHistoryLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_page_commits": {
+          "const": 100,
+          "default": 100,
+          "title": "Max Page Commits",
+          "type": "integer"
+        },
+        "max_tree_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Tree Bytes",
+          "type": "integer"
+        },
+        "max_tree_paths": {
+          "const": 8192,
+          "default": 8192,
+          "title": "Max Tree Paths",
+          "type": "integer"
+        },
+        "max_metadata_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Metadata Bytes",
+          "type": "integer"
+        },
+        "max_metadata_paths": {
+          "const": 128,
+          "default": 128,
+          "title": "Max Metadata Paths",
+          "type": "integer"
+        },
+        "max_metadata_index_bytes": {
+          "const": 4194304,
+          "default": 4194304,
+          "title": "Max Metadata Index Bytes",
+          "type": "integer"
+        },
+        "max_document_bytes": {
+          "const": 262144,
+          "default": 262144,
+          "title": "Max Document Bytes",
+          "type": "integer"
+        },
+        "max_document_paths": {
+          "const": 2000,
+          "default": 2000,
+          "title": "Max Document Paths",
+          "type": "integer"
+        },
+        "max_document_snapshot_bytes": {
+          "const": 16777216,
+          "default": 16777216,
+          "title": "Max Document Snapshot Bytes",
+          "type": "integer"
+        },
+        "max_references": {
+          "const": 10000,
+          "default": 10000,
+          "title": "Max References",
+          "type": "integer"
+        },
+        "max_projected_source_bytes": {
+          "const": 16777216,
+          "default": 16777216,
+          "title": "Max Projected Source Bytes",
+          "type": "integer"
+        },
+        "max_projected_blocks": {
+          "const": 20000,
+          "default": 20000,
+          "title": "Max Projected Blocks",
+          "type": "integer"
+        },
+        "max_request_object_bytes": {
+          "const": 33554432,
+          "default": 33554432,
+          "title": "Max Request Object Bytes",
+          "type": "integer"
+        },
+        "max_raw_diff_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Raw Diff Bytes",
+          "type": "integer"
+        },
+        "max_public_bytes": {
+          "const": 33554432,
+          "default": 33554432,
+          "title": "Max Public Bytes",
+          "type": "integer"
+        },
+        "max_commit_message_bytes": {
+          "const": 65536,
+          "default": 65536,
+          "title": "Max Commit Message Bytes",
+          "type": "integer"
+        },
+        "max_plain_content_bytes": {
+          "const": 8388608,
+          "default": 8388608,
+          "title": "Max Plain Content Bytes",
+          "type": "integer"
+        },
+        "max_lfs_content_bytes": {
+          "const": 134217728,
+          "default": 134217728,
+          "title": "Max Lfs Content Bytes",
+          "type": "integer"
+        },
+        "request_timeout_seconds": {
+          "const": 20,
+          "default": 20,
+          "title": "Request Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "AssetHistoryLimits",
+      "type": "object"
+    },
+    "AssetHistoryReference": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "title": "Path",
+          "type": "string"
+        },
+        "block_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "block": {
+          "$ref": "#/$defs/DocumentHistoryBlock"
+        }
+      },
+      "required": [
+        "document_id",
+        "path",
+        "block_id",
+        "asset_id",
+        "block"
+      ],
+      "title": "AssetHistoryReference",
+      "type": "object"
+    },
+    "AssetHistoryReferenceChange": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "changes": {
+          "items": {
+            "enum": [
+              "added",
+              "removed",
+              "replaced",
+              "relocated",
+              "context",
+              "attributes",
+              "reordered",
+              "source"
+            ],
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Changes",
+          "type": "array"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetHistoryReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetHistoryReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "block_id",
+        "changes",
+        "before",
+        "after"
+      ],
+      "title": "AssetHistoryReferenceChange",
+      "type": "object"
+    },
+    "AssetHistoryVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "title": "Path",
+          "type": "string"
+        },
+        "metadata_blob_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Metadata Blob Oid",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 1048576,
+          "title": "Source",
+          "type": "string"
+        },
+        "asset": {
+          "$ref": "#/$defs/Asset"
+        },
+        "blob_path": {
+          "maxLength": 4096,
+          "title": "Blob Path",
+          "type": "string"
+        },
+        "content_blob_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Blob Oid"
+        },
+        "content_git_size": {
+          "anyOf": [
+            {
+              "maximum": 134217728,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Git Size"
+        }
+      },
+      "required": [
+        "asset_id",
+        "path",
+        "metadata_blob_oid",
+        "digest",
+        "source",
+        "asset",
+        "blob_path",
+        "content_blob_oid",
+        "content_git_size"
+      ],
+      "title": "AssetHistoryVersion",
+      "type": "object"
+    },
+    "DocumentHistoryBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "position": {
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "kind": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "body": {
+          "maxLength": 262144,
+          "title": "Body",
+          "type": "string"
+        },
+        "attrs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attrs",
+          "type": "object"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 262144,
+          "title": "Source",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "body_start": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "Body Start",
+          "type": "integer"
+        },
+        "body_end": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "Body End",
+          "type": "integer"
+        },
+        "editable": {
+          "title": "Editable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "block_id",
+        "document_id",
+        "path",
+        "position",
+        "kind",
+        "body",
+        "attrs",
+        "digest",
+        "source",
+        "start",
+        "end",
+        "body_start",
+        "body_end",
+        "editable"
+      ],
+      "title": "DocumentHistoryBlock",
+      "type": "object"
+    },
+    "DocumentHistoryCommit": {
+      "additionalProperties": false,
+      "properties": {
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "parent_oids": {
+          "items": {
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Parent Oids",
+          "type": "array"
+        },
+        "author_name": {
+          "maxLength": 4096,
+          "title": "Author Name",
+          "type": "string"
+        },
+        "author_email": {
+          "maxLength": 4096,
+          "title": "Author Email",
+          "type": "string"
+        },
+        "authored_at": {
+          "title": "Authored At",
+          "type": "string"
+        },
+        "committer_name": {
+          "maxLength": 4096,
+          "title": "Committer Name",
+          "type": "string"
+        },
+        "committed_at": {
+          "title": "Committed At",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 65536,
+          "title": "Message",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 65536,
+          "title": "Subject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commit_oid",
+        "parent_oids",
+        "author_name",
+        "author_email",
+        "authored_at",
+        "committer_name",
+        "committed_at",
+        "message",
+        "subject"
+      ],
+      "title": "DocumentHistoryCommit",
+      "type": "object"
+    },
+    "DocumentHistoryVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "blob_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Blob Oid",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 262144,
+          "title": "Source",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "$ref": "#/$defs/HistoryJsonValue"
+          },
+          "title": "Metadata",
+          "type": "object"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/DocumentHistoryBlock"
+          },
+          "maxItems": 2000,
+          "title": "Blocks",
+          "type": "array"
+        },
+        "diagnostics": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "title": "Diagnostics",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "path",
+        "blob_oid",
+        "digest",
+        "source",
+        "metadata",
+        "blocks",
+        "diagnostics"
+      ],
+      "title": "DocumentHistoryVersion",
+      "type": "object"
+    },
+    "HistoryJsonValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/HistoryJsonValue"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/HistoryJsonValue"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "SheetHistoryMetadataChange": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "before_present": {
+          "title": "Before Present",
+          "type": "boolean"
+        },
+        "after_present": {
+          "title": "After Present",
+          "type": "boolean"
+        },
+        "before": {
+          "$ref": "#/$defs/HistoryJsonValue"
+        },
+        "after": {
+          "$ref": "#/$defs/HistoryJsonValue"
+        }
+      },
+      "required": [
+        "field",
+        "before_present",
+        "after_present",
+        "before",
+        "after"
+      ],
+      "title": "SheetHistoryMetadataChange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "head_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Head Oid",
+      "type": "string"
+    },
+    "commit": {
+      "$ref": "#/$defs/DocumentHistoryCommit"
+    },
+    "parent_oid": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Parent Oid"
+    },
+    "reference_coverage": {
+      "const": "complete_gd_media_document_references",
+      "default": "complete_gd_media_document_references",
+      "title": "Reference Coverage",
+      "type": "string"
+    },
+    "before": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AssetHistoryVersion"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "after": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AssetHistoryVersion"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata_changes": {
+      "items": {
+        "$ref": "#/$defs/SheetHistoryMetadataChange"
+      },
+      "maxItems": 100,
+      "title": "Metadata Changes",
+      "type": "array"
+    },
+    "before_documents": {
+      "items": {
+        "$ref": "#/$defs/DocumentHistoryVersion"
+      },
+      "maxItems": 2000,
+      "title": "Before Documents",
+      "type": "array"
+    },
+    "after_documents": {
+      "items": {
+        "$ref": "#/$defs/DocumentHistoryVersion"
+      },
+      "maxItems": 2000,
+      "title": "After Documents",
+      "type": "array"
+    },
+    "before_related_assets": {
+      "items": {
+        "$ref": "#/$defs/AssetHistoryVersion"
+      },
+      "maxItems": 128,
+      "title": "Before Related Assets",
+      "type": "array"
+    },
+    "after_related_assets": {
+      "items": {
+        "$ref": "#/$defs/AssetHistoryVersion"
+      },
+      "maxItems": 128,
+      "title": "After Related Assets",
+      "type": "array"
+    },
+    "reference_changes": {
+      "items": {
+        "$ref": "#/$defs/AssetHistoryReferenceChange"
+      },
+      "maxItems": 10000,
+      "title": "Reference Changes",
+      "type": "array"
+    },
+    "raw_diff": {
+      "maxLength": 1048576,
+      "title": "Raw Diff",
+      "type": "string"
+    },
+    "source_changed": {
+      "title": "Source Changed",
+      "type": "boolean"
+    },
+    "blob_changed": {
+      "title": "Blob Changed",
+      "type": "boolean"
+    },
+    "path_changed": {
+      "title": "Path Changed",
+      "type": "boolean"
+    },
+    "reference_changed": {
+      "title": "Reference Changed",
+      "type": "boolean"
+    },
+    "shallow": {
+      "title": "Shallow",
+      "type": "boolean"
+    },
+    "limits": {
+      "$ref": "#/$defs/AssetHistoryLimits"
+    },
+    "exclusions": {
+      "items": {
+        "enum": [
+          "sheet_asset_ref_history",
+          "capture_attachment_history",
+          "chat_attachment_history",
+          "restore",
+          "remote_fetch",
+          "uncommitted_changes",
+          "content_verification"
+        ],
+        "type": "string"
+      },
+      "title": "Exclusions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "asset_id",
+    "head_oid",
+    "commit",
+    "parent_oid",
+    "before",
+    "after",
+    "metadata_changes",
+    "before_documents",
+    "after_documents",
+    "before_related_assets",
+    "after_related_assets",
+    "reference_changes",
+    "raw_diff",
+    "source_changed",
+    "blob_changed",
+    "path_changed",
+    "reference_changed",
+    "shallow"
+  ],
+  "title": "AssetHistoryDetail",
+  "type": "object"
+}

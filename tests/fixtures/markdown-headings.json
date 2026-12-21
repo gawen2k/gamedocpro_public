@@ -1,0 +1,581 @@
+{
+  "description": "Top-level headings of a text block body. The server outline scanner (gdp.markdown_outline.markdown_headings) and the web block viewer (marked 4, GFM, apps/web/src/DocumentBlock.tsx) must agree: tests/test_codec.py checks the scanner, apps/web/src/markdownHeadings.test.ts checks marked. Each heading is [level, text with each line trimmed, 1-based first line].",
+  "cases": [
+    {
+      "name": "ATX 제목",
+      "body": "# A\n\n## B",
+      "headings": [
+        [
+          1,
+          "A",
+          1
+        ],
+        [
+          2,
+          "B",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "펜스 코드 안의 제목은 제외",
+      "body": "```\n# not\n```\n## yes",
+      "headings": [
+        [
+          2,
+          "yes",
+          4
+        ]
+      ]
+    },
+    {
+      "name": "물결 펜스",
+      "body": "~~~\n# x\n~~~",
+      "headings": []
+    },
+    {
+      "name": "닫히지 않은 펜스",
+      "body": "```\n# x",
+      "headings": []
+    },
+    {
+      "name": "긴 펜스 안의 짧은 펜스",
+      "body": "````\n```\n# x\n````\n# y",
+      "headings": [
+        [
+          1,
+          "y",
+          5
+        ]
+      ]
+    },
+    {
+      "name": "Setext 제목",
+      "body": "Title\n===\n\npara\n---",
+      "headings": [
+        [
+          1,
+          "Title",
+          1
+        ],
+        [
+          2,
+          "para",
+          4
+        ]
+      ]
+    },
+    {
+      "name": "여러 줄 Setext",
+      "body": "a\nb\n---",
+      "headings": [
+        [
+          2,
+          "a\nb",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Setext 연속",
+      "body": "text\n===\nmore\n---",
+      "headings": [
+        [
+          1,
+          "text",
+          1
+        ],
+        [
+          2,
+          "more",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "한 글자 밑줄",
+      "body": "text\n-\n",
+      "headings": [
+        [
+          2,
+          "text",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "밑줄 앞 공백",
+      "body": "text\n   ---",
+      "headings": [
+        [
+          2,
+          "text",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "밑줄 뒤 공백",
+      "body": "text\n--- ",
+      "headings": [
+        [
+          2,
+          "text",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "밑줄 뒤 탭은 구분선",
+      "body": "text\n---\t",
+      "headings": []
+    },
+    {
+      "name": "들여 쓴 밑줄은 문단",
+      "body": "text\n    ---",
+      "headings": []
+    },
+    {
+      "name": "=== 줄도 제목 글",
+      "body": "===\n---",
+      "headings": [
+        [
+          2,
+          "===",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "목록 뒤 구분선",
+      "body": "- item\n---",
+      "headings": []
+    },
+    {
+      "name": "번호 목록 뒤 구분선",
+      "body": "1. a\n   b\n---",
+      "headings": []
+    },
+    {
+      "name": "목록 게으른 줄 뒤 구분선",
+      "body": "- a\nlazy\n---",
+      "headings": []
+    },
+    {
+      "name": "목록 뒤 제목",
+      "body": "- a\n# h",
+      "headings": [
+        [
+          1,
+          "h",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "목록 빈 줄 뒤 제목",
+      "body": "- a\n\n  b\n\n## h",
+      "headings": [
+        [
+          2,
+          "h",
+          5
+        ]
+      ]
+    },
+    {
+      "name": "목록 안 들여 쓴 제목",
+      "body": "- a\n  # inner",
+      "headings": []
+    },
+    {
+      "name": "목록 뒤 펜스",
+      "body": "- a\n```\nx\n```\n# h",
+      "headings": [
+        [
+          1,
+          "h",
+          5
+        ]
+      ]
+    },
+    {
+      "name": "목록 뒤 인용과 제목",
+      "body": "- a\n> q\n# h",
+      "headings": [
+        [
+          1,
+          "h",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "목록 뒤 제목과 구분선",
+      "body": "- a\n## h\n---",
+      "headings": [
+        [
+          2,
+          "h",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "문단 다음 목록 줄을 품은 Setext",
+      "body": "text\n- a\n---",
+      "headings": [
+        [
+          2,
+          "text\n- a",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "문단 다음 인용 줄을 품은 Setext",
+      "body": "text\n> q\n---",
+      "headings": [
+        [
+          2,
+          "text\n> q",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "문단 다음 펜스를 품은 Setext",
+      "body": "text\n```\nx\n```\n---",
+      "headings": [
+        [
+          2,
+          "text\n```\nx\n```",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "문단 다음 # 줄을 품은 Setext",
+      "body": "text\n# h\n---",
+      "headings": [
+        [
+          2,
+          "text\n# h",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "문단 다음 번호 줄을 품은 Setext",
+      "body": "text\n1. a\n---",
+      "headings": [
+        [
+          2,
+          "text\n1. a",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "문단 다음 들여 쓴 줄을 품은 Setext",
+      "body": "para\n    indented\n---",
+      "headings": [
+        [
+          2,
+          "para\nindented",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "공백 줄을 품은 Setext",
+      "body": "text\n  \n---",
+      "headings": [
+        [
+          2,
+          "text\n",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "문단 뒤 제목",
+      "body": "text\n# h",
+      "headings": [
+        [
+          1,
+          "h",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "문단 뒤 2번 목록은 이어짐",
+      "body": "text\n2. a\n# h",
+      "headings": [
+        [
+          1,
+          "h",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "문단 뒤 공백 줄",
+      "body": "text\n  \n# h",
+      "headings": [
+        [
+          1,
+          "h",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "빈 줄 뒤 구분선",
+      "body": "text\n\n---",
+      "headings": []
+    },
+    {
+      "name": "별표 구분선",
+      "body": "text\n***",
+      "headings": []
+    },
+    {
+      "name": "별표 줄을 품은 Setext",
+      "body": "text\n***\n---",
+      "headings": [
+        [
+          2,
+          "text\n***",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "띄운 구분선",
+      "body": "text\n- - -",
+      "headings": []
+    },
+    {
+      "name": "인용문 안 제목은 제외",
+      "body": "> ## quote",
+      "headings": []
+    },
+    {
+      "name": "인용 게으른 줄 뒤 구분선",
+      "body": "> q\nlazy\n---",
+      "headings": []
+    },
+    {
+      "name": "인용 뒤 제목",
+      "body": "> a\n# h",
+      "headings": [
+        [
+          1,
+          "h",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "인용 뒤 번호 줄과 구분선",
+      "body": "> q\n2. a\n---",
+      "headings": []
+    },
+    {
+      "name": "들여 쓴 코드 뒤 제목",
+      "body": "    code\n\n    more\n# h",
+      "headings": [
+        [
+          1,
+          "h",
+          4
+        ]
+      ]
+    },
+    {
+      "name": "탭 들여쓰기 코드",
+      "body": "\t# x",
+      "headings": []
+    },
+    {
+      "name": "표",
+      "body": "| a | b |\n|---|---|\n| 1 | 2 |",
+      "headings": []
+    },
+    {
+      "name": "표 뒤 제목",
+      "body": "a | b\n--- | ---\n1 | 2\n# h",
+      "headings": [
+        [
+          1,
+          "h",
+          4
+        ]
+      ]
+    },
+    {
+      "name": "열 수가 다른 표 머리는 Setext",
+      "body": "a | b\n---",
+      "headings": [
+        [
+          2,
+          "a | b",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "공백 없는 #",
+      "body": "#nospace",
+      "headings": []
+    },
+    {
+      "name": "공백 없는 # 줄을 품은 Setext",
+      "body": "text\n#h\n---",
+      "headings": [
+        [
+          2,
+          "text\n#h",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "앞 공백 1칸",
+      "body": " # one",
+      "headings": [
+        [
+          1,
+          "one",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "앞 공백 3칸",
+      "body": "   ## indented",
+      "headings": [
+        [
+          2,
+          "indented",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "앞 공백 4칸",
+      "body": "    # code",
+      "headings": []
+    },
+    {
+      "name": "탭 뒤 제목",
+      "body": "#\ttab",
+      "headings": [
+        [
+          1,
+          "tab",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "닫는 #",
+      "body": "## closing ##",
+      "headings": [
+        [
+          2,
+          "closing",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "본문 속 #",
+      "body": "## a #b",
+      "headings": [
+        [
+          2,
+          "a #b",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "7단계",
+      "body": "####### seven",
+      "headings": []
+    },
+    {
+      "name": "빈 제목",
+      "body": "#",
+      "headings": [
+        [
+          1,
+          "",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "공백뿐인 제목",
+      "body": "#  ",
+      "headings": [
+        [
+          1,
+          "",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "인라인 코드",
+      "body": "`# x`",
+      "headings": []
+    },
+    {
+      "name": "이스케이프",
+      "body": "\\# not",
+      "headings": []
+    },
+    {
+      "name": "제목 뒤 구분선",
+      "body": "# h\n---",
+      "headings": [
+        [
+          1,
+          "h",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "인라인 서식 유지",
+      "body": "## **굵게** 제목",
+      "headings": [
+        [
+          2,
+          "**굵게** 제목",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "장절 번호",
+      "body": "## 6. NPC 파라미터 전체 설계\n\n### 6-1. 정체성\n\n본문 1. 항목",
+      "headings": [
+        [
+          2,
+          "6. NPC 파라미터 전체 설계",
+          1
+        ],
+        [
+          3,
+          "6-1. 정체성",
+          3
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Only the reviewed digest and idempotent decision request grant authority.",
+  "properties": {
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "expected_preview_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Expected Preview Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "expected_preview_digest"
+  ],
+  "title": "CellHistoryRevertDecisionInput",
+  "type": "object"
+}

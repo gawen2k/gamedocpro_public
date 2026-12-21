@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "SearchReference": {
+      "additionalProperties": false,
+      "description": "Location and explicit observation scope; no caller-provided URL/path.",
+      "properties": {
+        "target_kind": {
+          "enum": [
+            "doc",
+            "block",
+            "sheet",
+            "row",
+            "cell",
+            "asset",
+            "view"
+          ],
+          "title": "Target Kind",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "block_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Id"
+        },
+        "row_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Id"
+        },
+        "column_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Id"
+        },
+        "observed_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Digest"
+        },
+        "digest_scope": {
+          "enum": [
+            "resource",
+            "block",
+            "row",
+            "schema"
+          ],
+          "title": "Digest Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_kind",
+        "resource_id",
+        "digest_scope"
+      ],
+      "title": "SearchReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "reference": {
+      "$ref": "#/$defs/SearchReference"
+    }
+  },
+  "required": [
+    "reference"
+  ],
+  "title": "ResolveInput",
+  "type": "object"
+}

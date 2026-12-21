@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "local_path": {
+      "title": "Local Path",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "last_opened_at": {
+      "title": "Last Opened At",
+      "type": "string"
+    },
+    "availability": {
+      "enum": [
+        "available",
+        "unavailable"
+      ],
+      "title": "Availability",
+      "type": "string"
+    },
+    "saved": {
+      "title": "Saved",
+      "type": "boolean"
+    },
+    "has_git_history": {
+      "title": "Has Git History",
+      "type": "boolean"
+    },
+    "synced": {
+      "const": false,
+      "default": false,
+      "title": "Synced",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "description",
+    "local_path",
+    "created_at",
+    "last_opened_at",
+    "availability",
+    "saved",
+    "has_git_history"
+  ],
+  "title": "ProjectView",
+  "type": "object"
+}

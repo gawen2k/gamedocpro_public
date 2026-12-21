@@ -1,0 +1,19 @@
+.formula-editor { border: 1px solid var(--border, #d9dce3); border-radius: .5rem; margin: .6rem 0; padding: .6rem; min-width: 0; }
+.formula-editor > label { display: block; margin: .4rem 0; }
+.formula-operand { margin-left: .5rem; padding-left: .5rem; border-left: 2px solid var(--border, #d9dce3); }
+.formula-reference-picker { margin: 1rem 0; }
+.sheet-schema-review { margin: 1rem 0; }
+.sheet-schema-review textarea, .sheet-schema-review input:not([type=checkbox]), .formula-editor select { max-width: 100%; }
+.sheet-schema-review pre { max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sheet-schema-review > fieldset { border: 0; padding: 0; min-width: 0; }
+.schema-review-card { padding: 10px; margin-top: 9px; border: 1px solid #dde6f2; border-radius: 8px; background: #f6f9fd; }
+.schema-review-card p, .schema-review-card small { overflow-wrap: anywhere; }
+.schema-review-card table { width: 100%; margin: 8px 0; border-collapse: collapse; table-layout: fixed; font-size: 10px; }
+.schema-review-card th, .schema-review-card td { padding: 6px; border: 1px solid #e0e8f2; overflow-wrap: anywhere; vertical-align: top; }
+.schema-review-card th:first-child { width: 17%; }
+.schema-review-card pre { max-height: 300px; padding: 8px; border-radius: 5px; background: #fff; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.schema-review-card summary { color: #647b9a; font-size: 10px; cursor: pointer; }
+.schema-review-table { max-height: 300px; overflow: auto; }
+.schema-review-table table th:first-child { width: 42%; }
+.schema-review-table th { text-align: left; }
+.schema-review-table td { font-variant-numeric: tabular-nums; text-align: right; }

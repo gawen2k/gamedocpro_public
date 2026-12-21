@@ -1,0 +1,10 @@
+.brand-title-plate { display: block; width: 220px; max-width: 100%; height: auto; object-fit: contain; }
+.public-landing h1 .brand-title-plate { width: 520px; margin-inline: auto; }
+.doc-brand .brand-title-plate { width: 180px; }
+.modal-header .brand-title-plate { width: 200px; }
+.lab-brand .brand-title-plate, .bui-identity .brand-title-plate { width: 192px; }
+@media (max-width: 760px) {
+  .public-landing h1 .brand-title-plate { width: 300px; }
+  .modal-header .brand-title-plate { width: 168px; }
+  .doc-brand .brand-title-plate, .lab-brand .brand-title-plate, .bui-identity .brand-title-plate { width: 160px; }
+}

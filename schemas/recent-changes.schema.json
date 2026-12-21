@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "PeriodBlockChanges": {
+      "additionalProperties": false,
+      "description": "How one document differs between the start of the asked period and its end (ADR 0130).",
+      "properties": {
+        "state": {
+          "description": "compared는 비교했습니다. unknown은 기간 시작 직전의 문서를 찾지 못했거나 읽지 못한 것입니다.",
+          "enum": [
+            "compared",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "base": {
+          "anyOf": [
+            {
+              "enum": [
+                "commit",
+                "saved",
+                "empty"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "비교 시작점입니다. commit은 기간 전 마지막 커밋, saved는 기간 전 마지막 커밋 전 저장, empty는 기간 안에 새로 생긴 문서(빈 문서와 비교)입니다.",
+          "title": "Base"
+        },
+        "base_commit_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "base가 commit이면 그 커밋입니다.",
+          "title": "Base Commit Oid"
+        },
+        "changed_block_ids": {
+          "description": "기간 안에 새로 생겼거나 내용·속성이 바뀐 블록 ID입니다(문서 순서).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Changed Block Ids",
+          "type": "array"
+        },
+        "removed_block_ids": {
+          "description": "기간 안에 사라진 블록 ID입니다.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Removed Block Ids",
+          "type": "array"
+        },
+        "metadata_changed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "제목·태그·상태 같은 문서 정보가 바뀌었는지입니다.",
+          "title": "Metadata Changed"
+        },
+        "truncated": {
+          "description": "블록 ID 목록을 각각 200개에서 잘랐습니다.",
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "state",
+        "base",
+        "base_commit_oid",
+        "changed_block_ids",
+        "removed_block_ids",
+        "metadata_changed",
+        "truncated"
+      ],
+      "title": "PeriodBlockChanges",
+      "type": "object"
+    },
+    "RecentCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "partial": {
+          "title": "Partial",
+          "type": "boolean"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "returned": {
+          "minimum": 0,
+          "title": "Returned",
+          "type": "integer"
+        },
+        "omitted_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "limit",
+                "char_budget",
+                "byte_budget"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Omitted Reason"
+        },
+        "history_complete": {
+          "description": "true면 첫 커밋까지 확인했습니다. false면 조회 범위보다 오래 바뀌지 않은 자료가 unknown입니다.",
+          "title": "History Complete",
+          "type": "boolean"
+        },
+        "scanned_commits": {
+          "minimum": 0,
+          "title": "Scanned Commits",
+          "type": "integer"
+        },
+        "period_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "기간 조건이 있을 때 그 기간 전체를 조회한 이력이 덮는지입니다. false면 기간 앞부분의 커밋 변경을 못 봤을 수 있습니다. 기간 조건이 없으면 null입니다.",
+          "title": "Period Complete"
+        },
+        "undated": {
+          "default": 0,
+          "description": "기간 조건이 있을 때 변경 시각·세대를 알 수 없어 뺀 자료 수입니다(앱 밖 변경, 시각 기록 전 저장). 0이 아니면 '그 기간에 바뀌지 않았다'고 단정하지 않습니다.",
+          "minimum": 0,
+          "title": "Undated",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "partial",
+        "total",
+        "returned",
+        "history_complete",
+        "scanned_commits"
+      ],
+      "title": "RecentCoverage",
+      "type": "object"
+    },
+    "RecentResource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "doc",
+            "sheet",
+            "asset"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "draft",
+            "review",
+            "approved",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "modified_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "원본 파일을 마지막으로 바꾼 Git 커밋의 시각(UTC)입니다. 조회한 이력 안에 없으면 null입니다.",
+          "title": "Modified At"
+        },
+        "commit_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "modified_at의 커밋입니다.",
+          "title": "Commit Oid"
+        },
+        "modified_state": {
+          "description": "pending은 앱 저장 후 Git 기록 대기, external은 앱 밖에서 바뀐 원본, committed는 기록된 변경, unknown은 조회한 이력 안에서 커밋을 찾지 못한 자료입니다.",
+          "enum": [
+            "pending",
+            "external",
+            "committed",
+            "unknown"
+          ],
+          "title": "Modified State",
+          "type": "string"
+        },
+        "first_saved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "커밋 전 저장 중 가장 이른 저장 시각(UTC)입니다. 커밋 전 저장이 없거나 시각을 기록하기 전 저장뿐이면 null입니다(ADR 0130).",
+          "title": "First Saved At"
+        },
+        "last_saved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "커밋 전 저장 중 가장 늦은 저장 시각(UTC)입니다.",
+          "title": "Last Saved At"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "자료를 처음 만든 시각(UTC)입니다. 커밋이면 그 커밋 시각, 아직 커밋 전이면 첫 저장 시각입니다.",
+          "title": "Created At"
+        },
+        "created_commit_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "자료를 처음 추가한 커밋입니다.",
+          "title": "Created Commit Oid"
+        },
+        "created_state": {
+          "default": "unknown",
+          "description": "committed는 조회한 이력에서 추가 커밋을 찾음, pending은 아직 커밋 전에 새로 만든 자료, unknown은 조회 범위 밖이라 모름입니다.",
+          "enum": [
+            "committed",
+            "pending",
+            "unknown"
+          ],
+          "title": "Created State",
+          "type": "string"
+        },
+        "period_changes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PeriodBlockChanges"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "기간 조건이 있을 때 문서의 블록 변화입니다. 문서가 아니거나 기간 조건이 없으면 null입니다."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "module",
+        "status",
+        "tags",
+        "digest",
+        "modified_at",
+        "commit_oid",
+        "modified_state"
+      ],
+      "title": "RecentResource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "generation": {
+      "minimum": 0,
+      "title": "Generation",
+      "type": "integer"
+    },
+    "head": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Head"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "doc",
+            "sheet",
+            "asset"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Kind"
+    },
+    "module": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Module"
+    },
+    "since": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "요청한 기간 시작(UTC, 이 시각 포함)입니다.",
+      "title": "Since"
+    },
+    "until": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "요청한 기간 끝(UTC, 이 시각 제외)입니다.",
+      "title": "Until"
+    },
+    "since_generation": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "요청한 세대 기준입니다. 이 세대보다 뒤의 저장만 셉니다.",
+      "title": "Since Generation"
+    },
+    "exclude_tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exclude Tags",
+      "type": "array"
+    },
+    "exclude_modules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exclude Modules",
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/RecentResource"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "coverage": {
+      "$ref": "#/$defs/RecentCoverage"
+    }
+  },
+  "required": [
+    "generation",
+    "head",
+    "kind",
+    "module",
+    "items",
+    "coverage"
+  ],
+  "title": "RecentChanges",
+  "type": "object"
+}

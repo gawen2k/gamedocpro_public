@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "GitCommitFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "change": {
+          "enum": [
+            "added",
+            "modified",
+            "deleted"
+          ],
+          "title": "Change",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "change"
+      ],
+      "title": "GitCommitFile",
+      "type": "object"
+    },
+    "GitLogCommit": {
+      "additionalProperties": false,
+      "properties": {
+        "oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Oid",
+          "type": "string"
+        },
+        "short_oid": {
+          "title": "Short Oid",
+          "type": "string"
+        },
+        "parent_oids": {
+          "items": {
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "type": "string"
+          },
+          "title": "Parent Oids",
+          "type": "array"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "body": {
+          "description": "앱 기록용 줄(Operation-ID·ParkD-* 등)을 뺀 나머지 메시지입니다.",
+          "title": "Body",
+          "type": "string"
+        },
+        "author_name": {
+          "title": "Author Name",
+          "type": "string"
+        },
+        "contributors": {
+          "description": "저장 당시 기록된 수정자 이름입니다.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Contributors",
+          "type": "array"
+        },
+        "contributors_unknown": {
+          "description": "수정자를 확인할 수 없는 변경이 포함되었는지 여부입니다.",
+          "title": "Contributors Unknown",
+          "type": "boolean"
+        },
+        "committed_at": {
+          "description": "커밋 시각(UTC ISO 8601)입니다.",
+          "title": "Committed At",
+          "type": "string"
+        },
+        "changed_files": {
+          "minimum": 0,
+          "title": "Changed Files",
+          "type": "integer"
+        },
+        "committed_via": {
+          "anyOf": [
+            {
+              "const": "mcp",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MCP 도구(commit_working_changes)로 만든 커밋이면 mcp, 웹 화면이나 이전 커밋이면 null입니다(ADR 0121).",
+          "title": "Committed Via"
+        }
+      },
+      "required": [
+        "oid",
+        "short_oid",
+        "parent_oids",
+        "subject",
+        "body",
+        "author_name",
+        "contributors",
+        "contributors_unknown",
+        "committed_at",
+        "changed_files"
+      ],
+      "title": "GitLogCommit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "commit": {
+      "$ref": "#/$defs/GitLogCommit"
+    },
+    "parent_oid": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "비교 기준인 첫 부모입니다. 첫 커밋이면 null입니다.",
+      "title": "Parent Oid"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/GitCommitFile"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "truncated": {
+      "title": "Truncated",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "commit",
+    "parent_oid",
+    "files",
+    "truncated"
+  ],
+  "title": "GitCommitDetail",
+  "type": "object"
+}

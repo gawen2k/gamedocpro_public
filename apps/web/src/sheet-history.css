@@ -1,0 +1,9 @@
+.sheet-history-cells { display: grid; gap: 14px; }
+.sheet-history-cell { min-width: 0; border: 1px solid #e0e7f2; border-radius: 9px; padding: 14px; }
+.sheet-history-cell > header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: start; margin-bottom: 12px; }
+.sheet-history-cell > header > code { color: #7187a7; font: 10px/1.8 ui-monospace, monospace; overflow-wrap: anywhere; }
+.sheet-history-structure, .sheet-history-file { margin: 12px 0; }
+.sheet-history-row { background: #f7f9fd; border: 1px solid #e3eaf5; border-radius: 7px; padding: 10px; overflow-wrap: anywhere; }
+.sheet-history small { color: #7c8eaa; font-size: 11px; }
+.sheet-history .history-pair { align-items: stretch; }
+.sheet-history > footer { margin-top: 20px; }

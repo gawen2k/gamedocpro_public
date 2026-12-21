@@ -1,0 +1,846 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DocumentHistoryCommit": {
+      "additionalProperties": false,
+      "properties": {
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "parent_oids": {
+          "items": {
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Parent Oids",
+          "type": "array"
+        },
+        "author_name": {
+          "maxLength": 4096,
+          "title": "Author Name",
+          "type": "string"
+        },
+        "author_email": {
+          "maxLength": 4096,
+          "title": "Author Email",
+          "type": "string"
+        },
+        "authored_at": {
+          "title": "Authored At",
+          "type": "string"
+        },
+        "committer_name": {
+          "maxLength": 4096,
+          "title": "Committer Name",
+          "type": "string"
+        },
+        "committed_at": {
+          "title": "Committed At",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 65536,
+          "title": "Message",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 65536,
+          "title": "Subject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commit_oid",
+        "parent_oids",
+        "author_name",
+        "author_email",
+        "authored_at",
+        "committer_name",
+        "committed_at",
+        "message",
+        "subject"
+      ],
+      "title": "DocumentHistoryCommit",
+      "type": "object"
+    },
+    "HistoryJsonValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/HistoryJsonValue"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/HistoryJsonValue"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "SheetHistoryCellChange": {
+      "additionalProperties": false,
+      "properties": {
+        "row_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "changes": {
+          "items": {
+            "enum": [
+              "added",
+              "removed",
+              "value",
+              "type"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Changes",
+          "type": "array"
+        },
+        "before": {
+          "$ref": "#/$defs/SheetHistoryCellSide"
+        },
+        "after": {
+          "$ref": "#/$defs/SheetHistoryCellSide"
+        }
+      },
+      "required": [
+        "row_id",
+        "column_id",
+        "changes",
+        "before",
+        "after"
+      ],
+      "title": "SheetHistoryCellChange",
+      "type": "object"
+    },
+    "SheetHistoryCellSide": {
+      "additionalProperties": false,
+      "properties": {
+        "present": {
+          "title": "Present",
+          "type": "boolean"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "column_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "text",
+                "integer",
+                "decimal",
+                "boolean",
+                "enum",
+                "ref",
+                "asset_ref",
+                "formula"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Column Kind"
+        },
+        "column_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Column Label"
+        }
+      },
+      "required": [
+        "present",
+        "value",
+        "column_kind",
+        "column_label"
+      ],
+      "title": "SheetHistoryCellSide",
+      "type": "object"
+    },
+    "SheetHistoryColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "position": {
+          "exclusiveMaximum": 256,
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "definition": {
+          "additionalProperties": {
+            "$ref": "#/$defs/HistoryJsonValue"
+          },
+          "title": "Definition",
+          "type": "object"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column_id",
+        "position",
+        "definition",
+        "digest"
+      ],
+      "title": "SheetHistoryColumn",
+      "type": "object"
+    },
+    "SheetHistoryColumnChange": {
+      "additionalProperties": false,
+      "properties": {
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "changes": {
+          "items": {
+            "enum": [
+              "added",
+              "removed",
+              "definition",
+              "kind",
+              "reordered"
+            ],
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Changes",
+          "type": "array"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetHistoryColumn"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetHistoryColumn"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "column_id",
+        "changes",
+        "before",
+        "after"
+      ],
+      "title": "SheetHistoryColumnChange",
+      "type": "object"
+    },
+    "SheetHistoryFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "blob_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Blob Oid",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 1048576,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "blob_oid",
+        "digest",
+        "source"
+      ],
+      "title": "SheetHistoryFile",
+      "type": "object"
+    },
+    "SheetHistoryLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_page_commits": {
+          "const": 100,
+          "default": 100,
+          "title": "Max Page Commits",
+          "type": "integer"
+        },
+        "max_tree_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Tree Bytes",
+          "type": "integer"
+        },
+        "max_tree_paths": {
+          "const": 8192,
+          "default": 8192,
+          "title": "Max Tree Paths",
+          "type": "integer"
+        },
+        "max_schema_paths": {
+          "const": 128,
+          "default": 128,
+          "title": "Max Schema Paths",
+          "type": "integer"
+        },
+        "max_schema_index_bytes": {
+          "const": 4194304,
+          "default": 4194304,
+          "title": "Max Schema Index Bytes",
+          "type": "integer"
+        },
+        "max_schema_bytes": {
+          "const": 262144,
+          "default": 262144,
+          "title": "Max Schema Bytes",
+          "type": "integer"
+        },
+        "max_shard_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Shard Bytes",
+          "type": "integer"
+        },
+        "max_version_bytes": {
+          "const": 4194304,
+          "default": 4194304,
+          "title": "Max Version Bytes",
+          "type": "integer"
+        },
+        "max_projected_source_bytes": {
+          "const": 8388608,
+          "default": 8388608,
+          "title": "Max Projected Source Bytes",
+          "type": "integer"
+        },
+        "max_projected_rows": {
+          "const": 4000,
+          "default": 4000,
+          "title": "Max Projected Rows",
+          "type": "integer"
+        },
+        "max_projected_stored_cells": {
+          "const": 40000,
+          "default": 40000,
+          "title": "Max Projected Stored Cells",
+          "type": "integer"
+        },
+        "max_shards": {
+          "const": 256,
+          "default": 256,
+          "title": "Max Shards",
+          "type": "integer"
+        },
+        "max_rows": {
+          "const": 2000,
+          "default": 2000,
+          "title": "Max Rows",
+          "type": "integer"
+        },
+        "max_columns": {
+          "const": 256,
+          "default": 256,
+          "title": "Max Columns",
+          "type": "integer"
+        },
+        "max_stored_cells": {
+          "const": 20000,
+          "default": 20000,
+          "title": "Max Stored Cells",
+          "type": "integer"
+        },
+        "max_cell_changes": {
+          "const": 20000,
+          "default": 20000,
+          "title": "Max Cell Changes",
+          "type": "integer"
+        },
+        "max_request_object_bytes": {
+          "const": 33554432,
+          "default": 33554432,
+          "title": "Max Request Object Bytes",
+          "type": "integer"
+        },
+        "max_raw_diff_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Raw Diff Bytes",
+          "type": "integer"
+        },
+        "max_public_bytes": {
+          "const": 16777216,
+          "default": 16777216,
+          "title": "Max Public Bytes",
+          "type": "integer"
+        },
+        "max_commit_message_bytes": {
+          "const": 65536,
+          "default": 65536,
+          "title": "Max Commit Message Bytes",
+          "type": "integer"
+        },
+        "request_timeout_seconds": {
+          "const": 20,
+          "default": 20,
+          "title": "Request Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "SheetHistoryLimits",
+      "type": "object"
+    },
+    "SheetHistoryMetadataChange": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "before_present": {
+          "title": "Before Present",
+          "type": "boolean"
+        },
+        "after_present": {
+          "title": "After Present",
+          "type": "boolean"
+        },
+        "before": {
+          "$ref": "#/$defs/HistoryJsonValue"
+        },
+        "after": {
+          "$ref": "#/$defs/HistoryJsonValue"
+        }
+      },
+      "required": [
+        "field",
+        "before_present",
+        "after_present",
+        "before",
+        "after"
+      ],
+      "title": "SheetHistoryMetadataChange",
+      "type": "object"
+    },
+    "SheetHistoryRow": {
+      "additionalProperties": false,
+      "properties": {
+        "row_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "shard": {
+          "pattern": "^[0-9a-f]{2}$",
+          "title": "Shard",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "draft",
+            "review",
+            "approved",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "values": {
+          "patternProperties": {
+            "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "row_id",
+        "shard",
+        "status",
+        "values",
+        "digest"
+      ],
+      "title": "SheetHistoryRow",
+      "type": "object"
+    },
+    "SheetHistoryRowChange": {
+      "additionalProperties": false,
+      "properties": {
+        "row_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "changes": {
+          "items": {
+            "enum": [
+              "added",
+              "removed",
+              "status"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Changes",
+          "type": "array"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetHistoryRow"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetHistoryRow"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "row_id",
+        "changes",
+        "before",
+        "after"
+      ],
+      "title": "SheetHistoryRowChange",
+      "type": "object"
+    },
+    "SheetHistoryVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "schema_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Schema Digest",
+          "type": "string"
+        },
+        "schema_file": {
+          "$ref": "#/$defs/SheetHistoryFile"
+        },
+        "shards": {
+          "items": {
+            "$ref": "#/$defs/SheetHistoryFile"
+          },
+          "maxItems": 256,
+          "title": "Shards",
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "$ref": "#/$defs/HistoryJsonValue"
+          },
+          "title": "Metadata",
+          "type": "object"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/SheetHistoryColumn"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/SheetHistoryRow"
+          },
+          "maxItems": 2000,
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sheet_id",
+        "path",
+        "digest",
+        "schema_digest",
+        "schema_file",
+        "shards",
+        "metadata",
+        "columns",
+        "rows"
+      ],
+      "title": "SheetHistoryVersion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "sheet_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Sheet Id",
+      "type": "string"
+    },
+    "head_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Head Oid",
+      "type": "string"
+    },
+    "commit": {
+      "$ref": "#/$defs/DocumentHistoryCommit"
+    },
+    "parent_oid": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Parent Oid"
+    },
+    "coverage": {
+      "const": "complete_selected_sheet",
+      "default": "complete_selected_sheet",
+      "title": "Coverage",
+      "type": "string"
+    },
+    "before": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SheetHistoryVersion"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "after": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SheetHistoryVersion"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata_changes": {
+      "items": {
+        "$ref": "#/$defs/SheetHistoryMetadataChange"
+      },
+      "maxItems": 100,
+      "title": "Metadata Changes",
+      "type": "array"
+    },
+    "column_changes": {
+      "items": {
+        "$ref": "#/$defs/SheetHistoryColumnChange"
+      },
+      "maxItems": 512,
+      "title": "Column Changes",
+      "type": "array"
+    },
+    "row_changes": {
+      "items": {
+        "$ref": "#/$defs/SheetHistoryRowChange"
+      },
+      "maxItems": 4000,
+      "title": "Row Changes",
+      "type": "array"
+    },
+    "cell_changes": {
+      "items": {
+        "$ref": "#/$defs/SheetHistoryCellChange"
+      },
+      "maxItems": 20000,
+      "title": "Cell Changes",
+      "type": "array"
+    },
+    "raw_diff": {
+      "maxLength": 1048576,
+      "title": "Raw Diff",
+      "type": "string"
+    },
+    "source_changed": {
+      "title": "Source Changed",
+      "type": "boolean"
+    },
+    "path_changed": {
+      "title": "Path Changed",
+      "type": "boolean"
+    },
+    "shallow": {
+      "title": "Shallow",
+      "type": "boolean"
+    },
+    "limits": {
+      "$ref": "#/$defs/SheetHistoryLimits"
+    },
+    "exclusions": {
+      "items": {
+        "enum": [
+          "formula_results",
+          "media_contents",
+          "restore",
+          "uncommitted_changes",
+          "other_sheet_row_column_validation",
+          "reference_resolution"
+        ],
+        "type": "string"
+      },
+      "title": "Exclusions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "sheet_id",
+    "head_oid",
+    "commit",
+    "parent_oid",
+    "before",
+    "after",
+    "metadata_changes",
+    "column_changes",
+    "row_changes",
+    "cell_changes",
+    "raw_diff",
+    "source_changed",
+    "path_changed",
+    "shallow"
+  ],
+  "title": "SheetHistoryDetail",
+  "type": "object"
+}

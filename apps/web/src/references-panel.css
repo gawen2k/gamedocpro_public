@@ -1,0 +1,28 @@
+.references-panel { display: grid; gap: 12px; }
+.references-scope p { margin: 0; }
+.references-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.references-direction { display: inline-flex; gap: 6px; }
+.doc-workspace .references-direction button[aria-pressed="true"] { border-color: #9cb7eb; background: #f2f6ff; color: #38517a; }
+.references-selection { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #5b6e8c; overflow-wrap: anywhere; }
+.references-messages p { margin: 4px 0; font-size: 11px; color: #70829c; }
+.references-notice { color: #936d2b !important; }
+.references-failure { border: 1px solid #f0d4cf; background: #fff7f5; border-radius: 8px; padding: 10px 12px; font-size: 11px; color: #9a4a3d; display: grid; gap: 8px; justify-items: start; }
+.references-failure p { margin: 0; }
+.references-failure-changed, .references-failure-source { border-color: #ecdcb4; background: #fffaf0; color: #85621f; }
+.references-resolution { border: 1px solid #ecdcb4; background: #fffaf0; border-radius: 8px; padding: 12px; display: grid; gap: 6px; justify-items: start; font-size: 11px; }
+.references-resolution h3, .references-resolution p { margin: 0; }
+.references-counts { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; font-size: 11px; color: #7a8aa2; margin-bottom: 8px; }
+.references-counts strong { color: #38517a; font-weight: 600; }
+.references-empty { margin: 8px 0; padding: 14px; border: 1px dashed #d5deee; border-radius: 8px; color: #70829c; font-size: 12px; text-align: center; }
+.references-group h3 { font-size: 12px; margin: 12px 0 6px; color: #38517a; }
+.references-group h3 span { color: #92a0b7; font-weight: 400; }
+.references-group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.references-item { border: 1px solid #e5eaf3; background: #fcfdff; border-radius: 8px; padding: 10px 12px; display: grid; gap: 5px; min-width: 0; }
+.references-item[data-reference-state="missing"] { border-style: dashed; background: #fafafa; }
+.references-item-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; color: #8b9ab2; }
+.references-state { color: #936d2b; }
+.doc-workspace .references-open { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: 0; background: transparent; padding: 0; color: #38517a; font-size: 12px; cursor: pointer; }
+.references-open strong { overflow-wrap: anywhere; }
+.references-missing { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 12px; color: #70829c; }
+.references-missing code, .references-origin { font-size: 10px; overflow-wrap: anywhere; color: #8b9ab2; margin: 0; }
+.references-excerpt { margin: 0; font-size: 11px; color: #5b6e8c; overflow-wrap: anywhere; }

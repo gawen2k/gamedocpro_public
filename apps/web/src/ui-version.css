@@ -1,0 +1,5 @@
+.ui-version-notice { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px; color: #244356; background: #eaf4fa; border-bottom: 1px solid #bcd7e7; font-size: 13px; line-height: 1.5; }
+.ui-version-notice p { margin: 0; }
+.ui-version-notice button { min-height: 44px; padding: 8px 14px; border: 1px solid #9bbaca; border-radius: 8px; background: #fff; color: #244356; font: inherit; cursor: pointer; }
+.ui-version-notice button:focus-visible { outline: 2px solid #287bad; outline-offset: 2px; }
+@media (max-width: 760px) { .ui-version-notice { justify-content: flex-start; padding: 10px 12px; } }

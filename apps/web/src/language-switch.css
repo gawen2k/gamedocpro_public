@@ -1,0 +1,5 @@
+.language-switch { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border, #d6dad4); border-radius: 999px; background: rgba(255, 255, 255, 0.7); font-size: 12px; }
+.language-switch button { border: 0; background: transparent; border-radius: 999px; padding: 3px 10px; cursor: pointer; color: inherit; font: inherit; }
+.language-switch button[aria-pressed="true"] { background: #2f5d45; color: #fff; cursor: default; opacity: 1; }
+.language-switch button:not([aria-pressed="true"]):hover { background: rgba(47, 93, 69, 0.12); }
+.public-landing > .landing-language { position: absolute; top: 16px; right: 16px; }

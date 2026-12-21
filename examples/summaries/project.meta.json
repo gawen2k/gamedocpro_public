@@ -1,0 +1,13 @@
+{
+  "format_version": 1,
+  "scope": "project",
+  "module": null,
+  "coverage": "complete",
+  "dependencies": [
+    {
+      "resource_id": "doc_example",
+      "kind": "resource",
+      "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

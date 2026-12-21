@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "GitMessageSearchHit": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "git_commit",
+          "default": "git_commit",
+          "title": "Kind",
+          "type": "string"
+        },
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "snippet": {
+          "maxLength": 600,
+          "title": "Snippet",
+          "type": "string"
+        },
+        "author_name": {
+          "maxLength": 4096,
+          "title": "Author Name",
+          "type": "string"
+        },
+        "authored_at": {
+          "title": "Authored At",
+          "type": "string"
+        },
+        "reference": {
+          "$ref": "#/$defs/GitMessageSearchReference"
+        }
+      },
+      "required": [
+        "commit_oid",
+        "title",
+        "snippet",
+        "author_name",
+        "authored_at",
+        "reference"
+      ],
+      "title": "GitMessageSearchHit",
+      "type": "object"
+    },
+    "GitMessageSearchLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_commits": {
+          "const": 20000,
+          "default": 20000,
+          "title": "Max Commits",
+          "type": "integer"
+        },
+        "max_commit_bytes": {
+          "const": 65536,
+          "default": 65536,
+          "title": "Max Commit Bytes",
+          "type": "integer"
+        },
+        "max_request_object_bytes": {
+          "const": 33554432,
+          "default": 33554432,
+          "title": "Max Request Object Bytes",
+          "type": "integer"
+        },
+        "max_normalized_bytes": {
+          "const": 67108864,
+          "default": 67108864,
+          "title": "Max Normalized Bytes",
+          "type": "integer"
+        },
+        "max_response_bytes": {
+          "const": 16777216,
+          "default": 16777216,
+          "title": "Max Response Bytes",
+          "type": "integer"
+        },
+        "request_timeout_seconds": {
+          "const": 20,
+          "default": 20,
+          "title": "Request Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "GitMessageSearchLimits",
+      "type": "object"
+    },
+    "GitMessageSearchReference": {
+      "additionalProperties": false,
+      "properties": {
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "head_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Head Oid",
+          "type": "string"
+        },
+        "manifest_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Manifest Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commit_oid",
+        "head_oid",
+        "manifest_digest"
+      ],
+      "title": "GitMessageSearchReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "scope": {
+      "const": "reachable_head",
+      "default": "reachable_head",
+      "title": "Scope",
+      "type": "string"
+    },
+    "head_oid": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Head Oid"
+    },
+    "shallow": {
+      "title": "Shallow",
+      "type": "boolean"
+    },
+    "scanned_commits": {
+      "maximum": 20000,
+      "minimum": 0,
+      "title": "Scanned Commits",
+      "type": "integer"
+    },
+    "query": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "limit": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/GitMessageSearchHit"
+      },
+      "maxItems": 100,
+      "title": "Items",
+      "type": "array"
+    },
+    "total_count": {
+      "maximum": 20000,
+      "minimum": 0,
+      "title": "Total Count",
+      "type": "integer"
+    },
+    "returned_count": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Returned Count",
+      "type": "integer"
+    },
+    "has_more": {
+      "title": "Has More",
+      "type": "boolean"
+    },
+    "next_cursor": {
+      "anyOf": [
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Cursor"
+    },
+    "manifest_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Manifest Digest",
+      "type": "string"
+    },
+    "query_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Query Digest",
+      "type": "string"
+    },
+    "limits": {
+      "$ref": "#/$defs/GitMessageSearchLimits"
+    }
+  },
+  "required": [
+    "project_id",
+    "head_oid",
+    "shallow",
+    "scanned_commits",
+    "query",
+    "limit",
+    "items",
+    "total_count",
+    "returned_count",
+    "has_more",
+    "next_cursor",
+    "manifest_digest",
+    "query_digest"
+  ],
+  "title": "GitMessageSearchResult",
+  "type": "object"
+}

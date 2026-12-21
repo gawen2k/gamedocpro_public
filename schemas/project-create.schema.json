@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Description",
+      "type": "string"
+    },
+    "parent_path": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Parent Path",
+      "type": "string"
+    },
+    "folder_name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Folder Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "parent_path",
+    "folder_name"
+  ],
+  "title": "CreateProject",
+  "type": "object"
+}

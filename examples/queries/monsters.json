@@ -1,0 +1,13 @@
+{
+  "where": {
+    "op": "all",
+    "children": [
+      {"op": "gte", "column_id": "col_hp", "value": 100},
+      {"op": "eq", "column_id": "col_is_boss", "value": false}
+    ]
+  },
+  "order_by": [{"column_id": "col_drop_rate", "direction": "desc"}],
+  "columns": ["col_code", "col_name", "col_hp", "col_drop_rate"],
+  "limit": 100,
+  "aggregate": [{"op": "count", "alias": "matched"}]
+}

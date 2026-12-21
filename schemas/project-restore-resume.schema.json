@@ -1,0 +1,597 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ProjectBackupError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_archive",
+            "source_changed",
+            "missing_history",
+            "limit",
+            "storage_unavailable",
+            "cancelled",
+            "interrupted",
+            "destination_conflict",
+            "registration_conflict",
+            "authorization_changed",
+            "invalid_job"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 300,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProjectBackupError",
+      "type": "object"
+    },
+    "ProjectBackupProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "enum": [
+            "queued",
+            "upload",
+            "collect",
+            "git",
+            "state",
+            "archive",
+            "verify",
+            "extract",
+            "review",
+            "publish",
+            "complete",
+            "stopped"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "processed_bytes": {
+          "default": 0,
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Processed Bytes",
+          "type": "integer"
+        },
+        "total_bytes": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Bytes"
+        }
+      },
+      "required": [
+        "phase"
+      ],
+      "title": "ProjectBackupProgress",
+      "type": "object"
+    },
+    "ProjectRestoreActivateContinuation": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "activate",
+          "title": "Action",
+          "type": "string"
+        },
+        "key": {
+          "maxLength": 100,
+          "minLength": 16,
+          "pattern": "^[A-Za-z0-9_-]{16,100}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "body": {
+          "$ref": "#/$defs/ProjectRestoreActivateInput"
+        }
+      },
+      "required": [
+        "action",
+        "key",
+        "body"
+      ],
+      "title": "ProjectRestoreActivateContinuation",
+      "type": "object"
+    },
+    "ProjectRestoreActivateInput": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "expected_restore_id": {
+          "pattern": "^prestore_[a-f0-9]{32}$",
+          "title": "Expected Restore Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "expected_restore_id"
+      ],
+      "title": "ProjectRestoreActivateInput",
+      "type": "object"
+    },
+    "ProjectRestoreActivation": {
+      "additionalProperties": false,
+      "properties": {
+        "project": {
+          "$ref": "#/$defs/ProjectView"
+        },
+        "restore_id": {
+          "pattern": "^prestore_[a-f0-9]{32}$",
+          "title": "Restore Id",
+          "type": "string"
+        },
+        "activated": {
+          "const": true,
+          "default": true,
+          "title": "Activated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "project",
+        "restore_id"
+      ],
+      "title": "ProjectRestoreActivation",
+      "type": "object"
+    },
+    "ProjectRestoreApplyContinuation": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "apply",
+          "title": "Action",
+          "type": "string"
+        },
+        "key": {
+          "maxLength": 100,
+          "minLength": 16,
+          "pattern": "^[A-Za-z0-9_-]{16,100}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "body": {
+          "$ref": "#/$defs/ProjectRestoreApplyInput"
+        }
+      },
+      "required": [
+        "action",
+        "key",
+        "body"
+      ],
+      "title": "ProjectRestoreApplyContinuation",
+      "type": "object"
+    },
+    "ProjectRestoreApplyInput": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "expected_review_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Review Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "expected_review_digest"
+      ],
+      "title": "ProjectRestoreApplyInput",
+      "type": "object"
+    },
+    "ProjectRestoreResult": {
+      "additionalProperties": false,
+      "properties": {
+        "project": {
+          "$ref": "#/$defs/ProjectView"
+        },
+        "readonly": {
+          "const": true,
+          "default": true,
+          "title": "Readonly",
+          "type": "boolean"
+        },
+        "paused": {
+          "const": true,
+          "default": true,
+          "title": "Paused",
+          "type": "boolean"
+        },
+        "source_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "restored_at": {
+          "maxLength": 32,
+          "title": "Restored At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "source_sha256",
+        "restored_at"
+      ],
+      "title": "ProjectRestoreResult",
+      "type": "object"
+    },
+    "ProjectRestoreReview": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "parent_path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Parent Path",
+          "type": "string"
+        },
+        "folder_name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Folder Name",
+          "type": "string"
+        },
+        "destination_path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Destination Path",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "project_name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Project Name",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "file_count": {
+          "maximum": 200000,
+          "minimum": 0,
+          "title": "File Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "digest",
+        "parent_path",
+        "folder_name",
+        "destination_path",
+        "project_id",
+        "project_name",
+        "source_sha256",
+        "file_count"
+      ],
+      "title": "ProjectRestoreReview",
+      "type": "object"
+    },
+    "ProjectRestoreView": {
+      "additionalProperties": false,
+      "properties": {
+        "format_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^prestore_[a-f0-9]{32}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "storage_mode": {
+          "const": "local",
+          "default": "local",
+          "title": "Storage Mode",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "uploading",
+            "verifying",
+            "verified",
+            "reviewed",
+            "restoring",
+            "restored",
+            "failed",
+            "cancelled",
+            "interrupted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "expected_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "exclusiveMinimum": 0,
+          "maximum": 34359738368,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "uploaded_bytes": {
+          "maximum": 34359738368,
+          "minimum": 0,
+          "title": "Uploaded Bytes",
+          "type": "integer"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "manifest_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manifest Digest"
+        },
+        "file_count": {
+          "anyOf": [
+            {
+              "maximum": 200000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Count"
+        },
+        "progress": {
+          "$ref": "#/$defs/ProjectBackupProgress"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectRestoreReview"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectRestoreResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "activation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectRestoreActivation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectBackupError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "created_at": {
+          "maxLength": 32,
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "maxLength": 32,
+          "title": "Updated At",
+          "type": "string"
+        },
+        "revision": {
+          "default": 1,
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "request_id",
+        "status",
+        "expected_sha256",
+        "size_bytes",
+        "uploaded_bytes",
+        "progress",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "ProjectRestoreView",
+      "type": "object"
+    },
+    "ProjectView": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "local_path": {
+          "title": "Local Path",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "last_opened_at": {
+          "title": "Last Opened At",
+          "type": "string"
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "unavailable"
+          ],
+          "title": "Availability",
+          "type": "string"
+        },
+        "saved": {
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "has_git_history": {
+          "title": "Has Git History",
+          "type": "boolean"
+        },
+        "synced": {
+          "const": false,
+          "default": false,
+          "title": "Synced",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "local_path",
+        "created_at",
+        "last_opened_at",
+        "availability",
+        "saved",
+        "has_git_history"
+      ],
+      "title": "ProjectView",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "view": {
+      "$ref": "#/$defs/ProjectRestoreView"
+    },
+    "continuation": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "activate": "#/$defs/ProjectRestoreActivateContinuation",
+              "apply": "#/$defs/ProjectRestoreApplyContinuation"
+            },
+            "propertyName": "action"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ProjectRestoreApplyContinuation"
+            },
+            {
+              "$ref": "#/$defs/ProjectRestoreActivateContinuation"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Continuation"
+    }
+  },
+  "required": [
+    "view",
+    "continuation"
+  ],
+  "title": "ProjectRestoreResumeView",
+  "type": "object"
+}

@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "SheetAggregate": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "count",
+            "sum",
+            "min",
+            "max",
+            "avg"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "column_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Id"
+        },
+        "alias": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+          "title": "Alias",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "alias"
+      ],
+      "title": "SheetAggregate",
+      "type": "object"
+    },
+    "SheetFilterGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "all",
+            "any",
+            "and",
+            "or"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "all": "#/$defs/SheetFilterGroup",
+                "and": "#/$defs/SheetFilterGroup",
+                "any": "#/$defs/SheetFilterGroup",
+                "contains": "#/$defs/SheetPredicate",
+                "eq": "#/$defs/SheetPredicate",
+                "gt": "#/$defs/SheetPredicate",
+                "gte": "#/$defs/SheetPredicate",
+                "in": "#/$defs/SheetPredicate",
+                "is_null": "#/$defs/SheetPredicate",
+                "lt": "#/$defs/SheetPredicate",
+                "lte": "#/$defs/SheetPredicate",
+                "ne": "#/$defs/SheetPredicate",
+                "or": "#/$defs/SheetFilterGroup"
+              },
+              "propertyName": "op"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/SheetPredicate"
+              },
+              {
+                "$ref": "#/$defs/SheetFilterGroup"
+              }
+            ]
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "children"
+      ],
+      "title": "SheetFilterGroup",
+      "type": "object"
+    },
+    "SheetPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "eq",
+            "ne",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "contains",
+            "in",
+            "is_null"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 256,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Values"
+        }
+      },
+      "required": [
+        "op",
+        "column_id"
+      ],
+      "title": "SheetPredicate",
+      "type": "object"
+    },
+    "SortSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column_id",
+        "direction"
+      ],
+      "title": "SortSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "expected_schema_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Schema Digest"
+    },
+    "where": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "all": "#/$defs/SheetFilterGroup",
+              "and": "#/$defs/SheetFilterGroup",
+              "any": "#/$defs/SheetFilterGroup",
+              "contains": "#/$defs/SheetPredicate",
+              "eq": "#/$defs/SheetPredicate",
+              "gt": "#/$defs/SheetPredicate",
+              "gte": "#/$defs/SheetPredicate",
+              "in": "#/$defs/SheetPredicate",
+              "is_null": "#/$defs/SheetPredicate",
+              "lt": "#/$defs/SheetPredicate",
+              "lte": "#/$defs/SheetPredicate",
+              "ne": "#/$defs/SheetPredicate",
+              "or": "#/$defs/SheetFilterGroup"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SheetPredicate"
+            },
+            {
+              "$ref": "#/$defs/SheetFilterGroup"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Where"
+    },
+    "order_by": {
+      "items": {
+        "$ref": "#/$defs/SortSpec"
+      },
+      "maxItems": 64,
+      "title": "Order By",
+      "type": "array"
+    },
+    "columns": {
+      "anyOf": [
+        {
+          "items": {
+            "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Columns"
+    },
+    "limit": {
+      "default": 100,
+      "maximum": 1000,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "cursor": {
+      "anyOf": [
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cursor"
+    },
+    "include_archived": {
+      "default": false,
+      "title": "Include Archived",
+      "type": "boolean"
+    },
+    "aggregate": {
+      "items": {
+        "$ref": "#/$defs/SheetAggregate"
+      },
+      "maxItems": 32,
+      "title": "Aggregate",
+      "type": "array"
+    }
+  },
+  "title": "SheetQueryInput",
+  "type": "object"
+}

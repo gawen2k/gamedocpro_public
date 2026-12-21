@@ -1,0 +1,84 @@
+# GameDocPro product Agent Skills (docs/dev/agent-skills.md).
+# Single source for Skills over MCP and the OpenAI plugin package. Not the development skills
+# in .claude/skills/ or .agents/skills/.
+
+# Semver of the whole skill set. Bump on any SKILL.md or reference change.
+version = "0.20.0"
+
+# Normalized digest of every planning MCP tool's input schema (gdp.skills_catalog.tool_schema_digest).
+# A tool contract change fails tests/test_agent_skills.py until the skills are reviewed and this is updated.
+tool_schema_digest = "sha256:6ce5c455ff5cf6d108afe20895e181e7ab9a5f5b88978ba738da211dd12819b8"
+
+# Inline code words the skills may use besides tool names and tool input fields/values:
+# tool result fields, error codes, MCP terms and the server name. Keep it to names that exist.
+vocabulary = [
+    "access", "scopes", "name", "coverage", "partial", "reference", "digest",
+    "link", "saved", "committed", "replayed", "details", "instructions", "gamedocpro-local",
+    "commit_permission_required", "project_missing",
+    "stale_digest", "idempotency_conflict", "invalid_block_body",
+    "block_referenced", "row_referenced", "invalid_request",
+    "context_digest", "omitted_sources", "verified", "relations_state", "unavailable",
+    "base_world", "gd_link", "state", "inaccessible",
+    "context_stale", "invalid_evidence", "status_transition", "server", "environment_mismatch",
+    "next_cursor", "outline_state", "raw_content",
+    "stale_block_links", "stale_document_ids", "operation_ids", "relative_links",
+    "asset_missing", "asset_archived", "invalid_media_context", "media_block_ids",
+    "upload", "url", "headers", "upload_token", "asset_link", "lfs_required", "upload_rate_limited",
+    "upload_size", "upload_hash", "unsupported_media_type", "upload_expired", "upload_ticket_used",
+    "attachment_incomplete", "upload_complete", "authorization_changed",
+    "files",
+    "document_referenced", "media_in_use", "references", "unused_asset_ids", "deleted", "in_head",
+    "stale_asset_ids", "restorable", "restore_requires", "block_conflict", "restore_not_pending", "items",
+    "same_as_head", "renamed_to", "title", "kind", "id",
+    "section_missing", "ambiguous_heading", "alias_missing", "ambiguous_alias", "too_many_blocks",
+    "document_digest", "section_digest", "issues", "valid", "block_count", "invalid_utf8",
+    "planning:commit",
+]
+
+[skills.gamedocpro-session]
+tools = ["list_projects", "open_project", "get_project_structure", "get_document_outline", "search_project",
+         "read_source", "read_section", "list_recent_changes", "get_resource_history", "commit_working_changes",
+         "create_document", "create_documents", "edit_document", "edit_documents", "replace_section",
+         "append_to_section", "edit_sheet"]
+
+[skills.gamedocpro-document-editing]
+tools = ["get_context", "get_document_outline", "read_source", "read_section", "find_references",
+         "create_document", "edit_document", "edit_documents", "replace_section", "append_to_section",
+         "start_document_upload", "complete_document_upload",
+         "list_working_changes", "submit_result", "open_project", "search_project",
+         "get_project_structure"]
+
+[skills.gamedocpro-document-refactoring]
+tools = ["open_project", "get_document_outline", "search_project", "find_references", "read_source", "create_document",
+         "edit_documents", "list_working_changes"]
+
+[skills.gamedocpro-sheet-editing]
+tools = ["read_source", "get_context", "edit_sheet", "list_working_changes", "open_project"]
+
+[skills.gamedocpro-bulk-documents]
+tools = ["open_project", "get_context", "create_document", "create_documents",
+         "start_document_upload", "complete_document_upload", "edit_document", "get_project_structure",
+         "get_document_outline", "list_working_changes"]
+
+[skills.gamedocpro-consistency-check]
+tools = ["open_project", "get_project_structure", "get_document_outline", "search_project", "get_context",
+         "read_source", "find_references", "submit_result"]
+
+[skills.gamedocpro-game-design]
+tools = ["open_project", "get_project_structure", "get_context", "read_source", "find_references",
+         "submit_result", "create_document", "edit_document"]
+
+[skills.gamedocpro-worldbuilding]
+tools = ["open_project", "get_context", "read_source", "find_references", "create_document", "edit_document"]
+
+[skills.gamedocpro-scenario-design]
+tools = ["open_project", "get_project_structure", "get_context", "read_source", "find_references",
+         "create_document", "edit_document"]
+
+[skills.gamedocpro-implementation-planning]
+tools = ["open_project", "get_project_structure", "read_source", "get_context", "find_references",
+         "list_recent_changes", "create_document", "edit_document"]
+
+[skills.gamedocpro-media-upload]
+tools = ["start_media_upload", "complete_media_upload", "get_document_outline", "read_source", "search_project",
+         "list_working_changes", "open_project"]

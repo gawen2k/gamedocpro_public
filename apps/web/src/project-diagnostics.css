@@ -1,0 +1,59 @@
+.project-diagnostics-trigger { border: 1px solid #dce1dc; border-radius: 7px; padding: 7px 11px; background: #fff; color: #3e5747; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.project-diagnostics-trigger:hover { background: #f0f5ef; border-color: #a6b5a4; }
+.project-topbar:has(.project-diagnostics-trigger) { flex-wrap: wrap; gap: 12px; }
+.project-top-actions:has(> .project-diagnostics-trigger) { flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.project-diagnostics-trigger:focus-visible, .project-diagnostics-panel button:focus-visible { outline: 2px solid #4a7255; outline-offset: 3px; }
+.project-diagnostics-panel { position: fixed; z-index: 80; top: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; width: min(620px, calc(100vw - 36px)); padding: 24px; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #d9e2d7; border-radius: 16px; background: #fbfcf9; color: #263b2c; box-shadow: 0 16px 70px #1d33272b; font-size: 13px; line-height: 1.6; }
+.project-diagnostics-panel.project-diagnostics-embedded { position: static; inset: auto; z-index: auto; width: auto; max-width: none; padding: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.project-diagnostics-panel.project-diagnostics-embedded .diagnostics-intro { margin-top: 0; }
+.diagnostics-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.diagnostics-heading p { margin: 0 0 3px; color: #65765f; font-size: 12px; }
+.diagnostics-heading h2 { margin: 0; font-size: 24px; letter-spacing: -.04em; }
+.project-diagnostics-panel button { font: inherit; border: 1px solid #cdd9c9; background: #fff; color: #335641; padding: 7px 11px; border-radius: 7px; cursor: pointer; }
+.project-diagnostics-panel button:hover { background: #edf3e9; }
+.project-diagnostics-panel button:disabled { opacity: .55; cursor: wait; }
+.project-diagnostics-panel .diagnostics-close { border: 0; padding: 0 7px; font-size: 27px; line-height: 1.2; background: transparent; }
+.diagnostics-intro { margin: 14px 0; color: #667361; }
+.diagnostics-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.diagnostics-notice, .diagnostics-error { border-radius: 7px; padding: 10px 12px; margin: 12px 0 0; }
+.diagnostics-notice { background: #edf4e8; color: #3d5d39; }
+.diagnostics-error { background: #fbede5; color: #8a4a35; }
+.diagnostics-observed { font-size: 11px; color: #6b7766; margin: 18px 0 10px; }
+.diagnostics-section { margin-top: 12px; border: 1px solid #e0e6db; border-radius: 10px; padding: 16px; background: #fff; }
+.diagnostics-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.diagnostics-section h3 { font-size: 15px; margin: 0; letter-spacing: -.02em; }
+.diagnostics-badge { padding: 2px 9px; border-radius: 100px; font-size: 11px; white-space: nowrap; background: #eff3eb; color: #52644b; }
+.diagnostics-badge.limited { background: #fbf2df; color: #8a651c; }
+.diagnostics-badge.unavailable { background: #f9e9e0; color: #96523a; }
+.diagnostics-description { margin: 9px 0 12px; color: #6d7568; font-size: 12px; }
+.diagnostics-save-states { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.diagnostics-save-states span { padding: 3px 9px; border: 1px solid #dee7d7; border-radius: 6px; background: #f6f9f2; font-size: 11px; }
+.diagnostics-section dl { margin: 0; }
+.diagnostics-section dl > div { display: grid; grid-template-columns: minmax(105px, 35%) minmax(0, 1fr); padding: 6px 0; gap: 10px; border-bottom: 1px solid #f0f2ec; }
+.diagnostics-section dt { font-size: 12px; color: #6a7565; }
+.diagnostics-section dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: 12px; }
+.diagnostics-coverage { margin: 11px 0 0; font-size: 11px; color: #7b806e; }
+.diagnostics-codes, .diagnostics-issues { margin: 8px 0 0; padding-left: 16px; color: #806534; font-size: 12px; }
+.diagnostics-issues code { display: block; overflow-wrap: anywhere; white-space: pre-wrap; color: #4a5544; }
+.diagnostics-issues li { margin-top: 8px; }
+.diagnostics-footer { margin-top: 18px; padding-top: 12px; border-top: 1px solid #dce4d5; font-size: 11px; color: #77816f; }
+.diagnostics-footer p { margin: 4px 0; }
+@media (max-width: 560px) {
+  .project-diagnostics-panel { top: 8px; right: 8px; bottom: 8px; width: calc(100vw - 16px); padding: 16px; border-radius: 12px; }
+  .diagnostics-section { padding: 12px; }
+  .diagnostics-section dl > div { grid-template-columns: 110px minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .project-diagnostics-panel { inset: 8px; width: auto; padding: 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
+  .diagnostics-heading { gap: 10px; }
+  .diagnostics-heading > div { min-width: 0; overflow-wrap: anywhere; }
+  .diagnostics-heading h2 { font-size: 18px; line-height: 1.35; }
+  .project-diagnostics-panel button { min-height: 44px; padding: 6px 10px; font-size: 12px; }
+  .project-diagnostics-panel .diagnostics-close { flex-shrink: 0; min-width: 44px; font-size: 24px; }
+  .diagnostics-intro { margin: 12px 0; }
+  .diagnostics-observed { margin-top: 12px; }
+  .diagnostics-section { padding: 12px; border-radius: 8px; }
+  .diagnostics-section-heading { flex-wrap: wrap; gap: 6px; }
+  .diagnostics-section dl > div { grid-template-columns: minmax(88px, 35%) minmax(0, 1fr); gap: 8px; }
+  .diagnostics-footer { margin-top: 14px; }
+}

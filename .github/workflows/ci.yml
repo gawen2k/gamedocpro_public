@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -c requirements/constraints.txt -r requirements/dev.in -e .
+      - run: npm --prefix apps/web ci
+      - run: npm --prefix apps/web run build
+      - run: .venv/bin/python -m gdp.local_app --check
+      - run: .venv/bin/python scripts/export_contracts.py --check
+      - run: npm --prefix apps/web run test
+
+  # The server tests run real Git and take long in one process, so the files are divided.
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Git identity for temporary test repositories
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.invalid"
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -c requirements/constraints.txt -r requirements/dev.in -e .
+      - name: Test files of this part
+        run: |
+          ls tests/test_*.py | awk 'NR % 4 == ${{ matrix.part }}' > files.txt
+          test -s files.txt
+          xargs .venv/bin/python -m pytest < files.txt

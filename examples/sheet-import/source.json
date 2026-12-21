@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "id": "isource_11111111111111111111111111111111",
+  "project_id": "proj_fixture",
+  "storage_mode": "local",
+  "request_id": "req_import_source_example",
+  "kind": "csv",
+  "sha256": "0e9766e6f3711e2ea171c609996d270099331721f852f3bf18b2cac2a534c434",
+  "size_bytes": 109,
+  "created_at": "2026-10-15T02:30:00Z",
+  "preview": null
+}

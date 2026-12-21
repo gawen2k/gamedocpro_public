@@ -1,0 +1,7 @@
+{
+  "request_id": "req_prepare_history_example",
+  "head_oid": "1111111111111111111111111111111111111111",
+  "commit_oid": "2222222222222222222222222222222222222222",
+  "block_id": "blk_history_example",
+  "expected_document_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

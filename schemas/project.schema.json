@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "BaseWorldLink": {
+      "additionalProperties": false,
+      "description": "Another project whose modules this project builds on (ADR 0127).",
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[a-f0-9]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "modules": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Modules",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_id",
+        "modules"
+      ],
+      "title": "BaseWorldLink",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^proj_[a-f0-9]{32}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Description",
+      "type": "string"
+    },
+    "created_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T.*Z$",
+      "title": "Created At",
+      "type": "string"
+    },
+    "base_world": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BaseWorldLink"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "created_at"
+  ],
+  "title": "ProjectMetadata",
+  "type": "object"
+}

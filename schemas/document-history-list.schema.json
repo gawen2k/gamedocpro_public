@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DocumentHistoryCommit": {
+      "additionalProperties": false,
+      "properties": {
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "parent_oids": {
+          "items": {
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Parent Oids",
+          "type": "array"
+        },
+        "author_name": {
+          "maxLength": 4096,
+          "title": "Author Name",
+          "type": "string"
+        },
+        "author_email": {
+          "maxLength": 4096,
+          "title": "Author Email",
+          "type": "string"
+        },
+        "authored_at": {
+          "title": "Authored At",
+          "type": "string"
+        },
+        "committer_name": {
+          "maxLength": 4096,
+          "title": "Committer Name",
+          "type": "string"
+        },
+        "committed_at": {
+          "title": "Committed At",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 65536,
+          "title": "Message",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 65536,
+          "title": "Subject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commit_oid",
+        "parent_oids",
+        "author_name",
+        "author_email",
+        "authored_at",
+        "committer_name",
+        "committed_at",
+        "message",
+        "subject"
+      ],
+      "title": "DocumentHistoryCommit",
+      "type": "object"
+    },
+    "DocumentHistoryEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "$ref": "#/$defs/DocumentHistoryCommit"
+        },
+        "before_path": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Before Path"
+        },
+        "after_path": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "After Path"
+        },
+        "source_changed": {
+          "title": "Source Changed",
+          "type": "boolean"
+        },
+        "path_changed": {
+          "title": "Path Changed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "commit",
+        "before_path",
+        "after_path",
+        "source_changed",
+        "path_changed"
+      ],
+      "title": "DocumentHistoryEntry",
+      "type": "object"
+    },
+    "DocumentHistoryLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_page_commits": {
+          "const": 100,
+          "default": 100,
+          "title": "Max Page Commits",
+          "type": "integer"
+        },
+        "max_tree_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Tree Bytes",
+          "type": "integer"
+        },
+        "max_document_paths": {
+          "const": 2000,
+          "default": 2000,
+          "title": "Max Document Paths",
+          "type": "integer"
+        },
+        "max_document_bytes": {
+          "const": 262144,
+          "default": 262144,
+          "title": "Max Document Bytes",
+          "type": "integer"
+        },
+        "max_blocks_per_document": {
+          "const": 2000,
+          "default": 2000,
+          "title": "Max Blocks Per Document",
+          "type": "integer"
+        },
+        "max_snapshot_blocks": {
+          "const": 10000,
+          "default": 10000,
+          "title": "Max Snapshot Blocks",
+          "type": "integer"
+        },
+        "max_snapshot_document_bytes": {
+          "const": 16777216,
+          "default": 16777216,
+          "title": "Max Snapshot Document Bytes",
+          "type": "integer"
+        },
+        "max_request_object_bytes": {
+          "const": 33554432,
+          "default": 33554432,
+          "title": "Max Request Object Bytes",
+          "type": "integer"
+        },
+        "max_raw_diff_bytes": {
+          "const": 1048576,
+          "default": 1048576,
+          "title": "Max Raw Diff Bytes",
+          "type": "integer"
+        },
+        "max_commit_message_bytes": {
+          "const": 65536,
+          "default": 65536,
+          "title": "Max Commit Message Bytes",
+          "type": "integer"
+        },
+        "request_timeout_seconds": {
+          "const": 20,
+          "default": 20,
+          "title": "Request Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "DocumentHistoryLimits",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "document_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "head_oid": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Head Oid"
+    },
+    "scope": {
+      "const": "first_parent",
+      "default": "first_parent",
+      "title": "Scope",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/DocumentHistoryEntry"
+      },
+      "maxItems": 100,
+      "title": "Items",
+      "type": "array"
+    },
+    "offset": {
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "limit": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "scanned_commits": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Scanned Commits",
+      "type": "integer"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Offset"
+    },
+    "has_more": {
+      "title": "Has More",
+      "type": "boolean"
+    },
+    "shallow": {
+      "title": "Shallow",
+      "type": "boolean"
+    },
+    "limits": {
+      "$ref": "#/$defs/DocumentHistoryLimits"
+    },
+    "exclusions": {
+      "items": {
+        "enum": [
+          "unkeyed_markdown",
+          "sheet_cells",
+          "media_versions",
+          "restore",
+          "uncommitted_changes"
+        ],
+        "type": "string"
+      },
+      "title": "Exclusions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "document_id",
+    "head_oid",
+    "items",
+    "offset",
+    "limit",
+    "scanned_commits",
+    "next_offset",
+    "has_more",
+    "shallow"
+  ],
+  "title": "DocumentHistoryList",
+  "type": "object"
+}

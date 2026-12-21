@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "HistoryCommit": {
+      "additionalProperties": false,
+      "properties": {
+        "oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Oid",
+          "type": "string"
+        },
+        "committed_at": {
+          "description": "커밋 시각(UTC)입니다.",
+          "title": "Committed At",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "author_name": {
+          "description": "Git 커밋 작성자입니다. 수정자는 saves의 contributor입니다(ADR 0112).",
+          "title": "Author Name",
+          "type": "string"
+        },
+        "committed_via": {
+          "anyOf": [
+            {
+              "const": "mcp",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Committed Via"
+        },
+        "change": {
+          "description": "이 커밋에서 이 자료의 변화입니다. moved는 파일명·모듈 이동과 함께 내용도 바뀐 것입니다.",
+          "enum": [
+            "added",
+            "modified",
+            "deleted",
+            "moved"
+          ],
+          "title": "Change",
+          "type": "string"
+        },
+        "path": {
+          "description": "이 커밋 당시 자료의 원본 파일 경로입니다(시트는 바뀐 파일 하나).",
+          "title": "Path",
+          "type": "string"
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "이 커밋에 기록된 저장 작업의 가장 큰 세대입니다.",
+          "title": "Generation"
+        },
+        "saves": {
+          "description": "이 커밋이 기록한 저장 작업 전체입니다(저장 순서). 한 커밋은 고른 파일의 저장을 함께 기록하므로 다른 자료를 바꾼 저장도 섞일 수 있습니다.",
+          "items": {
+            "$ref": "#/$defs/HistorySave"
+          },
+          "title": "Saves",
+          "type": "array"
+        },
+        "saves_unknown": {
+          "description": "앱 영수증이 없거나 읽지 못한 커밋입니다(앱 밖에서 만든 커밋 등).",
+          "title": "Saves Unknown",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "oid",
+        "committed_at",
+        "subject",
+        "author_name",
+        "committed_via",
+        "change",
+        "path",
+        "generation",
+        "saves",
+        "saves_unknown"
+      ],
+      "title": "HistoryCommit",
+      "type": "object"
+    },
+    "HistoryResource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "doc",
+            "sheet",
+            "asset"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "module"
+      ],
+      "title": "HistoryResource",
+      "type": "object"
+    },
+    "HistorySave": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Operation Id"
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Generation"
+        },
+        "saved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "저장 시각(UTC)입니다. 시각을 기록하기 전의 저장이면 null입니다.",
+          "title": "Saved At"
+        },
+        "contributor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "저장 당시 기록된 수정자 이름입니다. 확인할 수 없으면 null입니다.",
+          "title": "Contributor"
+        }
+      },
+      "required": [
+        "operation_id",
+        "generation",
+        "saved_at",
+        "contributor"
+      ],
+      "title": "HistorySave",
+      "type": "object"
+    },
+    "PendingSave": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        },
+        "saved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "저장 시각(UTC)입니다. 시각을 기록하기 전의 저장이면 null입니다.",
+          "title": "Saved At"
+        },
+        "contributor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Contributor"
+        },
+        "contributor_unknown": {
+          "title": "Contributor Unknown",
+          "type": "boolean"
+        },
+        "saved": {
+          "description": "원본 파일까지 쓰기를 마쳤는지입니다.",
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "file_count": {
+          "description": "이 저장이 바꾼 이 자료의 파일 수입니다.",
+          "minimum": 0,
+          "title": "File Count",
+          "type": "integer"
+        },
+        "paths": {
+          "description": "이 저장이 바꾼 이 자료의 파일입니다(최대 10개).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "operation_id",
+        "generation",
+        "saved_at",
+        "contributor",
+        "contributor_unknown",
+        "saved",
+        "file_count",
+        "paths"
+      ],
+      "title": "PendingSave",
+      "type": "object"
+    },
+    "ResourceHistoryCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "partial": {
+          "title": "Partial",
+          "type": "boolean"
+        },
+        "total_commits": {
+          "description": "조회한 이력 안에서 이 자료를 바꾼 커밋 수입니다.",
+          "minimum": 0,
+          "title": "Total Commits",
+          "type": "integer"
+        },
+        "returned_commits": {
+          "minimum": 0,
+          "title": "Returned Commits",
+          "type": "integer"
+        },
+        "offset": {
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "next_offset": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "더 오래된 커밋을 읽을 다음 offset입니다.",
+          "title": "Next Offset"
+        },
+        "total_pending": {
+          "minimum": 0,
+          "title": "Total Pending",
+          "type": "integer"
+        },
+        "returned_pending": {
+          "minimum": 0,
+          "title": "Returned Pending",
+          "type": "integer"
+        },
+        "omitted_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "limit",
+                "char_budget",
+                "byte_budget"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Omitted Reason"
+        },
+        "history_complete": {
+          "description": "true면 첫 커밋까지 확인했습니다. false면 조회 범위보다 오래된 커밋은 목록에 없습니다.",
+          "title": "History Complete",
+          "type": "boolean"
+        },
+        "scanned_commits": {
+          "minimum": 0,
+          "title": "Scanned Commits",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "partial",
+        "total_commits",
+        "returned_commits",
+        "offset",
+        "next_offset",
+        "total_pending",
+        "returned_pending",
+        "omitted_reason",
+        "history_complete",
+        "scanned_commits"
+      ],
+      "title": "ResourceHistoryCoverage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "generation": {
+      "minimum": 0,
+      "title": "Generation",
+      "type": "integer"
+    },
+    "head": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Head"
+    },
+    "resource": {
+      "$ref": "#/$defs/HistoryResource"
+    },
+    "created_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "처음 만든 시각(UTC)입니다. 커밋이면 커밋 시각, 커밋 전이면 첫 저장 시각입니다.",
+      "title": "Created At"
+    },
+    "created_commit_oid": {
+      "anyOf": [
+        {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Created Commit Oid"
+    },
+    "created_state": {
+      "enum": [
+        "committed",
+        "pending",
+        "unknown"
+      ],
+      "title": "Created State",
+      "type": "string"
+    },
+    "pending": {
+      "description": "이 자료를 바꾼 커밋 전 저장입니다(최근 순).",
+      "items": {
+        "$ref": "#/$defs/PendingSave"
+      },
+      "title": "Pending",
+      "type": "array"
+    },
+    "commits": {
+      "description": "이 자료를 바꾼 커밋입니다(최근 순).",
+      "items": {
+        "$ref": "#/$defs/HistoryCommit"
+      },
+      "title": "Commits",
+      "type": "array"
+    },
+    "coverage": {
+      "$ref": "#/$defs/ResourceHistoryCoverage"
+    }
+  },
+  "required": [
+    "generation",
+    "head",
+    "resource",
+    "created_at",
+    "created_commit_oid",
+    "created_state",
+    "pending",
+    "commits",
+    "coverage"
+  ],
+  "title": "ResourceHistory",
+  "type": "object"
+}

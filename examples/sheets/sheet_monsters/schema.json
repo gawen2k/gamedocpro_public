@@ -1,0 +1,65 @@
+{
+  "aliases": [],
+  "columns": [
+    {
+      "description": "선행 0을 보존하는 업무 코드",
+      "editable": true,
+      "id": "col_code",
+      "kind": "text",
+      "label": "코드",
+      "nullable": false
+    },
+    {
+      "description": "가상 몬스터 이름",
+      "editable": true,
+      "id": "col_name",
+      "kind": "text",
+      "label": "이름",
+      "nullable": false
+    },
+    {
+      "constraints": {
+        "maximum": 100000,
+        "minimum": 0
+      },
+      "description": "검증용 정수",
+      "editable": true,
+      "id": "col_hp",
+      "kind": "integer",
+      "label": "체력",
+      "nullable": false
+    },
+    {
+      "description": "보스 여부",
+      "editable": true,
+      "id": "col_is_boss",
+      "kind": "boolean",
+      "label": "보스",
+      "nullable": false
+    },
+    {
+      "constraints": {
+        "rounding": "half_even",
+        "scale": 2
+      },
+      "description": "검증용 소수 정밀도",
+      "editable": true,
+      "id": "col_drop_rate",
+      "kind": "decimal",
+      "label": "드롭률",
+      "nullable": true
+    }
+  ],
+  "description": "M0 예제, 사용자 게임 기획 아님",
+  "format_version": 1,
+  "id": "sheet_monsters",
+  "module": "exploration",
+  "related_ids": [
+    "doc_example"
+  ],
+  "status": "draft",
+  "tags": [
+    "예제"
+  ],
+  "title": "가상 몬스터"
+}

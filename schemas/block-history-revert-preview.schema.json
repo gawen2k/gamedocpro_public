@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DocumentHistoryBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "position": {
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "kind": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "body": {
+          "maxLength": 262144,
+          "title": "Body",
+          "type": "string"
+        },
+        "attrs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attrs",
+          "type": "object"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 262144,
+          "title": "Source",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "body_start": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "Body Start",
+          "type": "integer"
+        },
+        "body_end": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "Body End",
+          "type": "integer"
+        },
+        "editable": {
+          "title": "Editable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "block_id",
+        "document_id",
+        "path",
+        "position",
+        "kind",
+        "body",
+        "attrs",
+        "digest",
+        "source",
+        "start",
+        "end",
+        "body_start",
+        "body_end",
+        "editable"
+      ],
+      "title": "DocumentHistoryBlock",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Digest",
+      "type": "string"
+    },
+    "document_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "block_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Block Id",
+      "type": "string"
+    },
+    "path": {
+      "maxLength": 4096,
+      "title": "Path",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 1000,
+      "title": "Title",
+      "type": "string"
+    },
+    "head_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Head Oid",
+      "type": "string"
+    },
+    "commit_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Commit Oid",
+      "type": "string"
+    },
+    "parent_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Parent Oid",
+      "type": "string"
+    },
+    "source_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Digest",
+      "type": "string"
+    },
+    "projected_source_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Projected Source Digest",
+      "type": "string"
+    },
+    "target_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Target Digest",
+      "type": "string"
+    },
+    "current_source": {
+      "maxLength": 262144,
+      "title": "Current Source",
+      "type": "string"
+    },
+    "projected_source": {
+      "maxLength": 262144,
+      "title": "Projected Source",
+      "type": "string"
+    },
+    "current_block": {
+      "$ref": "#/$defs/DocumentHistoryBlock"
+    },
+    "before": {
+      "maxLength": 65536,
+      "title": "Before",
+      "type": "string"
+    },
+    "after": {
+      "maxLength": 65536,
+      "title": "After",
+      "type": "string"
+    },
+    "diff": {
+      "maxLength": 131072,
+      "minLength": 1,
+      "title": "Diff",
+      "type": "string"
+    },
+    "changed_files": {
+      "const": 1,
+      "default": 1,
+      "title": "Changed Files",
+      "type": "integer"
+    },
+    "changed_resources": {
+      "const": 1,
+      "default": 1,
+      "title": "Changed Resources",
+      "type": "integer"
+    },
+    "read_count": {
+      "const": 2,
+      "default": 2,
+      "title": "Read Count",
+      "type": "integer"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "digest",
+    "document_id",
+    "block_id",
+    "path",
+    "title",
+    "head_oid",
+    "commit_oid",
+    "parent_oid",
+    "source_digest",
+    "projected_source_digest",
+    "target_digest",
+    "current_source",
+    "projected_source",
+    "current_block",
+    "before",
+    "after",
+    "diff"
+  ],
+  "title": "BlockHistoryRevertPreview",
+  "type": "object"
+}

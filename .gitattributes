@@ -1,0 +1,18 @@
+/AGENTS.md text eol=lf
+/CLAUDE.md text eol=lf
+/README*.md text eol=lf
+/SECURITY.md text eol=lf
+/.gitignore text eol=lf
+/.editorconfig text eol=lf
+/.gitattributes text eol=lf
+/pyproject.toml text eol=lf
+/requirements/** text eol=lf
+/scripts/** text eol=lf
+/tests/** text eol=lf
+/docs/** text eol=lf
+# The export fixture hashes exact UTF-8 BOM and CSV CRLF bytes.
+/examples/sheet-export/data.csv -text -diff
+/examples/document-export/document.md -text -diff
+/examples/sheet-import/data.csv -text -diff
+/examples/document-import/document.md -text -diff
+/docs/images/** binary

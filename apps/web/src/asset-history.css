@@ -1,0 +1,12 @@
+.asset-history .history-commit { display: flex; flex-direction: column; gap: 6px; }
+.asset-history code, .asset-history p, .asset-history strong { overflow-wrap: anywhere; }
+.asset-history .history-version { min-width: 0; }
+.asset-history .history-version > button { margin: 12px 0; }
+.asset-history-file { margin: 12px 0; border: 1px solid #cddcf3; border-radius: 8px; background: #f5f8fe; padding: 12px; }
+.asset-history-file img, .asset-history-file video { display: block; max-width: 100%; max-height: 420px; object-fit: contain; margin: 10px auto; }
+.asset-history-file audio { width: 100%; }
+.asset-history-file a { display: inline-block; margin-top: 8px; }
+.asset-history-reference { margin: 16px 0; padding: 14px; border: 1px solid #dce5f2; border-radius: 8px; }
+.asset-history-reference > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.asset-history pre { max-width: 100%; overflow: auto; }
+@media (max-width: 700px) { .asset-history .history-pair { grid-template-columns: minmax(0, 1fr); } .asset-history-reference { padding: 10px; } .asset-history-file { padding: 8px; } }

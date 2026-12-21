@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ColumnConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "maximum": 28,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "rounding": {
+          "anyOf": [
+            {
+              "enum": [
+                "half_even",
+                "half_up",
+                "down"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rounding"
+        },
+        "enum_values": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enum Values"
+        },
+        "unique": {
+          "default": false,
+          "title": "Unique",
+          "type": "boolean"
+        },
+        "ref_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "row",
+                "doc",
+                "sheet",
+                "asset"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref Kind"
+        }
+      },
+      "title": "ColumnConstraints",
+      "type": "object"
+    },
+    "SheetImportColumnMap": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "maximum": 255,
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "column_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Id"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "text",
+                "integer",
+                "decimal",
+                "boolean",
+                "enum",
+                "ref",
+                "asset_ref"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "nullable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nullable"
+        },
+        "null_token": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Null Token"
+        },
+        "constraints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ColumnConstraints"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "position"
+      ],
+      "title": "SheetImportColumnMap",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^isource_[a-f0-9]{32}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "expected_source_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Expected Source Sha256",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "new",
+        "append",
+        "patch",
+        "own_zip"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "target_sheet_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Sheet Id"
+    },
+    "has_header": {
+      "default": true,
+      "title": "Has Header",
+      "type": "boolean"
+    },
+    "columns": {
+      "items": {
+        "$ref": "#/$defs/SheetImportColumnMap"
+      },
+      "maxItems": 256,
+      "title": "Columns",
+      "type": "array"
+    },
+    "row_id_position": {
+      "anyOf": [
+        {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Row Id Position"
+    },
+    "title": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Title",
+      "type": "string"
+    },
+    "module": {
+      "default": "imported",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+      "title": "Module",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "source_id",
+    "expected_source_sha256",
+    "mode"
+  ],
+  "title": "SheetImportPrepareInput",
+  "type": "object"
+}

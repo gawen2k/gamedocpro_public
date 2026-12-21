@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ReferenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "embed_media",
+            "embed_sheet",
+            "embed_view",
+            "link",
+            "cell_ref",
+            "related",
+            "view_of"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SearchReference"
+        },
+        "source_title": {
+          "title": "Source Title",
+          "type": "string"
+        },
+        "source_module": {
+          "title": "Source Module",
+          "type": "string"
+        },
+        "source_status": {
+          "title": "Source Status",
+          "type": "string"
+        },
+        "source_group": {
+          "enum": [
+            "current",
+            "archived"
+          ],
+          "title": "Source Group",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SearchReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_state": {
+          "enum": [
+            "current",
+            "archived",
+            "moved",
+            "missing"
+          ],
+          "title": "Target State",
+          "type": "string"
+        },
+        "excerpt": {
+          "maxLength": 200,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "source_title",
+        "source_module",
+        "source_status",
+        "source_group",
+        "target",
+        "target_id",
+        "target_state",
+        "excerpt",
+        "count"
+      ],
+      "title": "ReferenceItem",
+      "type": "object"
+    },
+    "SearchReference": {
+      "additionalProperties": false,
+      "description": "Location and explicit observation scope; no caller-provided URL/path.",
+      "properties": {
+        "target_kind": {
+          "enum": [
+            "doc",
+            "block",
+            "sheet",
+            "row",
+            "cell",
+            "asset",
+            "view"
+          ],
+          "title": "Target Kind",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "block_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Id"
+        },
+        "row_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Id"
+        },
+        "column_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Id"
+        },
+        "observed_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Digest"
+        },
+        "digest_scope": {
+          "enum": [
+            "resource",
+            "block",
+            "row",
+            "schema"
+          ],
+          "title": "Digest Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_kind",
+        "resource_id",
+        "digest_scope"
+      ],
+      "title": "SearchReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "target": {
+      "$ref": "#/$defs/SearchReference"
+    },
+    "target_title": {
+      "title": "Target Title",
+      "type": "string"
+    },
+    "target_group": {
+      "enum": [
+        "current",
+        "archived"
+      ],
+      "title": "Target Group",
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "incoming",
+        "outgoing"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "contained",
+        "exact"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ReferenceItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "total_count": {
+      "minimum": 0,
+      "title": "Total Count",
+      "type": "integer"
+    },
+    "returned_count": {
+      "minimum": 0,
+      "title": "Returned Count",
+      "type": "integer"
+    },
+    "current_count": {
+      "minimum": 0,
+      "title": "Current Count",
+      "type": "integer"
+    },
+    "archived_count": {
+      "minimum": 0,
+      "title": "Archived Count",
+      "type": "integer"
+    },
+    "counts_by_kind": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "title": "Counts By Kind",
+      "type": "object"
+    },
+    "has_more": {
+      "title": "Has More",
+      "type": "boolean"
+    },
+    "next_cursor": {
+      "anyOf": [
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Cursor"
+    },
+    "manifest_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Manifest Digest",
+      "type": "string"
+    },
+    "query_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Query Digest",
+      "type": "string"
+    },
+    "generation": {
+      "minimum": 0,
+      "title": "Generation",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "target",
+    "target_title",
+    "target_group",
+    "direction",
+    "scope",
+    "items",
+    "total_count",
+    "returned_count",
+    "current_count",
+    "archived_count",
+    "counts_by_kind",
+    "has_more",
+    "next_cursor",
+    "manifest_digest",
+    "query_digest",
+    "generation"
+  ],
+  "title": "ReferenceQueryResult",
+  "type": "object"
+}

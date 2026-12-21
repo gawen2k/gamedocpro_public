@@ -1,0 +1,126 @@
+/* Shared top-left controls of every app screen: 설정 and the PROJECT pull-down. */
+.workspace-mode-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #d9e1d4;
+  border-radius: 10px;
+  background: #eef2ea;
+}
+.workspace-switch-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 11px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: #52624c !important;
+  font-size: 12.5px !important;
+  font-weight: 650;
+  letter-spacing: .01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease, box-shadow .14s ease;
+}
+.workspace-switch-item:hover:not(:disabled) {
+  background: #e2e9dc !important;
+  color: #263a31 !important;
+}
+.workspace-switch-item:focus-visible {
+  outline: 3px solid #98b586;
+  outline-offset: 2px;
+}
+.workspace-switch-item[aria-expanded="true"] {
+  background: #fff !important;
+  color: #244732 !important;
+  box-shadow: 0 1px 3px rgba(34, 54, 42, .14);
+}
+/* Set apart from each screen's own button and link rules, which would otherwise restyle the menu. */
+.workspace-project-menu {
+  position: absolute; z-index: 90; top: calc(100% + 8px); left: 0; display: flex; flex-direction: column;
+  width: min(320px, calc(100vw - 24px)); max-height: min(70vh, 520px); padding: 6px;
+  border: 1px solid #dde4d6; border-radius: 12px; background: #fff; box-shadow: 0 16px 40px rgba(38, 58, 49, .18);
+  color: #263a31; font-size: 13.5px; letter-spacing: 0; text-align: left;
+}
+.workspace-project-list { flex: 1 1 auto; min-height: 0; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.workspace-project-menu :is(.workspace-project-list, .workspace-project-new) a { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 10px; border-radius: 8px; color: #33453a; font-weight: 500; text-decoration: none; }
+.workspace-project-menu a > svg { flex: 0 0 auto; color: #71806a; }
+.workspace-project-menu :is(.workspace-project-list, .workspace-project-new) a:hover { background: #eef2e8; color: #263a31; text-decoration: none; }
+.workspace-project-menu a:focus-visible { outline: 3px solid #98b586; outline-offset: -3px; }
+.workspace-project-menu a[aria-current="true"] { background: #e5eddd; font-weight: 700; }
+.workspace-project-menu a[aria-disabled="true"] { cursor: progress; }
+.workspace-project-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace-project-menu small { flex: 0 0 auto; color: #66745c; font-size: 12px; font-weight: 500; }
+.workspace-project-note { margin: 0; padding: 10px; color: #66745c; font-size: 13px; }
+.workspace-project-alert { margin: 0 0 6px; padding: 10px 12px; border-radius: 8px; background: #fff3ea; color: #8d4a2d; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.workspace-project-alert p { margin: 0 0 6px; }
+.workspace-project-alert button { min-height: 32px; padding: 0 10px; border: 1px solid #e3c3ad; border-radius: 7px; background: #fff; color: #8d4a2d; font: inherit; font-weight: 600; cursor: pointer; }
+.workspace-project-new { flex: 0 0 auto; margin-top: 6px; padding-top: 6px; border-top: 1px solid #e4e8e0; }
+.workspace-project-menu .workspace-project-new a { color: #2f5a3f; font-weight: 650; }
+@media (max-width: 760px) {
+  .workspace-mode-switch { order: 0; padding: 2px; }
+  .workspace-switch-item { min-height: 36px; padding: 0 9px !important; font-size: 12px !important; }
+  .workspace-project-menu :is(.workspace-project-list, .workspace-project-new) a { min-height: 44px; }
+}
+
+/* Mobile top bar menu and navigation drawer. Desktop layout is untouched. */
+.doc-topbar-more, .doc-drawer-toggle, .doc-drawer-close, .doc-drawer-backdrop { display: none; }
+.doc-topbar-actions { display: contents; }
+
+@media (max-width: 760px) {
+  /* Beat the static top bar of the narrow-screen layout so the menu anchors under it. */
+  .doc-workspace > .doc-topbar { position: relative; }
+  .doc-workspace > .doc-topbar > .doc-project-heading { order: 1; }
+  .doc-drawer-toggle { display: inline-flex; align-items: center; gap: 6px; order: -1; min-height: 44px; padding: 0 12px !important; border: 1px solid #dce4ef; border-radius: 8px; background: #fff; color: #273247; font-weight: 650; }
+  .doc-topbar-more { display: inline-grid; place-items: center; order: 0; min-width: 44px; min-height: 44px; margin-left: auto; padding: 0 !important; border: 1px solid #dce4ef; border-radius: 8px; background: #fff; color: #44506a; font-size: 20px !important; line-height: 1; }
+  .doc-topbar-more[aria-expanded="true"] { background: #eef3ff; border-color: #c9d8f8; }
+  .doc-topbar-actions { display: none; }
+  .doc-topbar-actions.is-open {
+    display: grid; gap: 2px; position: absolute; z-index: 80; right: max(12px, env(safe-area-inset-right)); top: calc(100% - 8px);
+    width: min(280px, calc(100vw - 24px)); max-height: calc(100dvh - 120px); overflow-y: auto; padding: 6px;
+    background: #fff; border: 1px solid #e1e6ef; border-radius: 12px; box-shadow: 0 14px 36px rgba(28, 35, 50, .18);
+  }
+  .doc-topbar-actions.is-open > button, .doc-topbar-actions.is-open > a {
+    display: flex; align-items: center; justify-content: flex-start; width: 100%; min-height: 44px; margin: 0;
+    padding: 10px 12px !important; border: 0 !important; border-radius: 8px !important; background: transparent !important;
+    color: #273247; font-size: 14px !important; text-align: left; box-shadow: none;
+  }
+  .doc-topbar-actions.is-open > a { color: #273247 !important; }
+  .doc-topbar-actions.is-open > button:hover, .doc-topbar-actions.is-open > a:hover { background: #f4f7fd !important; }
+  .doc-topbar-actions.is-open > button[aria-expanded="true"] { color: #2350c4; font-weight: 700; }
+  .doc-drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 74; background: rgba(15, 23, 42, .38); }
+}
+
+/* Desktop project management menu (only when TopbarActions has `menu`). */
+.doc-topbar-manage { display: contents; }
+@media (min-width: 761px) {
+  .doc-topbar-more.doc-topbar-more-desktop { display: inline-grid; place-items: center; order: 2; width: 38px; height: 38px; padding: 0 !important; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #4a5a43; font-size: 18px !important; line-height: 1; }
+  .doc-topbar-more.doc-topbar-more-desktop:hover, .doc-topbar-more.doc-topbar-more-desktop[aria-expanded="true"] { background: #e3ebdc; color: #2f5a3f; }
+  .doc-topbar-actions:has(> .doc-topbar-manage) { display: flex; align-items: center; gap: 4px; order: 1; position: relative; }
+  .doc-topbar-actions > .doc-topbar-manage { display: none; }
+  .doc-topbar-actions.is-open > .doc-topbar-manage {
+    display: grid; gap: 2px; position: absolute; z-index: 80; right: -42px; top: calc(100% + 10px); width: 260px; padding: 6px;
+    background: #fff; border: 1px solid #e4e8e0; border-radius: 12px; box-shadow: 0 16px 40px rgba(38, 58, 49, .16);
+  }
+  .doc-topbar-actions.is-open > .doc-topbar-manage > button, .doc-topbar-actions.is-open > .doc-topbar-manage > a {
+    display: flex; align-items: center; width: 100%; min-height: 38px; margin: 0; padding: 8px 12px !important; border: 0 !important; border-radius: 8px !important;
+    background: transparent !important; color: #3f5136 !important; font-size: 13.5px !important; font-weight: 500; text-align: left; box-shadow: none; white-space: nowrap;
+  }
+  .doc-topbar-actions.is-open > .doc-topbar-manage > :is(button, a):hover { background: #eef2e8 !important; }
+}
+@media (max-width: 760px) {
+  .doc-topbar-actions.is-open > .doc-topbar-manage { display: contents; }
+  .doc-topbar-actions.is-open > .doc-topbar-manage > button, .doc-topbar-actions.is-open > .doc-topbar-manage > a {
+    display: flex; align-items: center; justify-content: flex-start; width: 100%; min-height: 44px; margin: 0;
+    padding: 10px 12px !important; border: 0 !important; border-radius: 8px !important; background: transparent !important;
+    color: #273247 !important; font-size: 14px !important; text-align: left; box-shadow: none;
+  }
+}

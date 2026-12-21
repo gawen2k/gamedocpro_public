@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ProposalError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProposalError",
+      "type": "object"
+    },
+    "SheetSchemaReviewSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^sreview_[a-f0-9]{32}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "storage": {
+          "const": "local",
+          "title": "Storage",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "expected_schema_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Schema Digest",
+          "type": "string"
+        },
+        "preview_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Preview Digest",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "no_change",
+            "applied",
+            "discarded",
+            "conflicted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "freshness": {
+          "enum": [
+            "current",
+            "historical",
+            "conflicted"
+          ],
+          "title": "Freshness",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProposalError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "project_id",
+        "storage",
+        "sheet_id",
+        "request_id",
+        "expected_schema_digest",
+        "preview_digest",
+        "revision",
+        "status",
+        "freshness",
+        "created_at"
+      ],
+      "title": "SheetSchemaReviewSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "storage": {
+      "const": "local",
+      "title": "Storage",
+      "type": "string"
+    },
+    "sheet_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Sheet Id",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/SheetSchemaReviewSummary"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "total": {
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    },
+    "limit": {
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offset": {
+      "maximum": 1000,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "storage",
+    "sheet_id",
+    "items",
+    "total",
+    "limit",
+    "offset",
+    "digest"
+  ],
+  "title": "SheetSchemaReviewList",
+  "type": "object"
+}

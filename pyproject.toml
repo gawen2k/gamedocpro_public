@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gdp"
+version = "0.1.0a0"
+description = "GameDocPro (게임닥) — game design files in local Git, with a built-in AI assistant and optional MCP connections"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "gawen2k (Motisoft)"}]
+keywords = ["game-design", "documentation", "git", "mcp", "local-first", "fastapi"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Web Environment",
+  "Framework :: FastAPI",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Games/Entertainment",
+]
+requires-python = ">=3.12,<3.13"
+dynamic = ["dependencies"]
+
+[project.urls]
+Homepage = "https://motisoft.net"
+Repository = "https://github.com/gawen2k/gamedocpro_public"
+Issues = "https://github.com/gawen2k/gamedocpro_public/issues"
+
+[project.scripts]
+gdp-tool = "gdp.tool_cli:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements/runtime.in"]}
+
+[tool.setuptools.packages.find]
+where = ["services/backend"]
+
+[tool.setuptools.package-data]
+# Product Agent Skills served by the MCP server (docs/dev/agent-skills.md).
+gdp = ["agent_skills/manifest.toml", "agent_skills/*/SKILL.md", "agent_skills/*/references/*.md"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".venv", ".worktrees", ".runtime", "scratch", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["scripts", "tests", "services/backend/gdp"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: isolated filesystem, Git or SQLite integration; no user data",
+    "slow: longer running tests, reported separately when needed",
+]

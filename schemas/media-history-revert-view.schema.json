@@ -1,0 +1,855 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "format_version": {
+          "const": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "audio",
+            "video",
+            "file"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "draft",
+            "review",
+            "approved",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "description_status": {
+          "enum": [
+            "provided",
+            "missing",
+            "needs_review"
+          ],
+          "title": "Description Status",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "source_capture_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Capture Id"
+        },
+        "blob": {
+          "$ref": "#/$defs/AssetBlob"
+        },
+        "original_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Filename"
+        }
+      },
+      "required": [
+        "format_version",
+        "id",
+        "kind",
+        "module",
+        "status",
+        "title",
+        "description",
+        "description_status",
+        "tags",
+        "source_capture_id",
+        "blob"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "AssetBlob": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "extension": {
+          "pattern": "^[a-z0-9]{1,10}$",
+          "title": "Extension",
+          "type": "string"
+        },
+        "mime_type": {
+          "title": "Mime Type",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sha256",
+        "extension",
+        "mime_type",
+        "size_bytes"
+      ],
+      "title": "AssetBlob",
+      "type": "object"
+    },
+    "AssetHistoryVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "title": "Path",
+          "type": "string"
+        },
+        "metadata_blob_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Metadata Blob Oid",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 1048576,
+          "title": "Source",
+          "type": "string"
+        },
+        "asset": {
+          "$ref": "#/$defs/Asset"
+        },
+        "blob_path": {
+          "maxLength": 4096,
+          "title": "Blob Path",
+          "type": "string"
+        },
+        "content_blob_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Blob Oid"
+        },
+        "content_git_size": {
+          "anyOf": [
+            {
+              "maximum": 134217728,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Git Size"
+        }
+      },
+      "required": [
+        "asset_id",
+        "path",
+        "metadata_blob_oid",
+        "digest",
+        "source",
+        "asset",
+        "blob_path",
+        "content_blob_oid",
+        "content_git_size"
+      ],
+      "title": "AssetHistoryVersion",
+      "type": "object"
+    },
+    "DocumentHistoryBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "position": {
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "kind": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "body": {
+          "maxLength": 262144,
+          "title": "Body",
+          "type": "string"
+        },
+        "attrs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attrs",
+          "type": "object"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 262144,
+          "title": "Source",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "body_start": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "Body Start",
+          "type": "integer"
+        },
+        "body_end": {
+          "maximum": 262144,
+          "minimum": 0,
+          "title": "Body End",
+          "type": "integer"
+        },
+        "editable": {
+          "title": "Editable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "block_id",
+        "document_id",
+        "path",
+        "position",
+        "kind",
+        "body",
+        "attrs",
+        "digest",
+        "source",
+        "start",
+        "end",
+        "body_start",
+        "body_end",
+        "editable"
+      ],
+      "title": "DocumentHistoryBlock",
+      "type": "object"
+    },
+    "MediaHistoryRevertCheckpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "initial_head_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Initial Head Oid",
+          "type": "string"
+        },
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "title": "Path",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "committed": {
+          "const": true,
+          "default": true,
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "verified_at": {
+          "title": "Verified At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "initial_head_oid",
+        "commit_oid",
+        "document_id",
+        "path",
+        "digest",
+        "verified_at"
+      ],
+      "title": "MediaHistoryRevertCheckpoint",
+      "type": "object"
+    },
+    "MediaHistoryRevertExecution": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "deterministic_media_history_revert",
+          "default": "deterministic_media_history_revert",
+          "title": "Kind",
+          "type": "string"
+        },
+        "provider": {
+          "const": "none",
+          "default": "none",
+          "title": "Provider",
+          "type": "string"
+        },
+        "model_invoked": {
+          "const": false,
+          "default": false,
+          "title": "Model Invoked",
+          "type": "boolean"
+        },
+        "real_cli_blocked": {
+          "const": true,
+          "default": true,
+          "title": "Real Cli Blocked",
+          "type": "boolean"
+        }
+      },
+      "title": "MediaHistoryRevertExecution",
+      "type": "object"
+    },
+    "MediaHistoryRevertLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_jobs": {
+          "const": 64,
+          "default": 64,
+          "title": "Max Jobs",
+          "type": "integer"
+        },
+        "max_actions": {
+          "const": 32,
+          "default": 32,
+          "title": "Max Actions",
+          "type": "integer"
+        },
+        "max_record_bytes": {
+          "const": 8388608,
+          "default": 8388608,
+          "title": "Max Record Bytes",
+          "type": "integer"
+        },
+        "max_total_record_bytes": {
+          "const": 134217728,
+          "default": 134217728,
+          "title": "Max Total Record Bytes",
+          "type": "integer"
+        },
+        "max_public_bytes": {
+          "const": 2097152,
+          "default": 2097152,
+          "title": "Max Public Bytes",
+          "type": "integer"
+        },
+        "max_document_bytes": {
+          "const": 262144,
+          "default": 262144,
+          "title": "Max Document Bytes",
+          "type": "integer"
+        },
+        "max_block_body_bytes": {
+          "const": 65536,
+          "default": 65536,
+          "title": "Max Block Body Bytes",
+          "type": "integer"
+        },
+        "max_diff_bytes": {
+          "const": 131072,
+          "default": 131072,
+          "title": "Max Diff Bytes",
+          "type": "integer"
+        }
+      },
+      "title": "MediaHistoryRevertLimits",
+      "type": "object"
+    },
+    "MediaHistoryRevertPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "block_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "title": "Path",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 1000,
+          "title": "Title",
+          "type": "string"
+        },
+        "head_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Head Oid",
+          "type": "string"
+        },
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "parent_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Parent Oid",
+          "type": "string"
+        },
+        "source_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Digest",
+          "type": "string"
+        },
+        "projected_source_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Projected Source Digest",
+          "type": "string"
+        },
+        "target_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Target Digest",
+          "type": "string"
+        },
+        "current_source": {
+          "maxLength": 262144,
+          "title": "Current Source",
+          "type": "string"
+        },
+        "projected_source": {
+          "maxLength": 262144,
+          "title": "Projected Source",
+          "type": "string"
+        },
+        "current_block": {
+          "$ref": "#/$defs/DocumentHistoryBlock"
+        },
+        "source_asset_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Source Asset Id",
+          "type": "string"
+        },
+        "target_asset_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Target Asset Id",
+          "type": "string"
+        },
+        "historical_before_asset": {
+          "$ref": "#/$defs/AssetHistoryVersion"
+        },
+        "historical_after_asset": {
+          "$ref": "#/$defs/AssetHistoryVersion"
+        },
+        "source_asset": {
+          "$ref": "#/$defs/Asset"
+        },
+        "source_asset_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Asset Digest",
+          "type": "string"
+        },
+        "target_asset": {
+          "$ref": "#/$defs/Asset"
+        },
+        "target_asset_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Target Asset Digest",
+          "type": "string"
+        },
+        "before": {
+          "maxLength": 65536,
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "maxLength": 65536,
+          "title": "After",
+          "type": "string"
+        },
+        "diff": {
+          "maxLength": 131072,
+          "minLength": 1,
+          "title": "Diff",
+          "type": "string"
+        },
+        "changed_files": {
+          "const": 1,
+          "default": 1,
+          "title": "Changed Files",
+          "type": "integer"
+        },
+        "changed_resources": {
+          "const": 1,
+          "default": 1,
+          "title": "Changed Resources",
+          "type": "integer"
+        },
+        "read_count": {
+          "const": 4,
+          "default": 4,
+          "title": "Read Count",
+          "type": "integer"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "digest",
+        "document_id",
+        "block_id",
+        "path",
+        "title",
+        "head_oid",
+        "commit_oid",
+        "parent_oid",
+        "source_digest",
+        "projected_source_digest",
+        "target_digest",
+        "current_source",
+        "projected_source",
+        "current_block",
+        "source_asset_id",
+        "target_asset_id",
+        "historical_before_asset",
+        "historical_after_asset",
+        "source_asset",
+        "source_asset_digest",
+        "target_asset",
+        "target_asset_digest",
+        "before",
+        "after",
+        "diff"
+      ],
+      "title": "MediaHistoryRevertPreview",
+      "type": "object"
+    },
+    "ProposalError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProposalError",
+      "type": "object"
+    },
+    "ProposalReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        },
+        "saved": {
+          "const": true,
+          "default": true,
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "committed": {
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "synced": {
+          "const": false,
+          "default": false,
+          "title": "Synced",
+          "type": "boolean"
+        },
+        "commit_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit Oid"
+        }
+      },
+      "required": [
+        "operation_id",
+        "generation",
+        "committed"
+      ],
+      "title": "ProposalReceipt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "available": {
+      "const": true,
+      "default": true,
+      "title": "Available",
+      "type": "boolean"
+    },
+    "id": {
+      "pattern": "^mrevert_[a-f0-9]{32}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "document_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "block_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Block Id",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "preview_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Preview Digest",
+      "type": "string"
+    },
+    "revision": {
+      "maximum": 1000000,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "applied",
+        "discarded",
+        "conflicted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "freshness": {
+      "enum": [
+        "current",
+        "historical",
+        "conflicted"
+      ],
+      "title": "Freshness",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finished At"
+    },
+    "preview": {
+      "$ref": "#/$defs/MediaHistoryRevertPreview"
+    },
+    "checkpoint_status": {
+      "default": "not_started",
+      "enum": [
+        "not_started",
+        "pending",
+        "recorded"
+      ],
+      "title": "Checkpoint Status",
+      "type": "string"
+    },
+    "checkpoint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MediaHistoryRevertCheckpoint"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "receipt": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProposalReceipt"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProposalError"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "execution": {
+      "$ref": "#/$defs/MediaHistoryRevertExecution"
+    },
+    "limits": {
+      "$ref": "#/$defs/MediaHistoryRevertLimits"
+    }
+  },
+  "required": [
+    "id",
+    "asset_id",
+    "project_id",
+    "document_id",
+    "block_id",
+    "request_id",
+    "preview_digest",
+    "revision",
+    "status",
+    "freshness",
+    "created_at",
+    "preview"
+  ],
+  "title": "MediaHistoryRevertView",
+  "type": "object"
+}

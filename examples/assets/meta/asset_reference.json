@@ -1,0 +1,21 @@
+{
+  "blob": {
+    "extension": "png",
+    "mime_type": "image/png",
+    "sha256": "00dac1bbe2d4f31bd6c031d70a098deba4b628975b4bcf6563e98911d1575e69",
+    "size_bytes": 69
+  },
+  "description": "사용자 설명: 숲 입구 분위기의 자리표시자. 픽셀 의미 분석 없음.",
+  "description_status": "provided",
+  "format_version": 1,
+  "id": "asset_reference",
+  "kind": "image",
+  "module": "exploration",
+  "original_filename": "placeholder.png",
+  "source_capture_id": "capture_example",
+  "status": "draft",
+  "tags": [
+    "예제"
+  ],
+  "title": "단색 숲 자리표시자"
+}

@@ -1,0 +1,11 @@
+{
+  "target": {
+    "target_kind": "sheet",
+    "resource_id": "sheet_monsters"
+  },
+  "direction": "incoming",
+  "scope": "contained",
+  "kinds": ["embed_sheet", "link", "cell_ref", "related"],
+  "archive": "current_first",
+  "limit": 50
+}

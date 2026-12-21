@@ -1,0 +1,44 @@
+.sheet-saved-views { border: 1px solid #e1e8f2; border-radius: 9px; background: #fff; padding: 0 16px 16px; margin: 16px 0; }
+.sheet-saved-views nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+.sheet-view-save { border-top: 1px solid #edf1f7; padding-top: 16px; margin-bottom: 16px; }
+.sheet-column-setting { display: flex; align-items: center; gap: 4px; }
+.sheet-column-setting > button { padding: 4px 7px; }
+.sheet-view-save > label { max-width: 400px; }
+.sheet-attach { margin: 18px 0; }
+.sheet-attach fieldset { border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0; }
+.sheet-attach label { display: grid; gap: 8px; font-size: 13px; }
+.sheet-attach select { width: 100%; padding: 9px; border: 1px solid #d8e1ed; border-radius: 6px; background: white; font: inherit; }
+.document-sheet-embed { min-width: 0; padding: 12px; border: 1px solid #e1e8f2; border-radius: 10px; background: #fbfcfe; }
+.sheet-embedded.doc-workspace { min-height: 0; background: transparent; }
+.sheet-embedded > .doc-topbar, .sheet-embedded .doc-sidebar, .sheet-embedded .sheet-view-options, .sheet-embedded .sheet-summary, .sheet-embedded .sheet-page-size { display: none; }
+.sheet-embedded .sheet-layout { display: grid; grid-template-columns: minmax(0, 1fr) 210px; height: auto; min-height: 0; }
+.sheet-embedded .doc-main { overflow: visible; }
+.sheet-embedded .sheet-main-content { padding: 0 12px 0 0; }
+.sheet-embedded .doc-document-heading { margin-bottom: 12px; }
+.sheet-embedded .doc-document-heading h1 { font-size: 18px; }
+.sheet-embedded .doc-document-heading p { font-size: 12px; margin: 4px 0; }
+.sheet-embedded .sheet-context { display: block; grid-column: auto; position: static; height: auto; padding: 0 0 0 12px; border-left: 1px solid #e1e8f2; }
+.sheet-embedded .sheet-context > h2 { font-size: 14px; }
+.sheet-embedded .sheet-context .doc-context-card { display: none; }
+.sheet-embedded .sheet-cell-inspector { margin-top: 12px; }
+.sheet-embedded .sheet-actions { gap: 6px; margin: 10px 0; }
+.sheet-embedded button { font-size: 12px; padding: 6px 8px; }
+.sheet-embedded .sheet-paste { margin-top: 8px; padding: 12px; }
+.sheet-embedded .sheet-paste h2 { font-size: 14px; margin-bottom: 5px; }
+.sheet-embedded .sheet-paste p { margin: 5px 0; }
+.sheet-embedded .sheet-paste textarea { height: 52px; }
+@media (max-width: 1000px) { .sheet-embedded .sheet-layout { grid-template-columns: minmax(0, 1fr); } .sheet-embedded .sheet-context { padding: 12px 0 0; border-left: 0; border-top: 1px solid #e1e8f2; } .sheet-attach fieldset { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .document-sheet-embed { padding: 8px; }
+  .sheet-embedded .sheet-main-content { padding: 0; }
+  .sheet-embedded .sheet-context { grid-column: 1; }
+  .sheet-embedded button { min-height: 44px; }
+  .sheet-embedded .doc-document-heading h1 { font-size: 16px; }
+  .sheet-saved-views { margin: 12px 0; padding: 0 12px 12px; }
+  .sheet-saved-views nav { gap: 6px 12px; font-size: 12px; }
+  .sheet-saved-views button { min-height: 44px; font-size: 12px; }
+  .sheet-view-save { padding-top: 12px; margin-bottom: 12px; }
+  .sheet-attach { margin: 12px 0; }
+  .sheet-attach fieldset { gap: 12px; }
+  .sheet-attach select { min-height: 44px; font-size: 16px; }
+}

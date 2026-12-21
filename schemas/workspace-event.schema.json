@@ -1,0 +1,611 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DiagnosticCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "scope": {
+          "enum": [
+            "journal_and_pending_paths",
+            "local_tracked_git",
+            "original_metadata",
+            "cache_metadata",
+            "registered_runtime"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "codes": {
+          "items": {
+            "enum": [
+              "uninitialized",
+              "journal_invalid",
+              "pending_recovery",
+              "reconciliation_required",
+              "pending_conflict",
+              "git_unavailable",
+              "git_changed",
+              "source_invalid",
+              "source_limit",
+              "source_changed",
+              "cache_missing",
+              "cache_invalid",
+              "cache_sidecars",
+              "cache_changed",
+              "cache_stale",
+              "freshness_unknown",
+              "budget_exceeded",
+              "runtime_unverified"
+            ],
+            "type": "string"
+          },
+          "maxItems": 24,
+          "title": "Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "complete",
+        "scope",
+        "codes"
+      ],
+      "title": "DiagnosticCoverage",
+      "type": "object"
+    },
+    "DiagnosticsGit": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "limited",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/DiagnosticCoverage"
+        },
+        "head_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Head Oid"
+        },
+        "branch": {
+          "anyOf": [
+            {
+              "maxLength": 4096,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Branch"
+        },
+        "detached": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Detached"
+        },
+        "remote_configured": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Remote Configured"
+        },
+        "remote_sync": {
+          "const": "unverified",
+          "default": "unverified",
+          "title": "Remote Sync",
+          "type": "string"
+        },
+        "tracked_changed_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tracked Changed Count"
+        },
+        "staged_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Staged Count"
+        },
+        "unstaged_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unstaged Count"
+        }
+      },
+      "required": [
+        "status",
+        "coverage",
+        "head_oid",
+        "branch",
+        "detached",
+        "remote_configured",
+        "tracked_changed_count",
+        "staged_count",
+        "unstaged_count"
+      ],
+      "title": "DiagnosticsGit",
+      "type": "object"
+    },
+    "DiagnosticsStorage": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "limited",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/DiagnosticCoverage"
+        },
+        "journal": {
+          "enum": [
+            "initialized",
+            "uninitialized",
+            "unavailable"
+          ],
+          "title": "Journal",
+          "type": "string"
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Generation"
+        },
+        "pending_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pending Count"
+        },
+        "saved": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Saved"
+        },
+        "committed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Committed"
+        },
+        "recovery_required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recovery Required"
+        },
+        "reconciliation_required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reconciliation Required"
+        },
+        "pending_conflict_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pending Conflict Count"
+        },
+        "conflict_scope": {
+          "const": "pending_paths",
+          "default": "pending_paths",
+          "title": "Conflict Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "coverage",
+        "journal",
+        "generation",
+        "pending_count",
+        "saved",
+        "committed",
+        "recovery_required",
+        "reconciliation_required",
+        "pending_conflict_count"
+      ],
+      "title": "DiagnosticsStorage",
+      "type": "object"
+    },
+    "WorkspaceJobStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "status": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation Id"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "request_id",
+        "revision",
+        "status"
+      ],
+      "title": "WorkspaceJobStatus",
+      "type": "object"
+    },
+    "WorkspaceStatusSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "epoch": {
+          "pattern": "^[a-f0-9]{32}$",
+          "title": "Epoch",
+          "type": "string"
+        },
+        "sequence": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "cursor": {
+          "maxLength": 49,
+          "pattern": "^[a-f0-9]{32}:[0-9]{1,16}$",
+          "title": "Cursor",
+          "type": "string"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "storage": {
+          "$ref": "#/$defs/DiagnosticsStorage"
+        },
+        "git": {
+          "$ref": "#/$defs/DiagnosticsGit"
+        },
+        "synced": {
+          "const": false,
+          "default": false,
+          "title": "Synced",
+          "type": "boolean"
+        },
+        "jobs": {
+          "items": {
+            "$ref": "#/$defs/WorkspaceJobStatus"
+          },
+          "maxItems": 512,
+          "title": "Jobs",
+          "type": "array"
+        },
+        "source_manifest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Manifest"
+        },
+        "external_change": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "External Change"
+        },
+        "issues": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_id",
+        "epoch",
+        "sequence",
+        "cursor",
+        "observed_at",
+        "storage",
+        "git",
+        "jobs",
+        "source_manifest",
+        "external_change",
+        "issues"
+      ],
+      "title": "WorkspaceStatusSnapshot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "epoch": {
+      "pattern": "^[a-f0-9]{32}$",
+      "title": "Epoch",
+      "type": "string"
+    },
+    "sequence": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "cursor": {
+      "maxLength": 49,
+      "pattern": "^[a-f0-9]{32}:[0-9]{1,16}$",
+      "title": "Cursor",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "workspace.snapshot",
+        "workspace.reset",
+        "workspace.external_change",
+        "workspace.recovery_required",
+        "resource.saved",
+        "catalog.updated",
+        "search.updated",
+        "summary.stale",
+        "job.started",
+        "job.progress",
+        "job.answer_delta",
+        "job.awaiting_review",
+        "job.completed",
+        "job.failed",
+        "job.cancelled",
+        "git.commit_queued",
+        "git.committed",
+        "git.sync_failed"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "occurred_at": {
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Id"
+    },
+    "operation_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Operation Id"
+    },
+    "resource_ids": {
+      "items": {
+        "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+        "type": "string"
+      },
+      "maxItems": 256,
+      "title": "Resource Ids",
+      "type": "array"
+    },
+    "generation": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generation"
+    },
+    "job": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WorkspaceJobStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WorkspaceStatusSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "preview_text": {
+      "anyOf": [
+        {
+          "maxLength": 4096,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Preview Text"
+    }
+  },
+  "required": [
+    "project_id",
+    "epoch",
+    "sequence",
+    "cursor",
+    "type",
+    "occurred_at"
+  ],
+  "title": "WorkspaceEvent",
+  "type": "object"
+}

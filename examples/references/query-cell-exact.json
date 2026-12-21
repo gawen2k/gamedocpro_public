@@ -1,0 +1,10 @@
+{
+  "target": {
+    "target_kind": "cell",
+    "resource_id": "sheet_monsters",
+    "row_id": "row_goblin",
+    "column_id": "col_hp"
+  },
+  "direction": "incoming",
+  "scope": "exact"
+}

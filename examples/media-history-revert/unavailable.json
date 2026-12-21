@@ -1,0 +1,9 @@
+{
+  "available": false,
+  "project_id": "proj_example",
+  "document_id": "doc_reference",
+  "block_id": "blk_media",
+  "asset_id": "asset_reference",
+  "reason": "asset_missing",
+  "current_location": null
+}

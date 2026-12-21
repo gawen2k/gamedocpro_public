@@ -1,0 +1,113 @@
+{
+  "format_version": 1,
+  "project_id": "proj_fixture",
+  "sheet_id": "sheet_monsters",
+  "observed_at": "2026-10-15T02:00:00Z",
+  "storage_mode": "local",
+  "storage": {
+    "journal": "uninitialized",
+    "generation": null,
+    "pending_count": null,
+    "saved": null,
+    "committed": null
+  },
+  "format": "csv",
+  "data_file": "data.csv",
+  "delimiter": ",",
+  "data_sha256": "1e7603a79e0af7694f76b3b4c3a2f33bebb5487b9ba3d0eddd9926dec7baff55",
+  "schema_source": "{\n  \"aliases\": [],\n  \"columns\": [\n    {\n      \"description\": \"선행 0을 보존하는 업무 코드\",\n      \"editable\": true,\n      \"id\": \"col_code\",\n      \"kind\": \"text\",\n      \"label\": \"코드\",\n      \"nullable\": false\n    },\n    {\n      \"description\": \"가상 몬스터 이름\",\n      \"editable\": true,\n      \"id\": \"col_name\",\n      \"kind\": \"text\",\n      \"label\": \"이름\",\n      \"nullable\": false\n    },\n    {\n      \"constraints\": {\n        \"maximum\": 100000,\n        \"minimum\": 0\n      },\n      \"description\": \"검증용 정수\",\n      \"editable\": true,\n      \"id\": \"col_hp\",\n      \"kind\": \"integer\",\n      \"label\": \"체력\",\n      \"nullable\": false\n    },\n    {\n      \"description\": \"보스 여부\",\n      \"editable\": true,\n      \"id\": \"col_is_boss\",\n      \"kind\": \"boolean\",\n      \"label\": \"보스\",\n      \"nullable\": false\n    },\n    {\n      \"constraints\": {\n        \"rounding\": \"half_even\",\n        \"scale\": 2\n      },\n      \"description\": \"검증용 소수 정밀도\",\n      \"editable\": true,\n      \"id\": \"col_drop_rate\",\n      \"kind\": \"decimal\",\n      \"label\": \"드롭률\",\n      \"nullable\": true\n    }\n  ],\n  \"description\": \"M0 예제, 사용자 게임 기획 아님\",\n  \"format_version\": 1,\n  \"id\": \"sheet_monsters\",\n  \"module\": \"exploration\",\n  \"related_ids\": [\n    \"doc_example\"\n  ],\n  \"status\": \"draft\",\n  \"tags\": [\n    \"예제\"\n  ],\n  \"title\": \"가상 몬스터\"\n}\n",
+  "schema_sha256": "3c2dc0869a0183a7e924131d48f03b733ed19f1089dccaf42c9bacd2f15f5974",
+  "source_files": [
+    {
+      "path": "sheets/sheet_monsters/rows/75.jsonl",
+      "sha256": "ca8c6f7a71ed351569ecaea1fe7f69a3959d6476d5d822de753683b09336e273",
+      "size_bytes": 148
+    },
+    {
+      "path": "sheets/sheet_monsters/rows/ad.jsonl",
+      "sha256": "a01857d97c28ae2dee4519a41287d03a694a382ecef783243f02f2065d765d75",
+      "size_bytes": 147
+    },
+    {
+      "path": "sheets/sheet_monsters/rows/d6.jsonl",
+      "sha256": "fee3eabe1accc4834d4790fc98ed3102386c3cddc9adfc63837f8b4f61c07167",
+      "size_bytes": 153
+    },
+    {
+      "path": "sheets/sheet_monsters/schema.json",
+      "sha256": "3c2dc0869a0183a7e924131d48f03b733ed19f1089dccaf42c9bacd2f15f5974",
+      "size_bytes": 1383
+    }
+  ],
+  "source_digest": "8dc9230148db970b7af2b111937f70985035f709179e943b192a79172da57907",
+  "columns": [
+    {
+      "position": 2,
+      "schema_position": 0,
+      "column_id": "col_code",
+      "label": "코드",
+      "kind": "text"
+    },
+    {
+      "position": 3,
+      "schema_position": 1,
+      "column_id": "col_name",
+      "label": "이름",
+      "kind": "text"
+    },
+    {
+      "position": 4,
+      "schema_position": 2,
+      "column_id": "col_hp",
+      "label": "체력",
+      "kind": "integer"
+    },
+    {
+      "position": 5,
+      "schema_position": 3,
+      "column_id": "col_is_boss",
+      "label": "보스",
+      "kind": "boolean"
+    },
+    {
+      "position": 6,
+      "schema_position": 4,
+      "column_id": "col_drop_rate",
+      "label": "드롭률",
+      "kind": "decimal"
+    }
+  ],
+  "row_count": 3,
+  "column_count": 5,
+  "formula_columns_excluded": 0,
+  "row_order": "row_id",
+  "include_archived": true,
+  "profile": {
+    "id": "parkd-delimited-text-v1",
+    "encoding": "utf-8",
+    "bom": true,
+    "line_ending": "CRLF",
+    "quoting": "all",
+    "text_prefix": "'",
+    "null_token": "\\N",
+    "boolean_true": "true",
+    "boolean_false": "false",
+    "integer_plain_max_digits": 15,
+    "fixed_columns": [
+      "row_id",
+      "status"
+    ]
+  },
+  "limits": {
+    "max_file_bytes": 8388608,
+    "max_original_bytes": 33554432,
+    "max_shards": 256,
+    "max_columns": 256,
+    "max_rows": 10000,
+    "max_stored_cells": 100000,
+    "max_data_bytes": 33554432,
+    "max_manifest_bytes": 33554432,
+    "max_zip_bytes": 67108864,
+    "request_timeout_seconds": 20
+  }
+}

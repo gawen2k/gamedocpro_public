@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A fixed location without an observation digest; same shape rules as search.",
+  "properties": {
+    "target_kind": {
+      "enum": [
+        "doc",
+        "block",
+        "sheet",
+        "row",
+        "cell",
+        "asset",
+        "view"
+      ],
+      "title": "Target Kind",
+      "type": "string"
+    },
+    "resource_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Resource Id",
+      "type": "string"
+    },
+    "block_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Block Id"
+    },
+    "row_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Row Id"
+    },
+    "column_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Column Id"
+    }
+  },
+  "required": [
+    "target_kind",
+    "resource_id"
+  ],
+  "title": "ReferenceTarget",
+  "type": "object"
+}

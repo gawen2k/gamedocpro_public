@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^idsource_[a-f0-9]{32}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "expected_source_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Expected Source Sha256",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "new",
+        "replace"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "target_document_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Document Id"
+    },
+    "title": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Title",
+      "type": "string"
+    },
+    "module": {
+      "default": "imported",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+      "title": "Module",
+      "type": "string"
+    },
+    "status": {
+      "default": "draft",
+      "enum": [
+        "idea",
+        "draft",
+        "review",
+        "approved",
+        "archived"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "source_id",
+    "expected_source_sha256",
+    "mode"
+  ],
+  "title": "DocumentImportPrepareInput",
+  "type": "object"
+}

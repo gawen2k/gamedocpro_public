@@ -1,0 +1,280 @@
+/*
+ * Document workspace layout (stage 1–2 redesign): compact top bar with one save chip,
+ * a single right panel with tabs (outline · Git history · references), lighter blocks.
+ * Scoped to `.doc-v2` so the sheet and media workspaces keep their current layout.
+ */
+.doc-v2 {
+  --dv-ink: #263a31; --dv-muted: #697461; --dv-faint: #9aa68f; --dv-green: #365d45; --dv-green-2: #2f5a3f;
+  --dv-soft: #e3ebdc; --dv-soft-2: #eef2e8; --dv-line: #e4e8e0; --dv-paper: #fafbf8; --dv-side: #f2f4ee;
+  --doc-line: var(--dv-line); --doc-muted: var(--dv-muted);
+  color: var(--dv-ink); background: var(--dv-paper);
+}
+.doc-v2 button:focus-visible, .doc-v2 a:focus-visible, .doc-v2 input:focus-visible, .doc-v2 textarea:focus-visible { outline: 3px solid #a9c79a; outline-offset: 2px; }
+.doc-v2 .doc-primary { background: var(--dv-green); border-color: var(--dv-green); color: #fff; }
+.doc-v2 .doc-primary:hover { background: var(--dv-green-2); }
+.doc-v2 h1 { color: var(--dv-ink); }
+
+/* ---------- top bar ---------- */
+.doc-v2 > .doc-topbar { gap: 10px; padding: 10px 14px 10px 18px; border-bottom-color: var(--dv-line); }
+.doc-v2 .doc-project-heading { gap: 8px; }
+.doc-v2 .doc-project-heading strong { font-size: 18px; font-weight: 750; letter-spacing: -.03em; max-width: 320px; }
+.doc-save-chip-wrap { position: relative; flex: 0 0 auto; }
+.doc-save-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 12px !important; border: 1px solid #d6e2cf; border-radius: 999px !important; background: #f3f7f0; color: #3b6248; font-size: 12.5px !important; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.doc-save-dot { width: 8px; height: 8px; border-radius: 50%; background: #3f8f5c; flex: 0 0 auto; }
+.doc-save-chip-pending { border-color: #efd9a6; background: #fdf6e6; color: #8a5a10; }
+.doc-save-chip-pending .doc-save-dot { background: #d18a2a; }
+.doc-save-chip-external { border-color: #f0c7bf; background: #fdf0ed; color: #a33a2b; }
+.doc-save-chip-external .doc-save-dot { background: #c9503d; }
+.doc-save-chip-unknown { border-color: var(--dv-line); background: #f6f7f3; color: var(--dv-muted); }
+.doc-save-chip-unknown .doc-save-dot { background: #b3bba8; }
+.doc-save-chip[aria-expanded="true"] { box-shadow: 0 0 0 3px #d9e7d0; }
+.doc-save-popover { position: absolute; z-index: 85; top: calc(100% + 8px); left: 0; width: 290px; padding: 14px; background: #fff; border: 1px solid var(--dv-line); border-radius: 12px; box-shadow: 0 16px 40px rgba(38, 58, 49, .16); color: var(--dv-ink); }
+.doc-save-popover h2 { margin: 0 0 8px; font-size: 12px; color: var(--dv-muted); font-weight: 700; }
+.doc-save-popover dl { display: grid; gap: 6px; margin: 0 0 10px; }
+.doc-save-popover dl > div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; font-size: 13px; }
+.doc-save-popover dt { color: var(--dv-muted); white-space: nowrap; }
+.doc-save-popover dd { margin: 0; font-weight: 600; }
+.doc-save-popover p { margin: 0 0 10px; color: var(--dv-muted); font-size: 12px; line-height: 1.55; }
+.doc-status-slot { flex: 0 0 auto; display: flex; align-items: center; }
+.doc-status-slot:empty { display: none; }
+.doc-v2 .doc-topbar-actions { margin-left: auto; }
+.doc-v2 .doc-topbar-tools { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
+.doc-v2 .doc-tool { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 11px !important; border: 1px solid transparent; border-radius: 9px !important; background: transparent; color: #4a5a43; font-size: 13px !important; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.doc-v2 .doc-tool:hover, .doc-v2 .doc-tool[aria-expanded="true"], .doc-v2 .doc-tool[aria-pressed="true"] { background: var(--dv-soft); color: var(--dv-green-2); }
+.doc-v2 .doc-tool-search { min-width: 220px; border-color: #d9dfd0; background: var(--dv-paper); color: #8f9b85; font-weight: 500; margin-right: 6px; }
+.doc-v2 .doc-tool-search kbd { margin-left: auto; padding: 1px 5px; border: 1px solid var(--dv-line); border-radius: 5px; background: #fff; color: #7c8872; font: 600 11px/1.4 inherit; }
+.doc-v2 .doc-tool-icon { width: 38px; justify-content: center; padding: 0 !important; }
+.doc-v2 .doc-tool-icon > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- layout and right panel ---------- */
+/* The right panel takes a column only while it is shown (document history/references open as a toggle). */
+.doc-v2 > .doc-layout { grid-template-columns: var(--sidebar-width, 252px) minmax(0, 1fr); }
+.doc-v2.doc-sidebar-closed > .doc-layout { grid-template-columns: 28px minmax(0, 1fr); }
+.doc-v2 > .doc-layout:has(> .doc-panel:not([hidden])) { grid-template-columns: var(--sidebar-width, 252px) minmax(0, 1fr) 340px; }
+.doc-v2.doc-sidebar-closed > .doc-layout:has(> .doc-panel:not([hidden])) { grid-template-columns: 28px minmax(0, 1fr) 340px; }
+.doc-v2 > .doc-layout:has(> .doc-panel:not([hidden]):is([data-panel="history"], [data-panel="references"])) { grid-template-columns: var(--sidebar-width, 252px) minmax(0, 1fr) 420px; }
+.doc-v2.doc-sidebar-closed > .doc-layout:has(> .doc-panel:not([hidden]):is([data-panel="history"], [data-panel="references"])) { grid-template-columns: 28px minmax(0, 1fr) 420px; }
+.doc-sidebar-resizing, .doc-sidebar-resizing * { cursor: col-resize !important; user-select: none !important; }
+.doc-layout > .doc-panel[hidden] { display: none !important; }
+.doc-panel-close { display: grid; place-items: center; flex: 0 0 auto; align-self: center; width: 32px; height: 32px; margin-left: 4px; padding: 0 !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; color: #6f7a67; cursor: pointer; }
+.doc-panel-close:hover { background: var(--dv-soft-2) !important; color: var(--dv-green-2); }
+.doc-v2 .doc-sidebar { background: var(--dv-side); border-right-color: var(--dv-line); }
+.doc-v2 .doc-new { background: var(--dv-green); border-color: var(--dv-green); color: #fff; }
+.doc-v2 .doc-refresh { border-color: var(--dv-line); color: var(--dv-muted); }
+.doc-panel { position: sticky; top: 65px; height: calc(100vh - 65px); min-width: 0; display: flex; flex-direction: column; background: #fff; border-left: 1px solid var(--dv-line); }
+.doc-panel-tabs { display: flex; gap: 2px; flex: 0 0 46px; align-items: flex-end; padding: 0 10px; border-bottom: 1px solid var(--dv-line); }
+.doc-panel-tabs > button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 40px; padding: 0 6px !important; border: 0; border-radius: 8px 8px 0 0 !important; background: transparent; color: #6f7a67; font-size: 13px !important; font-weight: 600; cursor: pointer; }
+.doc-panel-tabs > button:hover:not(:disabled) { color: var(--dv-green-2); background: var(--dv-soft-2); }
+.doc-panel-tabs > button[aria-selected="true"] { color: var(--dv-green-2); box-shadow: inset 0 -2px 0 var(--dv-green); }
+.doc-panel-tabs > button:disabled { opacity: .45; cursor: default; }
+.doc-panel-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; }
+.doc-panel-body > [hidden] { display: none !important; }
+.doc-panel .doc-outline { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; }
+.doc-panel .doc-outline h3 { margin: 0 0 8px; font-size: 12px; color: var(--dv-muted); font-weight: 700; }
+.doc-panel .doc-outline a { display: block; padding: 7px 10px; border-radius: 7px; color: #4a5a43; font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.doc-panel .doc-outline a:hover { background: var(--dv-soft-2); }
+.doc-panel .doc-outline a[aria-current] { background: var(--dv-soft-2); color: var(--dv-green-2); font-weight: 650; box-shadow: inset 2px 0 0 var(--dv-green); }
+.doc-panel .document-history { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.doc-panel .history-pair { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- document heading ---------- */
+.doc-v2 .doc-main-content { max-width: 860px; }
+.doc-v2 .doc-document-heading { align-items: flex-start; }
+.doc-v2 .doc-document-actions { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.doc-v2 .doc-edit-action { height: 34px; padding: 0 14px !important; border: 1px solid var(--dv-green); border-radius: 8px !important; background: var(--dv-green); color: #fff; font-size: 13px !important; white-space: nowrap; cursor: pointer; }
+.doc-v2 .doc-edit-action:disabled { opacity: .45; cursor: default; }
+.doc-v2 .doc-icon-action, .doc-v2 .chrome-menu-toggle { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0 !important; border: 1px solid var(--dv-line); border-radius: 8px !important; background: #fff; color: #4a5a43; cursor: pointer; }
+.doc-v2 .doc-icon-action:hover:not(:disabled), .doc-v2 .chrome-menu-toggle:hover, .doc-v2 .chrome-menu-toggle[aria-expanded="true"] { background: var(--dv-soft-2); color: var(--dv-green-2); }
+.doc-v2 .doc-icon-action:disabled { opacity: .45; cursor: default; }
+.chrome-menu-wrap { position: relative; }
+.chrome-menu { position: absolute; z-index: 60; right: 0; top: calc(100% + 6px); display: grid; gap: 2px; min-width: 210px; padding: 6px; background: #fff; border: 1px solid #e4e8e0; border-radius: 12px; box-shadow: 0 16px 40px rgba(38, 58, 49, .16); }
+.chrome-menu > button, .chrome-menu > a { display: flex; align-items: center; width: 100%; min-height: 36px; padding: 8px 12px !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; color: #3f5136; font-size: 13.5px !important; text-align: left; white-space: nowrap; cursor: pointer; }
+.chrome-menu > :is(button, a):hover { background: #eef2e8 !important; }
+
+/* ---------- blocks ---------- */
+.doc-v2 .doc-block { position: relative; scroll-margin-top: 90px; }
+.doc-v2 .doc-block-text { border-color: transparent; background: transparent; box-shadow: none; overflow: visible; margin-bottom: 6px; border-radius: 10px; }
+.doc-v2 .doc-block-text > .doc-block-heading { position: absolute; z-index: 2; top: 6px; right: 8px; padding: 0; border: 0; background: transparent; gap: 4px; }
+.doc-v2 .doc-block-text > .doc-block-heading > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.doc-v2 .doc-block-text .doc-block-heading > a { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--dv-line); border-radius: 7px; background: #fff; color: #7c8872; }
+.doc-v2 .doc-block-text .document-block-edit { position: absolute; z-index: 2; top: 6px; right: 8px; min-height: 28px; margin: 0 !important; padding: 0 10px !important; border: 1px solid var(--dv-line); border-radius: 7px !important; background: #fff; color: #4a5a43; font-size: 12px !important; }
+.doc-v2 .doc-block-text .document-block-edit-icon { display: inline-grid; place-items: center; width: 32px; padding: 0 !important; }
+.doc-v2 .doc-block-text .tiptap, .doc-v2 .doc-block-text .document-block-prose { padding: 12px 18px; font-size: 15px; line-height: 1.8; }
+.doc-v2 .doc-block-text .document-block-view .tiptap > p:last-child:has(> br:only-child) { display: none; }
+.doc-v2 .doc-block-text .document-block-view .tiptap > :last-child, .doc-v2 .doc-block-text .document-block-view .document-block-prose > :last-child { margin-bottom: 0; }
+.doc-v2 .doc-block-text .tiptap > :first-child, .doc-v2 .doc-block-text .document-block-prose > :first-child { margin-top: 0; }
+.doc-v2 .doc-block-text:hover, .doc-v2 .doc-block-text:focus-within { background: #fff; border-color: var(--dv-line); }
+.doc-v2 .doc-block-highlighted { border-color: #b7cfa8 !important; box-shadow: 0 0 0 3px #e3eedc; }
+.doc-v2 .doc-block-editing { background: #fff; border-color: var(--dv-line) !important; box-shadow: 0 4px 18px rgba(38, 58, 49, .06); }
+.doc-v2 .doc-block-editing > .doc-block-heading { position: static; justify-content: flex-end; padding: 6px 8px; border-bottom: 1px solid var(--dv-line); }
+.doc-v2 .doc-block-media, .doc-v2 .doc-block-sheet, .doc-v2 .doc-block-raw { border-color: var(--dv-line); border-radius: 12px; }
+.doc-v2 .doc-block-media > .doc-block-heading, .doc-v2 .doc-block-sheet > .doc-block-heading, .doc-v2 .doc-block-raw > .doc-block-heading { background: #fbfcfa; border-bottom-color: var(--dv-line); color: var(--dv-muted); }
+/* The block shortcut (↗) and a document media block's Git history/reference tools stay mounted, so
+   fixed block links, ?block= routes and their handlers keep working, but they are not shown in the
+   document body and release their space. Text blocks have nothing else visible in the heading, so the
+   whole heading row goes. The media library page keeps its own history/reference tools. */
+.doc-v2 .doc-block-text > .doc-block-heading,
+.doc-v2 .doc-block > .doc-block-heading > a,
+.doc-v2 .doc-block-media .media-card-history-actions { display: none !important; }
+/* A media block reads like a text block: no frame or "미디어 참조" heading row, only a soft outline
+   on hover/focus. */
+.doc-v2 .doc-block-media { border-color: transparent; background: transparent; box-shadow: none; margin-bottom: 6px; border-radius: 10px; }
+.doc-v2 .doc-block-media > .doc-block-heading:not(.media-section-heading) { display: none; }
+.doc-v2 .doc-block-media:hover, .doc-v2 .doc-block-media:focus-within { background: #fff; border-color: var(--dv-line); }
+.doc-v2 .doc-block-media .media-card { padding: 12px 18px; }
+/* Block tools appear on hover or keyboard focus where a pointer can hover; touch keeps them visible. */
+@media (hover: hover) {
+  .doc-v2 .doc-block-text:not(.doc-block-editing) > .doc-block-heading,
+  .doc-v2 .doc-block-text:not(.doc-block-editing) .document-block-edit { opacity: 0; transition: opacity .12s; }
+  .doc-v2 .doc-block-text.doc-block-text:is(:hover, :focus-within) > .doc-block-heading,
+  .doc-v2 .doc-block-text:is(:hover, :focus-within) .document-block-edit { opacity: 1; }
+}
+.doc-v2 .doc-tabs a[aria-current="page"] { color: var(--dv-ink); }
+
+@media (max-width: 1150px) {
+  .doc-v2 > .doc-layout, .doc-v2 > .doc-layout:has(> .doc-panel:not([hidden])), .doc-v2 > .doc-layout:has(> .doc-panel:not([hidden]):is([data-panel="history"], [data-panel="references"])) { grid-template-columns: var(--sidebar-width, 210px) minmax(0, 1fr); }
+  .doc-v2.doc-sidebar-closed > .doc-layout, .doc-v2.doc-sidebar-closed > .doc-layout:has(> .doc-panel:not([hidden])), .doc-v2.doc-sidebar-closed > .doc-layout:has(> .doc-panel:not([hidden]):is([data-panel="history"], [data-panel="references"])) { grid-template-columns: 28px minmax(0, 1fr); }
+  .doc-panel { grid-column: 2; position: static; height: auto; border-left: 0; border-top: 1px solid var(--dv-line); }
+  .doc-panel-body { overflow: visible; }
+  .doc-v2 .doc-tool-search { min-width: 0; }
+  .doc-v2 .doc-tool-search kbd { display: none; }
+}
+@media (max-width: 760px) {
+  .doc-v2 .doc-topbar-actions .doc-tool, .doc-v2 .doc-topbar-actions .doc-tool-icon { width: 100%; justify-content: flex-start; }
+  .doc-v2 .doc-topbar-actions .doc-tool-icon > span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .doc-v2 .doc-topbar-tools { gap: 2px; }
+  .doc-v2 .doc-topbar-tools > .doc-tool-icon { width: 44px; min-height: 44px; }
+  .doc-v2 .doc-tool-search { margin: 0; border-color: transparent; background: transparent; color: #273247; font-weight: 500; }
+  .doc-v2 .doc-tool-search kbd { display: none; }
+  .doc-v2 .doc-topbar-actions { margin-left: 0; }
+  .doc-v2 .doc-save-chip-wrap { order: 3; }
+  .doc-v2 .doc-status-slot { order: 3; }
+  .doc-save-popover { width: min(290px, calc(100vw - 32px)); }
+  .doc-v2 .doc-icon-action, .doc-v2 .chrome-menu-toggle { width: 44px; height: 44px; }
+  /* Anchor the document menu to the action row so it never leaves the viewport. */
+  .doc-v2 .doc-document-actions { position: relative; }
+  .doc-v2 .chrome-menu-wrap { position: static; }
+  .doc-v2 .chrome-menu { left: 0; right: auto; max-width: calc(100vw - 32px); }
+  .doc-v2 .chrome-menu > button, .doc-v2 .chrome-menu > a { min-height: 44px; }
+  .doc-v2 .doc-block-text > .doc-block-heading { position: static; justify-content: flex-end; padding: 4px 4px 0; }
+  .doc-v2 .doc-block-text .document-block-edit { position: static; margin: 4px 14px 8px !important; min-height: 44px; }
+  .doc-v2 .doc-block-text .document-block-edit-icon { width: 44px; }
+  .doc-v2 .doc-block-text .doc-block-heading > a { min-height: 44px; min-width: 44px; }
+  .doc-panel { position: static; height: auto; }
+  .doc-panel-tabs > button { min-height: 44px; }
+}
+
+/* ---------- sheet workspace (standalone) ---------- */
+.sheet-v2 .sheet-main-content { max-width: none; }
+.sheet-v2 .doc-document-heading { align-items: center; gap: 12px; margin-bottom: 10px; padding-bottom: 12px; }
+.sheet-v2 .doc-document-heading > div:first-child { flex: 1; min-width: 0; }
+.sheet-v2 .doc-document-heading h1 { margin-bottom: 2px; font-size: clamp(22px, 2vw, 28px); }
+.sheet-v2 .doc-document-heading > div:first-child > p:last-child { margin: 0; color: var(--dv-muted); font-size: 13px; }
+.sheet-v2 .doc-document-heading > a { color: var(--dv-green-2); font-size: 13px; white-space: nowrap; }
+.sheet-v2 .sheet-heading-actions { gap: 6px; }
+.sheet-v2 .sheet-authoring-trigger { min-height: 34px; padding: 0 12px !important; border: 1px solid var(--dv-line); border-radius: 8px !important; background: #fff; color: #4a5a43; font-size: 13px !important; font-weight: 600; white-space: nowrap; }
+.sheet-v2 .sheet-saved-views { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 8px; padding: 8px 12px; border-color: var(--dv-line); border-radius: 10px; }
+.sheet-v2 .sheet-saved-views > .sheet-actions { margin: 0; }
+.sheet-v2 .sheet-saved-views > nav { order: -1; align-items: center; gap: 6px; }
+.sheet-v2 .sheet-saved-views > nav:not(:empty)::before { content: "보기"; color: var(--dv-muted); font-size: 12px; font-weight: 700; margin-right: 2px; }
+.sheet-v2 .sheet-saved-views > nav > a { padding: 4px 10px; border: 1px solid var(--dv-line); border-radius: 999px; background: #fff; color: #4a5a43; font-size: 12.5px; }
+.sheet-v2 .sheet-view-save { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.sheet-v2 .sheet-view-save > label { display: flex; align-items: center; gap: 8px; margin: 0; max-width: none; font-size: 12px; white-space: nowrap; }
+.sheet-v2 .sheet-view-save > label > input { width: 200px; margin: 0; padding: 7px 10px; font-size: 13px; }
+.sheet-v2 .sheet-view-save > .doc-muted { display: none; }
+.sheet-v2 .sheet-view-save > .sheet-actions { margin: 0; gap: 6px; }
+.sheet-v2 .sheet-view-save > .sheet-actions > button { min-height: 32px; padding: 0 10px; font-size: 12px; }
+.sheet-v2 .sheet-summary { display: inline-flex; padding: 6px 12px 6px 0; font-size: 12px; }
+.sheet-v2 .sheet-summary > span { background: var(--dv-soft-2); color: #55634c; border-radius: 999px; }
+.sheet-v2 .sheet-page-size { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; white-space: nowrap; font-size: 12px; }
+.sheet-v2 .sheet-page-size > select { width: auto; margin: 0; padding: 4px 8px; }
+.sheet-v2 .sheet-view-options { margin: 0 0 6px; border-color: var(--dv-line); }
+.sheet-v2 .sheet-actions { margin: 8px 0; gap: 6px; }
+.sheet-v2 .sheet-actions > button, .sheet-v2 .sheet-selection-actions > button { min-height: 32px; padding: 0 11px; border: 1px solid var(--dv-line); background: #fff; color: #4a5a43; font-size: 12.5px; }
+.sheet-v2 .sheet-actions > .doc-primary { background: var(--dv-green); border-color: var(--dv-green); color: #fff; }
+.sheet-v2 .sheet-selection-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border: 1px solid #cfdec4; border-radius: 10px; background: #eef5e9; }
+.sheet-v2 .sheet-selection-actions[data-empty] { display: none; }
+.sheet-v2 .sheet-selection-count { color: var(--dv-green-2); font-size: 12.5px; font-weight: 700; }
+.sheet-v2 .sheet-paste, .sheet-v2 .sheet-current-values { border-color: var(--dv-line); }
+.sheet-panel .sheet-context { padding: 0; }
+.sheet-panel .sheet-context > h2 { font-size: 14px; }
+.sheet-panel-refresh { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--dv-line); }
+.sheet-panel-refresh > button { width: 100%; min-height: 34px; border: 1px solid var(--dv-line); background: #fff; color: var(--dv-muted); font-size: 12px; }
+
+/* ---------- media workspace ---------- */
+.media-gallery-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.media-gallery-head h1 { margin: 0; }
+.media-gallery ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.media-gallery a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 14px; border: 1px solid var(--dv-line); border-radius: 12px; background: #fff; }
+.media-gallery a:hover { border-color: #b7c6ad; }
+.media-gallery-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: var(--dv-soft-2); color: var(--dv-green-2); }
+.media-gallery strong { font-size: 14.5px; overflow-wrap: anywhere; }
+.media-gallery small { color: var(--dv-muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.media-panel-note h3 { margin: 0 0 8px; font-size: 13px; }
+.media-panel-note p { margin: 0 0 10px; color: var(--dv-muted); font-size: 12.5px; line-height: 1.6; }
+
+/* ---------- one-line mobile top bar for document, sheet and media ---------- */
+@media (max-width: 760px) {
+  .doc-v2 > .doc-topbar { flex-wrap: nowrap; gap: 6px; min-height: 56px; padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left)); }
+  .doc-v2 > .doc-topbar > .doc-drawer-toggle { padding: 0 10px !important; }
+  .doc-v2 > .doc-topbar > .doc-drawer-toggle > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .doc-v2 > .doc-topbar > .doc-brand { flex: 1 1 auto; min-width: 0; }
+  .doc-v2 > .doc-topbar > .doc-project-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .doc-v2 > .doc-topbar > .doc-save-chip-wrap { order: 0; margin-left: auto; }
+  .doc-v2 .doc-save-chip { width: 44px; min-height: 44px; justify-content: center; padding: 0 !important; }
+  .doc-v2 .doc-save-chip > span:not(.doc-save-dot) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .doc-v2 .doc-save-dot { width: 10px; height: 10px; }
+  .doc-v2 .doc-save-popover { left: auto; right: -52px; }
+  .doc-v2 > .doc-topbar > .doc-status-slot { order: 0; }
+  .doc-v2 .workspace-status-docked:not([data-active]) { display: none; }
+  .doc-v2 > .doc-topbar > .doc-topbar-more { margin-left: 0; }
+  .sheet-v2 .doc-document-heading { flex-wrap: wrap; }
+  .sheet-v2 .sheet-view-save > label > input { width: 100%; }
+  .sheet-v2 .sheet-view-save > label { flex: 1 1 100%; }
+  .media-gallery ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .doc-v2 .workspace-status-docked .workspace-status-toggle { width: 44px; min-height: 44px; padding: 0; justify-content: center; font-size: 0; }
+  .doc-v2 .workspace-status-docked .workspace-status-details { left: auto; right: -40px; font-size: 12px; }
+}
+
+.sheet-v2 .doc-sidebar .doc-new { background: var(--dv-green); border-color: var(--dv-green); color: #fff; }
+.sheet-v2 .doc-sidebar .sheet-import-trigger { min-height: 34px; margin-bottom: 10px; padding: 0 10px; border: 1px solid var(--dv-line); border-radius: 8px; background: #fff; color: #4a5a43; font-size: 12.5px; }
+/* Very narrow phones keep the 160px title plate on the same single row. */
+@media (max-width: 359px) {
+  .doc-v2 > .doc-topbar { gap: 4px; padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }
+}
+/* On narrow screens the block tools take their own row, so keep them visible instead of leaving blank space. */
+@media (max-width: 760px) {
+  .doc-v2 .doc-block-text > .doc-block-heading, .doc-v2 .doc-block-text .document-block-edit { opacity: 1 !important; }
+}
+
+/* ---------- phone top bar popovers ---------- */
+/* On a phone the top bar chips sit wherever the bar has room, so a popover anchored to its own chip
+   can leave the screen on either side. Anchor every top bar popover to the bar itself instead:
+   just below it, inset from both screen edges. The bar scrolls with the page, so it stays absolute. */
+@media (max-width: 760px) {
+  .doc-workspace > .doc-topbar, .project-topbar.project-home-bar { position: relative; }
+  :is(.doc-topbar, .project-home-bar) .doc-save-chip-wrap,
+  :is(.doc-topbar, .project-home-bar) .doc-status-slot > .workspace-status-docked { position: static; }
+  :is(.doc-topbar, .project-home-bar) .doc-save-chip-wrap > .doc-save-popover,
+  :is(.doc-topbar, .project-home-bar) .workspace-status-docked > .workspace-status-details {
+    position: absolute; top: calc(100% + 6px); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
+    width: auto; max-width: none; transform: none; box-sizing: border-box; z-index: 85;
+  }
+}
+.doc-panel-tablist { display: flex; flex: 1 1 auto; gap: 2px; align-items: flex-end; align-self: stretch; min-width: 0; }
+.doc-panel-tablist > button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 40px; padding: 0 6px !important; border: 0; border-radius: 8px 8px 0 0 !important; background: transparent; color: #6f7a67; font-size: 13px !important; font-weight: 600; cursor: pointer; }
+.doc-panel-tablist > button:hover { color: var(--dv-green-2); background: var(--dv-soft-2); }
+.doc-panel-tablist > button[aria-selected="true"] { color: var(--dv-green-2); box-shadow: inset 0 -2px 0 var(--dv-green); }
+
+/* Open-document tabs with a close button. */
+.doc-tabs > .doc-tab { display: inline-flex; align-items: stretch; flex: 0 0 auto; max-width: 240px; border-right: 1px solid var(--doc-line); }
+.doc-tabs > .doc-tab > a { min-width: 0; overflow: hidden; text-overflow: ellipsis; border-right: 0; padding: 0 6px 0 16px; font-size: 12px; }
+.doc-tabs > .doc-tab[aria-current="page"] { background: #fff; box-shadow: inset 0 2px var(--dv-green, #376ae8); }
+.doc-tabs > .doc-tab[aria-current="page"] > a { background: transparent; box-shadow: none; }
+.doc-tab-close { display: grid; place-items: center; align-self: center; width: 22px; height: 22px; margin-right: 8px; padding: 0 !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: #9aa48f; cursor: pointer; opacity: .55; }
+.doc-tab:is(:hover, :focus-within, [aria-current="page"]) .doc-tab-close { opacity: 1; }
+.doc-tab-close:hover { background: var(--dv-soft, #e3ebdc) !important; color: var(--dv-green-2, #2f5a3f); }
+.doc-tab-close:focus-visible { outline: 2px solid #a9c79a; outline-offset: 0; opacity: 1; }
+@media (max-width: 760px) { .doc-tab-close { width: 36px; height: 36px; margin-right: 4px; opacity: 1; } }

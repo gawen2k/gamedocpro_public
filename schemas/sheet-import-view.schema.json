@@ -1,0 +1,617 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ProposalError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProposalError",
+      "type": "object"
+    },
+    "ProposalReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        },
+        "saved": {
+          "const": true,
+          "default": true,
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "committed": {
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "synced": {
+          "const": false,
+          "default": false,
+          "title": "Synced",
+          "type": "boolean"
+        },
+        "commit_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit Oid"
+        }
+      },
+      "required": [
+        "operation_id",
+        "generation",
+        "committed"
+      ],
+      "title": "ProposalReceipt",
+      "type": "object"
+    },
+    "SheetImportCellSample": {
+      "additionalProperties": false,
+      "properties": {
+        "row_number": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Row Number",
+          "type": "integer"
+        },
+        "row_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Row Id"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "before_present": {
+          "title": "Before Present",
+          "type": "boolean"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Before"
+        },
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "After"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "row_number",
+        "row_id",
+        "column_id",
+        "before_present",
+        "before",
+        "after",
+        "truncated"
+      ],
+      "title": "SheetImportCellSample",
+      "type": "object"
+    },
+    "SheetImportCheckpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "initial_head_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Initial Head Oid",
+          "type": "string"
+        },
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/SheetImportCheckpointFile"
+          },
+          "maxItems": 257,
+          "title": "Files",
+          "type": "array"
+        },
+        "committed": {
+          "const": true,
+          "default": true,
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "verified_at": {
+          "maxLength": 32,
+          "title": "Verified At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "initial_head_oid",
+        "commit_oid",
+        "sheet_id",
+        "files",
+        "verified_at"
+      ],
+      "title": "SheetImportCheckpoint",
+      "type": "object"
+    },
+    "SheetImportCheckpointFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "digest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Digest"
+        }
+      },
+      "required": [
+        "path",
+        "digest"
+      ],
+      "title": "SheetImportCheckpointFile",
+      "type": "object"
+    },
+    "SheetImportCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "source_rows": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Source Rows",
+          "type": "integer"
+        },
+        "source_columns": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Source Columns",
+          "type": "integer"
+        },
+        "inserted_rows": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Inserted Rows",
+          "type": "integer"
+        },
+        "changed_rows": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Changed Rows",
+          "type": "integer"
+        },
+        "changed_cells": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Changed Cells",
+          "type": "integer"
+        },
+        "unchanged_rows": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Unchanged Rows",
+          "type": "integer"
+        },
+        "error_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_rows",
+        "source_columns",
+        "inserted_rows",
+        "changed_rows",
+        "changed_cells",
+        "unchanged_rows",
+        "error_count"
+      ],
+      "title": "SheetImportCounts",
+      "type": "object"
+    },
+    "SheetImportIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_utf8",
+            "invalid_csv",
+            "zip_invalid",
+            "zip_entries",
+            "zip_size",
+            "zip_manifest",
+            "zip_hash",
+            "source_scope",
+            "file_limit",
+            "row_limit",
+            "column_limit",
+            "cell_limit",
+            "empty_file",
+            "row_width",
+            "unmapped_column",
+            "duplicate_mapping",
+            "target_missing",
+            "unknown_column",
+            "unknown_row",
+            "duplicate_row",
+            "missing_column",
+            "invalid_value",
+            "readonly_column",
+            "schema_mismatch",
+            "row_status",
+            "unsupported_mode",
+            "source_changed",
+            "unique_value",
+            "reference_missing",
+            "invalid_original",
+            "operation_size"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "row_number": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Number"
+        },
+        "column_position": {
+          "anyOf": [
+            {
+              "maximum": 257,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Position"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "SheetImportIssue",
+      "type": "object"
+    },
+    "SheetImportPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "counts": {
+          "$ref": "#/$defs/SheetImportCounts"
+        },
+        "errors": {
+          "items": {
+            "$ref": "#/$defs/SheetImportIssue"
+          },
+          "maxItems": 100,
+          "title": "Errors",
+          "type": "array"
+        },
+        "errors_truncated": {
+          "title": "Errors Truncated",
+          "type": "boolean"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/SheetImportCellSample"
+          },
+          "maxItems": 50,
+          "title": "Cells",
+          "type": "array"
+        },
+        "cells_truncated": {
+          "title": "Cells Truncated",
+          "type": "boolean"
+        },
+        "mapped_column_ids": {
+          "items": {
+            "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "maxItems": 256,
+          "title": "Mapped Column Ids",
+          "type": "array"
+        },
+        "read_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Read Digest",
+          "type": "string"
+        },
+        "head_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Head Oid"
+        }
+      },
+      "required": [
+        "digest",
+        "counts",
+        "errors",
+        "errors_truncated",
+        "cells",
+        "cells_truncated",
+        "mapped_column_ids",
+        "read_digest",
+        "head_oid"
+      ],
+      "title": "SheetImportPreview",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^simport_[a-f0-9]{32}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^isource_[a-f0-9]{32}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "source_kind": {
+      "enum": [
+        "csv",
+        "tsv",
+        "parkd_zip"
+      ],
+      "title": "Source Kind",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "new",
+        "append",
+        "patch",
+        "own_zip"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "sheet_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Sheet Id"
+    },
+    "target_title": {
+      "maxLength": 512,
+      "title": "Target Title",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "invalid",
+        "ready",
+        "no_changes",
+        "applied",
+        "discarded",
+        "conflicted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "preview_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Preview Digest",
+      "type": "string"
+    },
+    "preview": {
+      "$ref": "#/$defs/SheetImportPreview"
+    },
+    "created_at": {
+      "maxLength": 32,
+      "title": "Created At",
+      "type": "string"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "maxLength": 32,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finished At"
+    },
+    "revision": {
+      "default": 1,
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "checkpoint_status": {
+      "default": "not_started",
+      "enum": [
+        "not_started",
+        "pending",
+        "recorded"
+      ],
+      "title": "Checkpoint Status",
+      "type": "string"
+    },
+    "checkpoint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SheetImportCheckpoint"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "receipt": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProposalReceipt"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProposalError"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "request_id",
+    "source_id",
+    "source_sha256",
+    "source_kind",
+    "mode",
+    "sheet_id",
+    "target_title",
+    "status",
+    "preview_digest",
+    "preview",
+    "created_at"
+  ],
+  "title": "SheetImportView",
+  "type": "object"
+}

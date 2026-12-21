@@ -1,0 +1,15 @@
+{
+  "change_set_id": "changeset_bad",
+  "format_version": 1,
+  "operations": [
+    {
+      "command": "echo forbidden",
+      "op": "shell"
+    }
+  ],
+  "read_set": [],
+  "reason": null,
+  "request_id": "req_bad",
+  "summary": "거부되어야 할 임의 명령",
+  "warnings": []
+}

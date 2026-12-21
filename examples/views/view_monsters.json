@@ -1,0 +1,13 @@
+{
+  "id": "view_monsters",
+  "sheet_id": "sheet_monsters",
+  "title": "일반 몬스터 비교",
+  "filter": {
+    "op": "and",
+    "children": [
+      {"op": "eq", "column_id": "col_is_boss", "value": false}
+    ]
+  },
+  "sort": [{"column_id": "col_hp", "direction": "desc"}],
+  "visible_columns": ["col_code", "col_name", "col_hp", "col_drop_rate"]
+}

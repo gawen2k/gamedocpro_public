@@ -1,0 +1,67 @@
+.document-history { margin: 0 0 28px; padding: 22px; background: #fff; border: 1px solid #dce5f4; border-radius: 12px; color: #33435d; min-width: 0; font-size: 12px; }
+.history-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.history-heading h2 { font-size: 20px; margin: 2px 0 5px; color: #263654; }
+.history-heading p { margin: 0; overflow-wrap: anywhere; }
+.history-eyebrow { color: #7f90ad; font-size: 10px; letter-spacing: .05em; margin-bottom: 7px !important; }
+.history-heading button { flex-shrink: 0; }
+.history-scope { background: #f3f7ff; border: 1px solid #e1eafa; border-radius: 8px; padding: 14px; line-height: 1.8; }
+.history-scope p { margin: 6px 0 0; }
+.history-head code, .history-oid { font-size: 10px; overflow-wrap: anywhere; }
+.history-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.history-toolbar span, .history-coverage, .history-end { color: #7a8aa2; font-size: 11px; line-height: 1.8; }
+.history-coverage { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.history-coverage strong { color: #936d2b; font-weight: 500; }
+.history-commits { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.doc-workspace .history-commit { display: grid; width: 100%; text-align: left; gap: 7px; border: 1px solid #e5eaf3; background: #fcfdff; padding: 13px; color: #70829c; font-size: 11px; }
+.doc-workspace .history-commit[aria-pressed="true"] { border-color: #9cb7eb; background: #f2f6ff; }
+.history-commit-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.history-commit-top strong { color: #38517a; font-size: 12px; overflow-wrap: anywhere; }
+.history-commit-top code { flex-shrink: 0; color: #92a0b7; }
+.history-path { overflow-wrap: anywhere; color: #7f90a7; }
+.history-more { margin-top: 14px; width: 100%; }
+.history-detail { border-top: 1px solid #e4eaf4; margin-top: 22px; padding-top: 22px; }
+.history-detail h3 { font-size: 14px; margin: 0 0 10px; overflow-wrap: anywhere; }
+.history-detail h4, .history-detail h5 { font-size: 11px; color: #71849f; margin: 0 0 8px; }
+.history-detail header > p { font-size: 11px; color: #7e8fa8; }
+.history-message, .history-full-source, .history-raw-diff { border: 1px solid #e5eaf2; border-radius: 8px; margin: 16px 0; padding: 12px; }
+.document-history summary { cursor: pointer; color: #647d9e; font-size: 11px; }
+.document-history pre { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 400px; overflow: auto; font: 11px/1.85 ui-monospace, monospace; color: #465b77; }
+.history-parent { margin: 16px 0 !important; }
+.history-parent select { display: block; width: 100%; min-width: 0; margin-top: 8px; padding: 8px; background: #fff; border: 1px solid #dde5f2; border-radius: 7px; font: 11px ui-monospace, monospace; }
+.history-root, .history-path-change { color: #6d819d; font-size: 11px; line-height: 1.8; overflow-wrap: anywhere; }
+.history-field { margin-bottom: 12px; }
+.history-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.history-version { padding: 12px; border: 1px solid #e4eaf1; border-radius: 7px; min-width: 0; background: #fafbfd; }
+.history-version-before { background: #fffcfc; border-color: #eee2e3; }
+.history-version-after { background: #fbfefc; border-color: #ddebe4; }
+.history-owner, .history-kind, .history-absence { color: #8a99ae; font-size: 10px; overflow-wrap: anywhere; margin: 4px 0; }
+.history-version details { margin-top: 12px; }
+.history-block-change { margin: 0 0 16px; border: 1px solid #e5eaf3; border-radius: 9px; padding: 12px; }
+.history-block-change > header { display: flex; justify-content: space-between; align-items: start; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.history-block-change > header > code { font-size: 11px; overflow-wrap: anywhere; }
+.history-change-kinds { display: flex; gap: 4px; flex-wrap: wrap; }
+.history-change-kinds span { color: #7286a5; background: #f0f4fa; font-size: 9px; border-radius: 4px; padding: 3px 5px; }
+.history-full-source .history-pair { margin-top: 12px; }
+.history-exclusions { margin-top: 20px; padding-top: 12px; border-top: 1px solid #e6ebf3; color: #8c9ab0; font-size: 10px; line-height: 1.8; }
+.history-exclusions p { margin: 4px 0; }
+.history-error, .history-notice, .history-loading, .history-warning { line-height: 1.8; overflow-wrap: anywhere; }
+.history-error { color: #a54855; background: #fff5f6; padding: 10px; border-radius: 7px; }
+.history-warning { color: #956c29; }
+.history-notice { color: #5677a7; }
+.history-loading { color: #8192ac; }
+@media (max-width: 600px) { .document-history { padding: 14px; } .history-pair { grid-template-columns: minmax(0, 1fr); } .history-commit-top { flex-wrap: wrap; } .history-version { padding: 10px; } .history-heading h2 { font-size: 18px; } }
+@media (max-width: 760px) {
+  .document-history { margin-bottom: 16px; padding: 12px; border-radius: 10px; line-height: 1.5; }
+  .history-heading { gap: 10px; margin-bottom: 12px; }
+  .history-heading h2 { font-size: 16px; }
+  .document-history button { min-height: 44px; padding: 6px 10px; font-size: 12px; }
+  .document-history button.history-commit { padding: 10px; }
+  .document-history .history-parent select { min-height: 44px; font-size: 16px; }
+  .history-scope { padding: 12px; line-height: 1.6; }
+  .history-toolbar { gap: 8px; margin: 12px 0; }
+  .history-detail { margin-top: 14px; padding-top: 14px; }
+  .history-pair { grid-template-columns: minmax(0, 1fr); }
+  .history-commit-top { flex-wrap: wrap; }
+  .history-message, .history-full-source, .history-raw-diff { margin: 12px 0; }
+  .history-exclusions { margin-top: 14px; }
+}

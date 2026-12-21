@@ -1,0 +1,18 @@
+import { createHash } from 'node:crypto';
+import { canonicalHistoryJson } from './documentHistory';
+import { detail, scope, version, parent, jsonDigest, response } from './sheetHistory.testFixtures';
+import { cellHistoryRevertLimits, type CellHistoryRevertView } from './cellHistoryRevert';
+export { scope, response };
+export const selected = () => { const history = detail(); return { history: { ...history, commit: { ...history.commit, parent_oids: [...history.commit.parent_oids] } }, rowId: 'row_history_0000', columnId: 'col_hp' }; };
+export const hash = (value: string) => createHash('sha256').update(value).digest('hex');
+export function revertView(patch: Partial<CellHistoryRevertView> = {}): CellHistoryRevertView {
+  const current = version(120, 1, false, '이후 조건 001 보존'); const row = current.rows[0];
+  const source = canonicalHistoryJson({ row_id: row.row_id, status: row.status, values: row.values }) + '\n';
+  const marker = '"col_hp":'; const start = Buffer.byteLength(source.slice(0, source.indexOf(marker) + marker.length)); const end = start + 3;
+  const projected = source.replace('"col_hp":120', '"col_hp":100'); const digest = 'f'.repeat(64);
+  const before = { present: true, value: 100, column_kind: 'integer' as const, column_label: '체력' }; const after = { ...before, value: 120 };
+  return { available: true, id: 'crevert_' + '1'.repeat(32), project_id: scope.projectId, sheet_id: scope.sheetId, row_id: row.row_id, column_id: 'col_hp', request_id: 'req_prepare', preview_digest: digest, revision: 1, status: 'ready', freshness: 'current', created_at: '2026-10-15T01:00:00Z', finished_at: null,
+    preview: { digest, sheet_id: scope.sheetId, row_id: row.row_id, column_id: 'col_hp', title: '최신 전투 시트', schema_path: current.path, shard_path: current.shards[0].path, head_oid: selected().history.head_oid, commit_oid: selected().history.commit.commit_oid, parent_oid: parent, schema_digest: current.schema_digest, row_digest: jsonDigest({ row_id: row.row_id, status: row.status, values: row.values }), schema_source_digest: hash(current.schema_file.source), shard_source_digest: hash(source), projected_shard_digest: hash(projected), current_schema_source: current.schema_file.source, current_shard_source: source, projected_shard_source: projected, historical_before: before, historical_after: after, current_cell: after, after: before, value_start: start, value_end: end, diff: '--- current\n+++ restored\n-120\n+100\n', changed_files: 1, changed_resources: 1, read_count: 2, warnings: [] }, checkpoint_status: 'not_started', checkpoint: null, receipt: null, error: null, execution: { kind: 'deterministic_cell_history_revert', provider: 'none', model_invoked: false, real_cli_blocked: true }, limits: cellHistoryRevertLimits, ...patch };
+}
+export function checkpointView(): CellHistoryRevertView { const value = revertView(); return revertView({ revision: 2, freshness: 'historical', checkpoint_status: 'recorded', checkpoint: { initial_head_oid: value.preview.head_oid, commit_oid: 'c'.repeat(40), sheet_id: scope.sheetId, files: [{ path: value.preview.shard_path, digest: value.preview.shard_source_digest }, { path: value.preview.schema_path, digest: value.preview.schema_source_digest }], committed: true, verified_at: '2026-10-15T01:00:01Z' }, error: { code: 'save_unavailable', message: '취소 전 원문만 Git 보존됨' } }); }
+export function appliedView(committed = false): CellHistoryRevertView { return { ...revertView({ revision: 2, freshness: 'historical' }), status: 'applied', freshness: 'historical', finished_at: '2026-10-15T01:00:02Z', error: null, receipt: { operation_id: 'op_restore', generation: 1, saved: true, committed, synced: false, commit_oid: committed ? 'd'.repeat(40) : null } }; }

@@ -1,0 +1,51 @@
+/* Document and media delete dialog (ADR 0120). */
+.resource-delete-dialog .modal-body { display: grid; gap: 14px; }
+.resource-delete-body { display: grid; gap: 12px; font-size: 14px; line-height: 1.6; }
+.resource-delete-body > p { margin: 0; }
+.resource-delete-muted { margin: 0; color: #65768a; font-size: 13px; }
+.resource-delete-warning { padding: 10px 12px; border: 1px solid #f0c36d; border-radius: 10px; background: #fff8e6; color: #6b4a00; }
+.resource-delete-error { margin: 0; color: #b4232f; font-weight: 600; }
+.resource-delete-references { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.resource-delete-references li { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid #e0e6ee; border-radius: 10px; background: #fff; }
+.resource-delete-references small { color: #65768a; }
+.resource-delete-unused { display: grid; gap: 8px; margin: 0; padding: 14px 16px; border: 1px solid #e0e6ee; border-radius: 12px; background: #fff; }
+.resource-delete-unused legend { padding: 0 4px; font-weight: 650; color: #243a50; }
+.resource-delete-checkbox { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.resource-delete-checkbox > span { display: grid; flex: 0 0 auto; width: 16px; height: 16px; place-items: center; border: 1px solid #7789a6; border-radius: 4px; font-size: 11px; line-height: 1; }
+.resource-delete-checkbox[aria-checked="true"] > span { background: #315bc2; border-color: #315bc2; color: #fff; }
+.resource-delete-checkbox:focus-visible { outline: 3px solid #80aaff; outline-offset: 2px; border-radius: 4px; }
+.resource-delete-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.resource-delete-actions > button { min-height: 38px; padding: 0 16px; border: 1px solid #d5dfeb; border-radius: 9px; background: #fff; color: #285e94; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.resource-delete-actions > button:hover:not(:disabled) { background: #eef4fb; }
+.resource-delete-actions > .resource-delete-confirm { border-color: #b4232f; background: #b4232f; color: #fff; }
+.resource-delete-actions > .resource-delete-confirm:hover:not(:disabled) { background: #961c26; }
+.resource-delete-actions > button:disabled { opacity: .55; cursor: default; }
+.resource-delete-actions > button:focus-visible { outline: 3px solid #80aaff; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .resource-delete-actions > button { flex: 1 1 0; min-height: 44px; }
+}
+
+/* Entry points: the media detail header and the document menu. */
+.media-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.media-delete-trigger { flex: 0 0 auto; min-height: 36px; padding: 0 14px; border: 1px solid #e4c3c6; border-radius: 9px; background: #fff; color: #b4232f; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.media-delete-trigger:hover:not(:disabled) { background: #fdecee; }
+.media-delete-trigger:disabled { opacity: .5; cursor: default; }
+.media-delete-trigger:focus-visible { outline: 3px solid #80aaff; outline-offset: 2px; }
+.document-delete-trigger { color: #b4232f !important; }
+.document-delete-trigger:disabled { opacity: .5; cursor: default; }
+@media (max-width: 760px) { .media-delete-trigger { min-height: 44px; } }
+
+/* Restore from HEAD (ADR 0120 되살리기): the changes screen header and its dialog. */
+.resource-delete-actions > .resource-restore-confirm { border-color: #315bc2; background: #315bc2; color: #fff; }
+.resource-delete-actions > .resource-restore-confirm:hover:not(:disabled) { background: #284a9e; }
+.git-restore-trigger { flex: 0 0 auto; min-height: 32px; padding: 0 12px; border: 1px solid #c9d6ee; border-radius: 8px; background: #fff; color: #285e94; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.git-restore-trigger:hover:not(:disabled) { background: #eef4fb; }
+.git-restore-trigger:disabled { opacity: .55; cursor: default; }
+.git-restore-trigger:focus-visible { outline: 3px solid #80aaff; outline-offset: 2px; }
+.git-badge.is-same { background: #e8eef7; color: #3d5675; }
+@media (max-width: 760px) { .git-restore-trigger { min-height: 44px; } }
+
+/* File names dialog (ADR 0126): long projects scroll inside the list. */
+.file-names-list { max-height: 260px; overflow-y: auto; overscroll-behavior: contain; }
+.file-names-list li { overflow-wrap: anywhere; }
+.file-names-list:focus-visible { outline: 3px solid #80aaff; outline-offset: 2px; }

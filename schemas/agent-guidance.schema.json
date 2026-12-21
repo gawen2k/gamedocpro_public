@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "environment": {
+      "const": "local",
+      "title": "Environment",
+      "type": "string"
+    },
+    "environment_label": {
+      "maxLength": 32,
+      "minLength": 1,
+      "title": "Environment Label",
+      "type": "string"
+    },
+    "origin": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Origin",
+      "type": "string"
+    },
+    "mcp_url": {
+      "maxLength": 600,
+      "minLength": 1,
+      "title": "Mcp Url",
+      "type": "string"
+    },
+    "mcp_server": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Mcp Server",
+      "type": "string"
+    },
+    "mcp_title": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Mcp Title",
+      "type": "string"
+    },
+    "guidance": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Guidance",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 600,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "environment",
+    "environment_label",
+    "origin",
+    "mcp_url",
+    "mcp_server",
+    "mcp_title",
+    "guidance",
+    "summary"
+  ],
+  "title": "AgentGuidance",
+  "type": "object"
+}

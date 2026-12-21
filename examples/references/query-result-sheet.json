@@ -1,0 +1,74 @@
+{
+  "target": {
+    "target_kind": "sheet",
+    "resource_id": "sheet_monsters",
+    "observed_digest": "f272238d648207839aad6abdcc8809ce1cd61a478f13f6422b37992070b7a20a",
+    "digest_scope": "schema"
+  },
+  "target_title": "가상 몬스터",
+  "target_group": "current",
+  "direction": "incoming",
+  "scope": "contained",
+  "items": [
+    {
+      "kind": "embed_sheet",
+      "source": {
+        "target_kind": "block",
+        "resource_id": "doc_example",
+        "block_id": "blk_monsters",
+        "observed_digest": "66d87258158f4225472aaf52ab18d526e21c613652df9ccb444c03ee30f8d130",
+        "digest_scope": "block"
+      },
+      "source_title": "안개숲 탐험 — 가상 예제",
+      "source_module": "exploration",
+      "source_status": "draft",
+      "source_group": "current",
+      "target": {
+        "target_kind": "sheet",
+        "resource_id": "sheet_monsters",
+        "observed_digest": "f272238d648207839aad6abdcc8809ce1cd61a478f13f6422b37992070b7a20a",
+        "digest_scope": "schema"
+      },
+      "target_id": "sheet_monsters",
+      "target_state": "current",
+      "excerpt": "",
+      "count": 1
+    },
+    {
+      "kind": "related",
+      "source": {
+        "target_kind": "doc",
+        "resource_id": "doc_example",
+        "observed_digest": "29ef6571b5ce022b4bda0f0333adfcadd49a2bec458d976a6682da81ab713b7a",
+        "digest_scope": "resource"
+      },
+      "source_title": "안개숲 탐험 — 가상 예제",
+      "source_module": "exploration",
+      "source_status": "draft",
+      "source_group": "current",
+      "target": {
+        "target_kind": "sheet",
+        "resource_id": "sheet_monsters",
+        "observed_digest": "f272238d648207839aad6abdcc8809ce1cd61a478f13f6422b37992070b7a20a",
+        "digest_scope": "schema"
+      },
+      "target_id": "sheet_monsters",
+      "target_state": "current",
+      "excerpt": "M0 검증을 위한 가상 게임 원본이며 확정 기획이 아닙니다.",
+      "count": 1
+    }
+  ],
+  "total_count": 2,
+  "returned_count": 2,
+  "current_count": 2,
+  "archived_count": 0,
+  "counts_by_kind": {
+    "embed_sheet": 1,
+    "related": 1
+  },
+  "has_more": false,
+  "next_cursor": null,
+  "manifest_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+  "query_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+  "generation": 1
+}

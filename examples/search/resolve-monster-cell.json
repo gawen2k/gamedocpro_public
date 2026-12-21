@@ -1,0 +1,9 @@
+{
+  "reference": {
+    "target_kind": "cell",
+    "resource_id": "sheet_monsters",
+    "row_id": "row_slime",
+    "column_id": "col_hp",
+    "digest_scope": "row"
+  }
+}

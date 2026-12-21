@@ -1,0 +1,360 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "StructureCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "partial": {
+          "title": "Partial",
+          "type": "boolean"
+        },
+        "total_resources": {
+          "minimum": 0,
+          "title": "Total Resources",
+          "type": "integer"
+        },
+        "returned_resources": {
+          "minimum": 0,
+          "title": "Returned Resources",
+          "type": "integer"
+        },
+        "total_relations": {
+          "minimum": 0,
+          "title": "Total Relations",
+          "type": "integer"
+        },
+        "returned_relations": {
+          "minimum": 0,
+          "title": "Returned Relations",
+          "type": "integer"
+        },
+        "omitted_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "char_budget",
+                "byte_budget"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Omitted Reason"
+        }
+      },
+      "required": [
+        "partial",
+        "total_resources",
+        "returned_resources",
+        "total_relations",
+        "returned_relations"
+      ],
+      "title": "StructureCoverage",
+      "type": "object"
+    },
+    "StructureIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "StructureIssue",
+      "type": "object"
+    },
+    "StructureKindCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "minimum": 0,
+          "title": "Doc",
+          "type": "integer"
+        },
+        "sheet": {
+          "minimum": 0,
+          "title": "Sheet",
+          "type": "integer"
+        },
+        "asset": {
+          "minimum": 0,
+          "title": "Asset",
+          "type": "integer"
+        },
+        "view": {
+          "minimum": 0,
+          "title": "View",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "doc",
+        "sheet",
+        "asset",
+        "view"
+      ],
+      "title": "StructureKindCounts",
+      "type": "object"
+    },
+    "StructureModule": {
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "counts": {
+          "$ref": "#/$defs/StructureKindCounts"
+        }
+      },
+      "required": [
+        "module",
+        "counts"
+      ],
+      "title": "StructureModule",
+      "type": "object"
+    },
+    "StructureRelation": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "embed_media",
+            "embed_sheet",
+            "embed_view",
+            "link",
+            "cell_ref",
+            "related",
+            "view_of"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "target_id": {
+          "description": "대상의 현재 소유 자료 ID입니다. 대상이 없으면 원본에 적힌 ID입니다.",
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_state": {
+          "enum": [
+            "current",
+            "archived",
+            "moved",
+            "missing"
+          ],
+          "title": "Target State",
+          "type": "string"
+        },
+        "position": {
+          "description": "출처 문서 안의 첫 블록 순서입니다. 문서가 아닌 출처는 0입니다.",
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "count": {
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "source_id",
+        "target_id",
+        "target_state",
+        "position",
+        "count"
+      ],
+      "title": "StructureRelation",
+      "type": "object"
+    },
+    "StructureResource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "doc",
+            "sheet",
+            "asset",
+            "view"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "idea",
+                "draft",
+                "review",
+                "approved",
+                "archived"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "보기는 자체 상태가 없어 null입니다.",
+          "title": "Status"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "aliases": {
+          "description": "문서·시트를 짧은 이름으로 찾는 별칭 목록입니다.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "sheet_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "보기의 대상 시트 ID입니다.",
+          "title": "Sheet Id"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "module",
+        "status",
+        "tags",
+        "digest"
+      ],
+      "title": "StructureResource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "generation": {
+      "minimum": 0,
+      "title": "Generation",
+      "type": "integer"
+    },
+    "manifest_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Manifest Digest",
+      "type": "string"
+    },
+    "module": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Module"
+    },
+    "modules": {
+      "items": {
+        "$ref": "#/$defs/StructureModule"
+      },
+      "title": "Modules",
+      "type": "array"
+    },
+    "resources": {
+      "items": {
+        "$ref": "#/$defs/StructureResource"
+      },
+      "title": "Resources",
+      "type": "array"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/StructureRelation"
+      },
+      "title": "Relations",
+      "type": "array"
+    },
+    "relations_state": {
+      "enum": [
+        "complete",
+        "unavailable"
+      ],
+      "title": "Relations State",
+      "type": "string"
+    },
+    "relations_issue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StructureIssue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coverage": {
+      "$ref": "#/$defs/StructureCoverage"
+    }
+  },
+  "required": [
+    "generation",
+    "manifest_digest",
+    "module",
+    "modules",
+    "resources",
+    "relations",
+    "relations_state",
+    "relations_issue",
+    "coverage"
+  ],
+  "title": "ProjectStructure",
+  "type": "object"
+}

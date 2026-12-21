@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "GitCommitOperation": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "operation_id",
+        "request_id",
+        "generation"
+      ],
+      "title": "GitCommitOperation",
+      "type": "object"
+    },
+    "GitWorkingStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "generation": {
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        },
+        "pending_count": {
+          "description": "커밋을 기다리는 저장 작업 수입니다. 파일 수가 아닙니다(한 파일을 여러 번 저장하면 여러 개).",
+          "minimum": 0,
+          "title": "Pending Count",
+          "type": "integer"
+        },
+        "pending_file_count": {
+          "description": "커밋을 기다리는 서로 다른 파일 수입니다(ADR 0130).",
+          "minimum": 0,
+          "title": "Pending File Count",
+          "type": "integer"
+        },
+        "saved": {
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "committed": {
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "head": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Head"
+        },
+        "synced": {
+          "title": "Synced",
+          "type": "boolean"
+        },
+        "recovery_required": {
+          "title": "Recovery Required",
+          "type": "boolean"
+        },
+        "reconciliation_required": {
+          "title": "Reconciliation Required",
+          "type": "boolean"
+        },
+        "external_changes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "External Changes",
+          "type": "array"
+        },
+        "initial_dirty_paths": {
+          "description": "앱이 이 프로젝트를 처음 관리할 때 이미 HEAD와 달랐던(수정·staging·미추적) 파일입니다. 앱은 이 파일을 고치지 않습니다.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Initial Dirty Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generation",
+        "pending_count",
+        "pending_file_count",
+        "saved",
+        "committed",
+        "head",
+        "synced",
+        "recovery_required",
+        "reconciliation_required",
+        "external_changes",
+        "initial_dirty_paths"
+      ],
+      "title": "GitWorkingStatus",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "commit_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Commit Oid",
+      "type": "string"
+    },
+    "paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Paths",
+      "type": "array"
+    },
+    "operations": {
+      "items": {
+        "$ref": "#/$defs/GitCommitOperation"
+      },
+      "title": "Operations",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/GitWorkingStatus"
+    }
+  },
+  "required": [
+    "commit_oid",
+    "paths",
+    "operations",
+    "status"
+  ],
+  "title": "GitCommitResult",
+  "type": "object"
+}

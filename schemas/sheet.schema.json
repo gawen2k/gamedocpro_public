@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Column": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "integer",
+            "decimal",
+            "boolean",
+            "enum",
+            "ref",
+            "asset_ref",
+            "formula"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "nullable": {
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "editable": {
+          "title": "Editable",
+          "type": "boolean"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default"
+        },
+        "constraints": {
+          "$ref": "#/$defs/ColumnConstraints"
+        },
+        "formula": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "add": "#/$defs/FormulaCall",
+                  "coalesce": "#/$defs/FormulaCall",
+                  "column": "#/$defs/FormulaColumn",
+                  "divide": "#/$defs/FormulaCall",
+                  "eq": "#/$defs/FormulaCall",
+                  "gt": "#/$defs/FormulaCall",
+                  "gte": "#/$defs/FormulaCall",
+                  "literal": "#/$defs/FormulaLiteral",
+                  "lookup": "#/$defs/FormulaCall",
+                  "lt": "#/$defs/FormulaCall",
+                  "lte": "#/$defs/FormulaCall",
+                  "max": "#/$defs/FormulaCall",
+                  "min": "#/$defs/FormulaCall",
+                  "multiply": "#/$defs/FormulaCall",
+                  "round": "#/$defs/FormulaCall",
+                  "subtract": "#/$defs/FormulaCall"
+                },
+                "propertyName": "op"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/FormulaLiteral"
+                },
+                {
+                  "$ref": "#/$defs/FormulaColumn"
+                },
+                {
+                  "$ref": "#/$defs/FormulaCall"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formula"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "description",
+        "nullable",
+        "editable"
+      ],
+      "title": "Column",
+      "type": "object"
+    },
+    "ColumnConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "maximum": 28,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "rounding": {
+          "anyOf": [
+            {
+              "enum": [
+                "half_even",
+                "half_up",
+                "down"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rounding"
+        },
+        "enum_values": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enum Values"
+        },
+        "unique": {
+          "default": false,
+          "title": "Unique",
+          "type": "boolean"
+        },
+        "ref_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "row",
+                "doc",
+                "sheet",
+                "asset"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref Kind"
+        }
+      },
+      "title": "ColumnConstraints",
+      "type": "object"
+    },
+    "FormulaCall": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "eq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "min",
+            "max",
+            "round",
+            "coalesce",
+            "lookup"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "args": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "add": "#/$defs/FormulaCall",
+                "coalesce": "#/$defs/FormulaCall",
+                "column": "#/$defs/FormulaColumn",
+                "divide": "#/$defs/FormulaCall",
+                "eq": "#/$defs/FormulaCall",
+                "gt": "#/$defs/FormulaCall",
+                "gte": "#/$defs/FormulaCall",
+                "literal": "#/$defs/FormulaLiteral",
+                "lookup": "#/$defs/FormulaCall",
+                "lt": "#/$defs/FormulaCall",
+                "lte": "#/$defs/FormulaCall",
+                "max": "#/$defs/FormulaCall",
+                "min": "#/$defs/FormulaCall",
+                "multiply": "#/$defs/FormulaCall",
+                "round": "#/$defs/FormulaCall",
+                "subtract": "#/$defs/FormulaCall"
+              },
+              "propertyName": "op"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/FormulaLiteral"
+              },
+              {
+                "$ref": "#/$defs/FormulaColumn"
+              },
+              {
+                "$ref": "#/$defs/FormulaCall"
+              }
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Args",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "args"
+      ],
+      "title": "FormulaCall",
+      "type": "object"
+    },
+    "FormulaColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "column",
+          "title": "Op",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "column_id"
+      ],
+      "title": "FormulaColumn",
+      "type": "object"
+    },
+    "FormulaLiteral": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "literal",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "op",
+        "value"
+      ],
+      "title": "FormulaLiteral",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "module": {
+      "title": "Module",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "idea",
+        "draft",
+        "review",
+        "approved",
+        "archived"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "related_ids": {
+      "items": {
+        "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+        "type": "string"
+      },
+      "title": "Related Ids",
+      "type": "array"
+    },
+    "columns": {
+      "items": {
+        "$ref": "#/$defs/Column"
+      },
+      "minItems": 1,
+      "title": "Columns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format_version",
+    "id",
+    "title",
+    "module",
+    "status",
+    "description",
+    "tags",
+    "aliases",
+    "related_ids",
+    "columns"
+  ],
+  "title": "SheetSchema",
+  "type": "object"
+}

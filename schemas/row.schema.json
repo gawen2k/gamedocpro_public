@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "row_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Row Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "idea",
+        "draft",
+        "review",
+        "approved",
+        "archived"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "values": {
+      "patternProperties": {
+        "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "title": "Values",
+      "type": "object"
+    }
+  },
+  "required": [
+    "row_id",
+    "status",
+    "values"
+  ],
+  "title": "SheetRow",
+  "type": "object"
+}

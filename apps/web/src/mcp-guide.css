@@ -1,0 +1,18 @@
+.mcp-guide .settings-main { max-width: 1040px; }
+.mcp-guide-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.mcp-guide-primary { border-top: 3px solid #547db2; }
+.mcp-guide-boundary { background: #eef4fc; border-color: #d7e4f5; }
+.mcp-guide ol, .mcp-guide ul { padding-left: 22px; color: #405574; font-size: 14px; line-height: 1.65; }
+.mcp-guide li + li { margin-top: 14px; }
+.mcp-guide li p { margin: 4px 0 0; }
+.mcp-guide-address { display: grid; gap: 6px; margin-top: 12px; font-weight: 650; }
+.mcp-guide-address-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.mcp-guide-address-row input { flex: 1 1 200px; min-width: 0; padding: 6px 8px; border: 1px solid #c6d3e3; border-radius: 5px; background: #fff; color: #24364e; font: inherit; font-size: 12px; font-weight: 400; }
+.mcp-guide-address-row input:focus-visible { outline: 3px solid #80aaff; outline-offset: 2px; }
+.mcp-guide-address-row button { flex: 0 0 auto; }
+.mcp-guide .settings-panel > a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; font-weight: 650; }
+.mcp-guide-inline { margin-bottom: 14px; }
+.mcp-guide-embedded-stack { display: grid; gap: 14px; }
+.mcp-guide-inline-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.mcp-guide-inline-head h3 { margin: 0; font-size: 17px; }
+@media (max-width: 700px) { .mcp-guide-grid { grid-template-columns: 1fr; gap: 0; } }

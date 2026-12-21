@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ThumbnailUnavailableDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "unsupported_type",
+            "too_large",
+            "decode_failed",
+            "content_missing",
+            "generator_unavailable"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "title": "ThumbnailUnavailableDetails",
+      "type": "object"
+    },
+    "ThumbnailUnavailableError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "thumbnail_unavailable",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/ThumbnailUnavailableDetails"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "details"
+      ],
+      "title": "ThumbnailUnavailableError",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "404 body: no thumbnail for this image, and why. The web then follows the reason.",
+  "properties": {
+    "detail": {
+      "$ref": "#/$defs/ThumbnailUnavailableError"
+    }
+  },
+  "required": [
+    "detail"
+  ],
+  "title": "ThumbnailUnavailableResponse",
+  "type": "object"
+}

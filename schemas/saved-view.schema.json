@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FilterGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "and",
+            "or"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "and": "#/$defs/FilterGroup",
+                "contains": "#/$defs/FilterPredicate",
+                "eq": "#/$defs/FilterPredicate",
+                "gt": "#/$defs/FilterPredicate",
+                "gte": "#/$defs/FilterPredicate",
+                "is_null": "#/$defs/FilterPredicate",
+                "lt": "#/$defs/FilterPredicate",
+                "lte": "#/$defs/FilterPredicate",
+                "ne": "#/$defs/FilterPredicate",
+                "or": "#/$defs/FilterGroup"
+              },
+              "propertyName": "op"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/FilterPredicate"
+              },
+              {
+                "$ref": "#/$defs/FilterGroup"
+              }
+            ]
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "children"
+      ],
+      "title": "FilterGroup",
+      "type": "object"
+    },
+    "FilterPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "eq",
+            "ne",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "contains",
+            "is_null"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "op",
+        "column_id",
+        "value"
+      ],
+      "title": "FilterPredicate",
+      "type": "object"
+    },
+    "SortSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column_id",
+        "direction"
+      ],
+      "title": "SortSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "sheet_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Sheet Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "filter": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "and": "#/$defs/FilterGroup",
+              "contains": "#/$defs/FilterPredicate",
+              "eq": "#/$defs/FilterPredicate",
+              "gt": "#/$defs/FilterPredicate",
+              "gte": "#/$defs/FilterPredicate",
+              "is_null": "#/$defs/FilterPredicate",
+              "lt": "#/$defs/FilterPredicate",
+              "lte": "#/$defs/FilterPredicate",
+              "ne": "#/$defs/FilterPredicate",
+              "or": "#/$defs/FilterGroup"
+            },
+            "propertyName": "op"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FilterPredicate"
+            },
+            {
+              "$ref": "#/$defs/FilterGroup"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Filter"
+    },
+    "sort": {
+      "items": {
+        "$ref": "#/$defs/SortSpec"
+      },
+      "title": "Sort",
+      "type": "array"
+    },
+    "visible_columns": {
+      "items": {
+        "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+        "type": "string"
+      },
+      "title": "Visible Columns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "sheet_id",
+    "title",
+    "filter",
+    "sort",
+    "visible_columns"
+  ],
+  "title": "View",
+  "type": "object"
+}

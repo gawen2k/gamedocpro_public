@@ -1,0 +1,12 @@
+-r runtime.in
+# Development/test tools, separated from the runtime inputs.
+ruff
+mypy
+pytest
+pytest-asyncio
+# Lock the Windows-only transitive dependency too; Windows remains unverified.
+colorama
+httpx==0.28.1
+types-PyYAML==6.0.12.20260906
+jsonschema==4.26.0
+types-jsonschema

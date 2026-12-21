@@ -1,0 +1,120 @@
+.assistant-trigger { border: 1px solid #dce1dc; border-radius: 7px; padding: 7px 11px; background: #fff; color: #3e5747; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.assistant-trigger:hover { background: #f0f5ef; border-color: #a6b5a4; }
+.assistant-trigger:focus-visible, .assistant-dock button:focus-visible, .assistant-dock textarea:focus-visible, .assistant-dock a:focus-visible { outline: 2px solid #4a7255; outline-offset: 2px; }
+
+/* Docked on the right like the left project sidebar: the page keeps the space the dock uses. */
+body.assistant-docked #root { margin-right: var(--assistant-dock, 0px); }
+/* The page scrolls in its own column, so its scrollbar sits at the dock's left edge
+   instead of the window's right edge behind the dock. Only while docked (wide screens). */
+body.assistant-docked { overflow: hidden; }
+body.assistant-docked #root { box-sizing: border-box; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+.assistant-dock { position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; background: #fbfcf9; border-left: 1px solid var(--dv-line, #e4e8e0); color: #263b2c; font-size: 13px; line-height: 1.6; }
+.assistant-dock.closed { width: 28px; align-items: center; background: var(--dv-side, #f2f4ee); }
+.assistant-dock.resizing, .assistant-dock.resizing * { cursor: col-resize !important; user-select: none !important; }
+.assistant-dock .assistant-rail-toggle { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 24px; margin-top: 18px; padding: 6px 0; border: 0; border-radius: 7px; background: transparent; color: var(--dv-muted, #697461); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.assistant-dock .assistant-rail-toggle:hover { background: var(--dv-soft-2, #eef2e8); color: var(--dv-green-2, #2f5a3f); }
+.assistant-rail-label { writing-mode: vertical-rl; font-size: 12px; letter-spacing: .08em; }
+.assistant-resizer { position: absolute; top: 0; left: -3px; bottom: 0; width: 6px; z-index: 6; cursor: col-resize; touch-action: none; }
+.assistant-resizer::after { content: ""; position: absolute; top: 0; left: 2px; bottom: 0; width: 2px; background: transparent; transition: background-color .14s ease; }
+.assistant-resizer:hover::after, .assistant-resizer:focus-visible::after, .assistant-resizer.is-resizing::after { background: var(--dv-green, #365d45); }
+.assistant-resizer:focus-visible { outline: none; }
+.assistant-dock-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.assistant-dock-body[hidden] { display: none; }
+
+.assistant-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.assistant-dock button { font: inherit; font-size: 13px; border: 1px solid #cdd9c9; background: #fff; color: #335641; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+.assistant-dock button:hover:not(:disabled) { background: #edf3e9; }
+.assistant-dock button:disabled { opacity: .55; cursor: not-allowed; }
+.assistant-bar { display: flex; align-items: center; gap: 6px; padding: 10px 10px 10px 6px; border-bottom: 1px solid var(--dv-line, #e4e8e0); }
+.assistant-bar h2 { flex: 0 0 auto; margin: 0 4px 0 0; font-size: 14px; font-weight: 700; letter-spacing: -.02em; outline: none; }
+.assistant-pick { flex: 1 1 auto; }
+.assistant-dock .assistant-icon { flex: 0 0 auto; display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; }
+.assistant-dock .assistant-collapse { width: 22px; height: 28px; border: 0; background: transparent; color: var(--dv-muted, #697461); font-size: 16px; line-height: 1; }
+.assistant-dock .assistant-trash { color: #8a4a35; }
+
+.assistant-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+.assistant-error, .assistant-changes { margin: 0; border-radius: 7px; padding: 8px 10px; font-size: 13px; }
+.assistant-error { background: #fbede5; color: #8a4a35; }
+.assistant-changes { background: #eef2fb; color: #33467a; }
+/* The answer is plain text across the log in the same 15px Korean UI font; only my
+   messages sit in a bubble. Tool calls are small dim one-line notes above the answer while it is written. */
+.assistant-message { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; overflow-wrap: anywhere; font: 16px/1.6 system-ui, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.assistant-message.user { margin-left: 24px; border-radius: 8px; padding: 8px 12px; background: #f1f6ee; }
+.assistant-message .assistant-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-message code { padding: 0 4px; border-radius: 4px; background: #eef2ea; font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+.assistant-message pre { margin: 0; max-height: 260px; overflow: auto; padding: 8px; border-radius: 6px; background: #f4f6f2; font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-message pre code { padding: 0; background: none; font-size: inherit; }
+.assistant-tool { overflow: hidden; color: #6b7766; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.assistant-tool.failed { color: #8a4a35; }
+.assistant-hint { color: #6b7766; font-size: 13px; }
+.assistant-hint:empty { display: none; }
+.assistant-muted { margin: 0; color: #6b7766; font-size: 11px; }
+
+.assistant-edit-confirm { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-top: 1px solid var(--dv-line, #e4e8e0); background: #fffdf6; }
+.assistant-edit-confirm p { margin: 0; color: #5d6b58; font-size: 12px; }
+/* The composer, laid out as a framed borderless box that grows with the
+   text, a row of pills (CLI · transport · permission), and a divider whose right end carries the
+   round send/stop button and the Enter mode switch. GameDocPro colours. */
+.assistant-composer-bar { padding: 4px 8px 8px; background: #fbfcf9; }
+.assistant-composer {
+  --assistant-send-track: 32px;
+  position: relative; border: 1px solid #d6dfd2; border-radius: 12px; background: #fff;
+  padding: 8px 10px 4px; box-shadow: 0 10px 24px #1d33271a;
+}
+.assistant-composer:focus-within { border-color: color-mix(in srgb, var(--dv-green, #365d45) 45%, #d6dfd2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--dv-green, #365d45) 13%, transparent); }
+.assistant-dock .assistant-input {
+  display: block; width: 100%; box-sizing: border-box; min-height: 72px; max-height: 42dvh; margin: 0; padding: 0 2px;
+  border: 0; border-radius: 0; background: transparent; color: #263b2c; box-shadow: none; outline: none; resize: none; overflow-y: auto;
+  font: inherit; font-size: 15px; line-height: 1.5;
+}
+.assistant-dock textarea.assistant-input:focus-visible { outline: none; }
+.assistant-composer-tools { display: flex; align-items: center; margin-top: 2px; }
+.assistant-tool-left { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; min-width: 0; flex: 1; padding-right: var(--assistant-send-track); }
+.assistant-pill-menu { display: inline-flex; min-width: 0; }
+.assistant-dock .assistant-pill-menu .choice-menu-toggle {
+  display: inline-flex; align-items: center; gap: 2px; width: auto; min-height: 22px; max-width: min(42vw, 180px); padding: 0 7px;
+  border: 1px solid #d6dfd2; border-radius: 999px; background: #f6f8f3; color: #263b2c; font-size: 11px; line-height: 1.15;
+}
+.assistant-dock .assistant-pill-menu .choice-menu-toggle:hover:not(:disabled) { background: #edf3e9; }
+.assistant-pill-menu.assistant-permission .choice-menu-toggle { gap: 5px; }
+.assistant-permission-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; border: 1px solid #8a9686; box-sizing: border-box; }
+.assistant-permission.edit .assistant-permission-dot { border-color: #b07a1e; background: #b07a1e; animation: assistant-permission-pulse 3.2s ease-in-out infinite; }
+@keyframes assistant-permission-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .assistant-permission.edit .assistant-permission-dot { animation: none; } }
+.assistant-pill-menu .choice-menu-list { right: auto; width: max-content; min-width: 72px; max-width: min(300px, calc(100vw - 20px)); max-height: min(360px, calc(100dvh - 20px)); padding: 3px; border-radius: 5px; box-shadow: 0 14px 38px #1d332733; }
+.assistant-dock .assistant-pill-menu .choice-menu-list button { min-height: 20px; padding: 1px 5px; border: 0; border-radius: 3px; font-size: 13px; line-height: 1.15; }
+.assistant-dock .assistant-pill-menu .choice-menu-list button[aria-selected="true"] { background: color-mix(in srgb, var(--dv-green, #365d45) 18%, transparent); font-weight: 400; }
+.assistant-pill-menu .choice-menu-list .chrome-icon { color: var(--dv-green, #365d45); }
+.assistant-divider-row { position: relative; margin: 4px 0; }
+.assistant-divider-line { display: block; height: 0; margin-right: var(--assistant-send-track); border-top: 1px solid #e4e8e0; }
+.assistant-tool-right { position: absolute; right: -10px; top: 0; z-index: 1; width: 44px; display: flex; align-items: center; justify-content: center; transform: translateY(-50%); }
+.assistant-dock .assistant-send { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.assistant-dock .assistant-send:hover:not(:disabled) { background: transparent; }
+.assistant-send::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #263b2c; }
+.assistant-send:hover:not(:disabled)::before { background: var(--dv-green-2, #2f5a3f); }
+.assistant-send svg { position: relative; z-index: 1; display: block; width: 16px; height: 16px; }
+.assistant-dock .assistant-enter-mode { position: absolute; top: 36px; right: 11px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 20px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #8a9686; }
+.assistant-dock .assistant-enter-mode:hover:not(:disabled) { background: transparent; color: #263b2c; }
+.assistant-enter-mode svg { display: block; width: 11px; height: 11px; }
+.assistant-dock .assistant-enter-mode[aria-pressed="true"] { color: var(--dv-green, #365d45); }
+.assistant-extra-row { display: flex; align-items: center; min-height: 22px; padding-right: var(--assistant-send-track); }
+.assistant-working { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #8a651c; font-size: 11px; }
+.assistant-row { display: flex; align-items: center; gap: 6px; }
+.assistant-dock .assistant-primary { background: var(--dv-green, #365d45); border-color: var(--dv-green, #365d45); color: #fff; }
+.assistant-dock .assistant-primary:hover:not(:disabled) { background: var(--dv-green-2, #2f5a3f); }
+
+/* Narrow screens: use a button in place of the rail and cover the screen while open. */
+.assistant-dock[hidden] { display: none; }
+.assistant-mobile-toggle { position: fixed; z-index: 30; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+.assistant-dock.mobile { left: 0; width: 100vw; border-left: 0; z-index: 85; }
+@media (max-width: 760px) {
+  .assistant-dock button { min-height: 40px; }
+  .assistant-dock .assistant-icon { width: 40px; height: 40px; }
+  .assistant-dock .assistant-collapse { width: 40px; height: 40px; }
+  .assistant-composer-bar { padding: 3px 4px 4px; }
+  .assistant-composer { border-radius: 10px; padding: 6px 8px 2px; box-shadow: none; }
+  .assistant-dock .assistant-input { min-height: 44px; font-size: 16px; }
+  .assistant-dock .assistant-pill-menu .choice-menu-toggle { min-height: 28px; font-size: 12px; }
+  .assistant-dock .assistant-send, .assistant-dock .assistant-enter-mode { min-height: 0; }
+}
+.assistant-turn { display: flex; flex-direction: column; gap: 12px; }

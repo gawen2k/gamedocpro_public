@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "SheetExportColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "maximum": 257,
+          "minimum": 2,
+          "title": "Position",
+          "type": "integer"
+        },
+        "schema_position": {
+          "maximum": 255,
+          "minimum": 0,
+          "title": "Schema Position",
+          "type": "integer"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 8388608,
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "integer",
+            "decimal",
+            "boolean",
+            "enum",
+            "ref",
+            "asset_ref"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "schema_position",
+        "column_id",
+        "label",
+        "kind"
+      ],
+      "title": "SheetExportColumn",
+      "type": "object"
+    },
+    "SheetExportLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_file_bytes": {
+          "const": 8388608,
+          "default": 8388608,
+          "title": "Max File Bytes",
+          "type": "integer"
+        },
+        "max_original_bytes": {
+          "const": 33554432,
+          "default": 33554432,
+          "title": "Max Original Bytes",
+          "type": "integer"
+        },
+        "max_shards": {
+          "const": 256,
+          "default": 256,
+          "title": "Max Shards",
+          "type": "integer"
+        },
+        "max_columns": {
+          "const": 256,
+          "default": 256,
+          "title": "Max Columns",
+          "type": "integer"
+        },
+        "max_rows": {
+          "const": 10000,
+          "default": 10000,
+          "title": "Max Rows",
+          "type": "integer"
+        },
+        "max_stored_cells": {
+          "const": 100000,
+          "default": 100000,
+          "title": "Max Stored Cells",
+          "type": "integer"
+        },
+        "max_data_bytes": {
+          "const": 33554432,
+          "default": 33554432,
+          "title": "Max Data Bytes",
+          "type": "integer"
+        },
+        "max_manifest_bytes": {
+          "const": 33554432,
+          "default": 33554432,
+          "title": "Max Manifest Bytes",
+          "type": "integer"
+        },
+        "max_zip_bytes": {
+          "const": 67108864,
+          "default": 67108864,
+          "title": "Max Zip Bytes",
+          "type": "integer"
+        },
+        "request_timeout_seconds": {
+          "const": 20,
+          "default": 20,
+          "title": "Request Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "SheetExportLimits",
+      "type": "object"
+    },
+    "SheetExportProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": "parkd-delimited-text-v1",
+          "default": "parkd-delimited-text-v1",
+          "title": "Id",
+          "type": "string"
+        },
+        "encoding": {
+          "const": "utf-8",
+          "default": "utf-8",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "bom": {
+          "const": true,
+          "default": true,
+          "title": "Bom",
+          "type": "boolean"
+        },
+        "line_ending": {
+          "const": "CRLF",
+          "default": "CRLF",
+          "title": "Line Ending",
+          "type": "string"
+        },
+        "quoting": {
+          "const": "all",
+          "default": "all",
+          "title": "Quoting",
+          "type": "string"
+        },
+        "text_prefix": {
+          "const": "'",
+          "default": "'",
+          "title": "Text Prefix",
+          "type": "string"
+        },
+        "null_token": {
+          "const": "\\N",
+          "default": "\\N",
+          "title": "Null Token",
+          "type": "string"
+        },
+        "boolean_true": {
+          "const": "true",
+          "default": "true",
+          "title": "Boolean True",
+          "type": "string"
+        },
+        "boolean_false": {
+          "const": "false",
+          "default": "false",
+          "title": "Boolean False",
+          "type": "string"
+        },
+        "integer_plain_max_digits": {
+          "const": 15,
+          "default": 15,
+          "title": "Integer Plain Max Digits",
+          "type": "integer"
+        },
+        "fixed_columns": {
+          "items": {
+            "enum": [
+              "row_id",
+              "status"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Fixed Columns",
+          "type": "array"
+        }
+      },
+      "title": "SheetExportProfile",
+      "type": "object"
+    },
+    "SheetExportSourceFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 8388608,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "SheetExportSourceFile",
+      "type": "object"
+    },
+    "SheetExportStorage": {
+      "additionalProperties": false,
+      "properties": {
+        "journal": {
+          "enum": [
+            "initialized",
+            "uninitialized"
+          ],
+          "title": "Journal",
+          "type": "string"
+        },
+        "generation": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Generation"
+        },
+        "pending_count": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pending Count"
+        },
+        "saved": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Saved"
+        },
+        "committed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Committed"
+        }
+      },
+      "required": [
+        "journal",
+        "generation",
+        "pending_count",
+        "saved",
+        "committed"
+      ],
+      "title": "SheetExportStorage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "sheet_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Sheet Id",
+      "type": "string"
+    },
+    "observed_at": {
+      "maxLength": 32,
+      "title": "Observed At",
+      "type": "string"
+    },
+    "storage_mode": {
+      "const": "local",
+      "title": "Storage Mode",
+      "type": "string"
+    },
+    "storage": {
+      "$ref": "#/$defs/SheetExportStorage"
+    },
+    "format": {
+      "enum": [
+        "csv",
+        "tsv"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "data_file": {
+      "enum": [
+        "data.csv",
+        "data.tsv"
+      ],
+      "title": "Data File",
+      "type": "string"
+    },
+    "delimiter": {
+      "enum": [
+        ",",
+        "\t"
+      ],
+      "title": "Delimiter",
+      "type": "string"
+    },
+    "data_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Data Sha256",
+      "type": "string"
+    },
+    "schema_source": {
+      "maxLength": 8388608,
+      "title": "Schema Source",
+      "type": "string"
+    },
+    "schema_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Schema Sha256",
+      "type": "string"
+    },
+    "source_files": {
+      "items": {
+        "$ref": "#/$defs/SheetExportSourceFile"
+      },
+      "maxItems": 257,
+      "minItems": 1,
+      "title": "Source Files",
+      "type": "array"
+    },
+    "source_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Digest",
+      "type": "string"
+    },
+    "columns": {
+      "items": {
+        "$ref": "#/$defs/SheetExportColumn"
+      },
+      "maxItems": 256,
+      "title": "Columns",
+      "type": "array"
+    },
+    "row_count": {
+      "maximum": 10000,
+      "minimum": 0,
+      "title": "Row Count",
+      "type": "integer"
+    },
+    "column_count": {
+      "maximum": 256,
+      "minimum": 0,
+      "title": "Column Count",
+      "type": "integer"
+    },
+    "formula_columns_excluded": {
+      "maximum": 256,
+      "minimum": 0,
+      "title": "Formula Columns Excluded",
+      "type": "integer"
+    },
+    "row_order": {
+      "const": "row_id",
+      "default": "row_id",
+      "title": "Row Order",
+      "type": "string"
+    },
+    "include_archived": {
+      "const": true,
+      "default": true,
+      "title": "Include Archived",
+      "type": "boolean"
+    },
+    "profile": {
+      "$ref": "#/$defs/SheetExportProfile"
+    },
+    "limits": {
+      "$ref": "#/$defs/SheetExportLimits"
+    }
+  },
+  "required": [
+    "project_id",
+    "sheet_id",
+    "observed_at",
+    "storage_mode",
+    "storage",
+    "format",
+    "data_file",
+    "delimiter",
+    "data_sha256",
+    "schema_source",
+    "schema_sha256",
+    "source_files",
+    "source_digest",
+    "columns",
+    "row_count",
+    "column_count",
+    "formula_columns_excluded"
+  ],
+  "title": "SheetExportManifest",
+  "type": "object"
+}

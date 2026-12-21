@@ -1,0 +1,1854 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ArchiveResource": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "archive_resource",
+          "title": "Op",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "redirect_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Redirect Id"
+        },
+        "expected_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "resource_id",
+        "redirect_id",
+        "expected_digest"
+      ],
+      "title": "ArchiveResource",
+      "type": "object"
+    },
+    "ArchiveRows": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "archive_rows",
+          "title": "Op",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "row_ids": {
+          "items": {
+            "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Row Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "sheet_id",
+        "row_ids"
+      ],
+      "title": "ArchiveRows",
+      "type": "object"
+    },
+    "BlockInput": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "gd-block",
+            "gd-media",
+            "gd-sheet"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "attrs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attrs",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "body"
+      ],
+      "title": "BlockInput",
+      "type": "object"
+    },
+    "CellPatch": {
+      "additionalProperties": false,
+      "properties": {
+        "row_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "expected_row_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Row Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "row_id",
+        "column_id",
+        "value",
+        "expected_row_digest"
+      ],
+      "title": "CellPatch",
+      "type": "object"
+    },
+    "Column": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "integer",
+            "decimal",
+            "boolean",
+            "enum",
+            "ref",
+            "asset_ref",
+            "formula"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "nullable": {
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "editable": {
+          "title": "Editable",
+          "type": "boolean"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default"
+        },
+        "constraints": {
+          "$ref": "#/$defs/ColumnConstraints"
+        },
+        "formula": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "add": "#/$defs/FormulaCall",
+                  "coalesce": "#/$defs/FormulaCall",
+                  "column": "#/$defs/FormulaColumn",
+                  "divide": "#/$defs/FormulaCall",
+                  "eq": "#/$defs/FormulaCall",
+                  "gt": "#/$defs/FormulaCall",
+                  "gte": "#/$defs/FormulaCall",
+                  "literal": "#/$defs/FormulaLiteral",
+                  "lookup": "#/$defs/FormulaCall",
+                  "lt": "#/$defs/FormulaCall",
+                  "lte": "#/$defs/FormulaCall",
+                  "max": "#/$defs/FormulaCall",
+                  "min": "#/$defs/FormulaCall",
+                  "multiply": "#/$defs/FormulaCall",
+                  "round": "#/$defs/FormulaCall",
+                  "subtract": "#/$defs/FormulaCall"
+                },
+                "propertyName": "op"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/FormulaLiteral"
+                },
+                {
+                  "$ref": "#/$defs/FormulaColumn"
+                },
+                {
+                  "$ref": "#/$defs/FormulaCall"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formula"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "description",
+        "nullable",
+        "editable"
+      ],
+      "title": "Column",
+      "type": "object"
+    },
+    "ColumnConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "maximum": 28,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "rounding": {
+          "anyOf": [
+            {
+              "enum": [
+                "half_even",
+                "half_up",
+                "down"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rounding"
+        },
+        "enum_values": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enum Values"
+        },
+        "unique": {
+          "default": false,
+          "title": "Unique",
+          "type": "boolean"
+        },
+        "ref_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "row",
+                "doc",
+                "sheet",
+                "asset"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref Kind"
+        }
+      },
+      "title": "ColumnConstraints",
+      "type": "object"
+    },
+    "CreateDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "create_document",
+          "title": "Op",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/$defs/DocumentMetadata"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/BlockInput"
+          },
+          "title": "Blocks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "metadata",
+        "blocks"
+      ],
+      "title": "CreateDocument",
+      "type": "object"
+    },
+    "CreateSheet": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "create_sheet",
+          "title": "Op",
+          "type": "string"
+        },
+        "schema": {
+          "$ref": "#/$defs/SheetSchema"
+        }
+      },
+      "required": [
+        "op",
+        "schema"
+      ],
+      "title": "CreateSheet",
+      "type": "object"
+    },
+    "DocumentMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "format_version": {
+          "const": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "draft",
+            "review",
+            "approved",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "related_ids": {
+          "items": {
+            "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "title": "Related Ids",
+          "type": "array"
+        },
+        "source_capture_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Capture Id"
+        }
+      },
+      "required": [
+        "format_version",
+        "id",
+        "title",
+        "module",
+        "status",
+        "summary",
+        "tags",
+        "aliases",
+        "related_ids"
+      ],
+      "title": "DocumentMetadata",
+      "type": "object"
+    },
+    "FilterGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "and",
+            "or"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "and": "#/$defs/FilterGroup",
+                "contains": "#/$defs/FilterPredicate",
+                "eq": "#/$defs/FilterPredicate",
+                "gt": "#/$defs/FilterPredicate",
+                "gte": "#/$defs/FilterPredicate",
+                "is_null": "#/$defs/FilterPredicate",
+                "lt": "#/$defs/FilterPredicate",
+                "lte": "#/$defs/FilterPredicate",
+                "ne": "#/$defs/FilterPredicate",
+                "or": "#/$defs/FilterGroup"
+              },
+              "propertyName": "op"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/FilterPredicate"
+              },
+              {
+                "$ref": "#/$defs/FilterGroup"
+              }
+            ]
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "children"
+      ],
+      "title": "FilterGroup",
+      "type": "object"
+    },
+    "FilterPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "eq",
+            "ne",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "contains",
+            "is_null"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "op",
+        "column_id",
+        "value"
+      ],
+      "title": "FilterPredicate",
+      "type": "object"
+    },
+    "FormulaCall": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "eq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "min",
+            "max",
+            "round",
+            "coalesce",
+            "lookup"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "args": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "add": "#/$defs/FormulaCall",
+                "coalesce": "#/$defs/FormulaCall",
+                "column": "#/$defs/FormulaColumn",
+                "divide": "#/$defs/FormulaCall",
+                "eq": "#/$defs/FormulaCall",
+                "gt": "#/$defs/FormulaCall",
+                "gte": "#/$defs/FormulaCall",
+                "literal": "#/$defs/FormulaLiteral",
+                "lookup": "#/$defs/FormulaCall",
+                "lt": "#/$defs/FormulaCall",
+                "lte": "#/$defs/FormulaCall",
+                "max": "#/$defs/FormulaCall",
+                "min": "#/$defs/FormulaCall",
+                "multiply": "#/$defs/FormulaCall",
+                "round": "#/$defs/FormulaCall",
+                "subtract": "#/$defs/FormulaCall"
+              },
+              "propertyName": "op"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/FormulaLiteral"
+              },
+              {
+                "$ref": "#/$defs/FormulaColumn"
+              },
+              {
+                "$ref": "#/$defs/FormulaCall"
+              }
+            ]
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Args",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "args"
+      ],
+      "title": "FormulaCall",
+      "type": "object"
+    },
+    "FormulaColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "column",
+          "title": "Op",
+          "type": "string"
+        },
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "column_id"
+      ],
+      "title": "FormulaColumn",
+      "type": "object"
+    },
+    "FormulaLiteral": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "literal",
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "op",
+        "value"
+      ],
+      "title": "FormulaLiteral",
+      "type": "object"
+    },
+    "InsertBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "insert_block",
+          "title": "Op",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "after_block_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "After Block Id"
+        },
+        "block": {
+          "$ref": "#/$defs/BlockInput"
+        },
+        "expected_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "resource_id",
+        "after_block_id",
+        "block",
+        "expected_digest"
+      ],
+      "title": "InsertBlock",
+      "type": "object"
+    },
+    "InsertRows": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "insert_rows",
+          "title": "Op",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "expected_schema_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Schema Digest",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/SheetRow"
+          },
+          "minItems": 1,
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "sheet_id",
+        "expected_schema_digest",
+        "rows"
+      ],
+      "title": "InsertRows",
+      "type": "object"
+    },
+    "MetadataPatch": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tags"
+        },
+        "aliases": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aliases"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "idea",
+                "draft",
+                "review",
+                "approved",
+                "archived"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "related_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Related Ids"
+        }
+      },
+      "title": "MetadataPatch",
+      "type": "object"
+    },
+    "MoveBlocks": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "move_blocks",
+          "title": "Op",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "target_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "block_ids": {
+          "items": {
+            "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Block Ids",
+          "type": "array"
+        },
+        "after_block_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "After Block Id"
+        }
+      },
+      "required": [
+        "op",
+        "source_id",
+        "target_id",
+        "block_ids",
+        "after_block_id"
+      ],
+      "title": "MoveBlocks",
+      "type": "object"
+    },
+    "PatchCells": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "patch_cells",
+          "title": "Op",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "expected_schema_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Schema Digest",
+          "type": "string"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/CellPatch"
+          },
+          "minItems": 1,
+          "title": "Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "sheet_id",
+        "expected_schema_digest",
+        "cells"
+      ],
+      "title": "PatchCells",
+      "type": "object"
+    },
+    "PatchMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "patch_metadata",
+          "title": "Op",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "expected_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Digest",
+          "type": "string"
+        },
+        "patch": {
+          "$ref": "#/$defs/MetadataPatch"
+        }
+      },
+      "required": [
+        "op",
+        "resource_id",
+        "expected_digest",
+        "patch"
+      ],
+      "title": "PatchMetadata",
+      "type": "object"
+    },
+    "ReadSetEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "block_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Id"
+        },
+        "row_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Id"
+        },
+        "column_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Id"
+        },
+        "kind": {
+          "default": "resource",
+          "enum": [
+            "resource",
+            "block",
+            "row",
+            "schema",
+            "query"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource_id",
+        "digest"
+      ],
+      "title": "ReadSetEntry",
+      "type": "object"
+    },
+    "ReplaceBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "replace_block",
+          "title": "Op",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "block_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "expected_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Digest",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "resource_id",
+        "block_id",
+        "expected_digest",
+        "body"
+      ],
+      "title": "ReplaceBlock",
+      "type": "object"
+    },
+    "ReplaceMediaReference": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "replace_media_reference",
+          "title": "Op",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/ReadSetEntry"
+        },
+        "asset_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Asset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "target",
+        "asset_id"
+      ],
+      "title": "ReplaceMediaReference",
+      "type": "object"
+    },
+    "SchemaMigration": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "column_mapping": {
+          "patternProperties": {
+            "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Column Mapping",
+          "type": "object"
+        },
+        "affected_row_ids": {
+          "items": {
+            "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "title": "Affected Row Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "description",
+        "column_mapping",
+        "affected_row_ids"
+      ],
+      "title": "SchemaMigration",
+      "type": "object"
+    },
+    "SetMediaLayout": {
+      "additionalProperties": false,
+      "description": "Set (value) or remove (null) a media block's layout; an omitted field stays as is.",
+      "properties": {
+        "op": {
+          "const": "set_media_layout",
+          "title": "Op",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "block_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Block Id",
+          "type": "string"
+        },
+        "expected_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Digest",
+          "type": "string"
+        },
+        "align": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Align"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[1-9][0-9]?(?:\\.[0-9]{1,2})?|100(?:\\.0{1,2})?)%$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "body": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Body",
+          "type": "string"
+        },
+        "text_above": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Text Above",
+          "type": "string"
+        },
+        "text_below": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Text Below",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "resource_id",
+        "block_id",
+        "expected_digest"
+      ],
+      "title": "SetMediaLayout",
+      "type": "object"
+    },
+    "SettingPatch": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^/(?:[A-Za-z0-9_-]+)(?:/[A-Za-z0-9_-]+)*$",
+          "title": "Path",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "path",
+        "value"
+      ],
+      "title": "SettingPatch",
+      "type": "object"
+    },
+    "SheetRow": {
+      "additionalProperties": false,
+      "properties": {
+        "row_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Row Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "draft",
+            "review",
+            "approved",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "values": {
+          "patternProperties": {
+            "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "row_id",
+        "status",
+        "values"
+      ],
+      "title": "SheetRow",
+      "type": "object"
+    },
+    "SheetSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "format_version": {
+          "const": 1,
+          "title": "Format Version",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "draft",
+            "review",
+            "approved",
+            "archived"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "related_ids": {
+          "items": {
+            "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "title": "Related Ids",
+          "type": "array"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/Column"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format_version",
+        "id",
+        "title",
+        "module",
+        "status",
+        "description",
+        "tags",
+        "aliases",
+        "related_ids",
+        "columns"
+      ],
+      "title": "SheetSchema",
+      "type": "object"
+    },
+    "SortSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "column_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Column Id",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "column_id",
+        "direction"
+      ],
+      "title": "SortSpec",
+      "type": "object"
+    },
+    "UpdateAssetDescription": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "update_asset_description",
+          "title": "Op",
+          "type": "string"
+        },
+        "asset_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "expected_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Digest",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "source_capture_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Capture Id"
+        }
+      },
+      "required": [
+        "op",
+        "asset_id",
+        "expected_digest",
+        "description",
+        "tags",
+        "source_capture_id"
+      ],
+      "title": "UpdateAssetDescription",
+      "type": "object"
+    },
+    "UpdateSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "update_settings",
+          "title": "Op",
+          "type": "string"
+        },
+        "settings_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Settings Id",
+          "type": "string"
+        },
+        "expected_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Digest",
+          "type": "string"
+        },
+        "patches": {
+          "items": {
+            "$ref": "#/$defs/SettingPatch"
+          },
+          "minItems": 1,
+          "title": "Patches",
+          "type": "array"
+        }
+      },
+      "required": [
+        "op",
+        "settings_id",
+        "expected_digest",
+        "patches"
+      ],
+      "title": "UpdateSettings",
+      "type": "object"
+    },
+    "UpdateSheetSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "update_sheet_schema",
+          "title": "Op",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "expected_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expected Digest",
+          "type": "string"
+        },
+        "schema": {
+          "$ref": "#/$defs/SheetSchema"
+        },
+        "migration": {
+          "$ref": "#/$defs/SchemaMigration"
+        }
+      },
+      "required": [
+        "op",
+        "sheet_id",
+        "expected_digest",
+        "schema",
+        "migration"
+      ],
+      "title": "UpdateSheetSchema",
+      "type": "object"
+    },
+    "UpsertView": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "upsert_view",
+          "title": "Op",
+          "type": "string"
+        },
+        "view": {
+          "$ref": "#/$defs/View"
+        },
+        "expected_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Digest"
+        }
+      },
+      "required": [
+        "op",
+        "view",
+        "expected_digest"
+      ],
+      "title": "UpsertView",
+      "type": "object"
+    },
+    "View": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "sheet_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "filter": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "and": "#/$defs/FilterGroup",
+                  "contains": "#/$defs/FilterPredicate",
+                  "eq": "#/$defs/FilterPredicate",
+                  "gt": "#/$defs/FilterPredicate",
+                  "gte": "#/$defs/FilterPredicate",
+                  "is_null": "#/$defs/FilterPredicate",
+                  "lt": "#/$defs/FilterPredicate",
+                  "lte": "#/$defs/FilterPredicate",
+                  "ne": "#/$defs/FilterPredicate",
+                  "or": "#/$defs/FilterGroup"
+                },
+                "propertyName": "op"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/FilterPredicate"
+                },
+                {
+                  "$ref": "#/$defs/FilterGroup"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Filter"
+        },
+        "sort": {
+          "items": {
+            "$ref": "#/$defs/SortSpec"
+          },
+          "title": "Sort",
+          "type": "array"
+        },
+        "visible_columns": {
+          "items": {
+            "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+            "type": "string"
+          },
+          "title": "Visible Columns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "sheet_id",
+        "title",
+        "filter",
+        "sort",
+        "visible_columns"
+      ],
+      "title": "View",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "change_set_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Change Set Id",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reason"
+    },
+    "read_set": {
+      "items": {
+        "$ref": "#/$defs/ReadSetEntry"
+      },
+      "title": "Read Set",
+      "type": "array"
+    },
+    "operations": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "archive_resource": "#/$defs/ArchiveResource",
+            "archive_rows": "#/$defs/ArchiveRows",
+            "create_document": "#/$defs/CreateDocument",
+            "create_sheet": "#/$defs/CreateSheet",
+            "insert_block": "#/$defs/InsertBlock",
+            "insert_rows": "#/$defs/InsertRows",
+            "move_blocks": "#/$defs/MoveBlocks",
+            "patch_cells": "#/$defs/PatchCells",
+            "patch_metadata": "#/$defs/PatchMetadata",
+            "replace_block": "#/$defs/ReplaceBlock",
+            "replace_media_reference": "#/$defs/ReplaceMediaReference",
+            "set_media_layout": "#/$defs/SetMediaLayout",
+            "update_asset_description": "#/$defs/UpdateAssetDescription",
+            "update_settings": "#/$defs/UpdateSettings",
+            "update_sheet_schema": "#/$defs/UpdateSheetSchema",
+            "upsert_view": "#/$defs/UpsertView"
+          },
+          "propertyName": "op"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/CreateDocument"
+          },
+          {
+            "$ref": "#/$defs/ReplaceBlock"
+          },
+          {
+            "$ref": "#/$defs/InsertBlock"
+          },
+          {
+            "$ref": "#/$defs/MoveBlocks"
+          },
+          {
+            "$ref": "#/$defs/PatchMetadata"
+          },
+          {
+            "$ref": "#/$defs/ArchiveResource"
+          },
+          {
+            "$ref": "#/$defs/CreateSheet"
+          },
+          {
+            "$ref": "#/$defs/InsertRows"
+          },
+          {
+            "$ref": "#/$defs/PatchCells"
+          },
+          {
+            "$ref": "#/$defs/ArchiveRows"
+          },
+          {
+            "$ref": "#/$defs/UpdateSheetSchema"
+          },
+          {
+            "$ref": "#/$defs/ReplaceMediaReference"
+          },
+          {
+            "$ref": "#/$defs/SetMediaLayout"
+          },
+          {
+            "$ref": "#/$defs/UpdateAssetDescription"
+          },
+          {
+            "$ref": "#/$defs/UpsertView"
+          },
+          {
+            "$ref": "#/$defs/UpdateSettings"
+          }
+        ]
+      },
+      "maxItems": 10000,
+      "minItems": 1,
+      "title": "Operations",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format_version",
+    "change_set_id",
+    "request_id",
+    "summary",
+    "reason",
+    "read_set",
+    "operations",
+    "warnings"
+  ],
+  "title": "ChangeSet",
+  "type": "object"
+}

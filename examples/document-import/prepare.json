@@ -1,0 +1,10 @@
+{
+  "request_id": "req_document_import_prepare_example",
+  "source_id": "idsource_11111111111111111111111111111111",
+  "expected_source_sha256": "15852fa73818d90821bf2c1540a1d5ded7bc19fb15c4a92919088419ec250445",
+  "mode": "new",
+  "target_document_id": null,
+  "title": "가상 외부 기획",
+  "module": "imported",
+  "status": "draft"
+}

@@ -1,0 +1,24 @@
+{
+  "change_set_id": "changeset_example",
+  "format_version": 1,
+  "operations": [
+    {
+      "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "op": "patch_metadata",
+      "patch": {
+        "title": "검토 중인 가상 탐험 규칙"
+      },
+      "resource_id": "doc_example"
+    }
+  ],
+  "read_set": [
+    {
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "resource_id": "doc_example"
+    }
+  ],
+  "reason": null,
+  "request_id": "req_example",
+  "summary": "예제 제목을 검토용으로 변경",
+  "warnings": []
+}

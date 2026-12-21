@@ -1,0 +1,160 @@
+/* Project tree navigation (ADR 0108). Uses the document workspace palette until shared tokens land. */
+.project-tree { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.project-tree-tools { --tree-control-size: 32px; display: flex; align-items: center; gap: 6px; }
+.project-tree-tools input[type="search"] { flex: 1; min-width: 0; box-sizing: border-box; height: var(--tree-control-size); margin: 0; padding: 0 10px; border: 1px solid #e1e6ef; border-radius: 7px; background: #fff; font: inherit; font-size: 13px; color: #273247; }
+.project-tree-tools input[type="search"]:focus-visible { outline: 3px solid #aac7ff; outline-offset: 1px; }
+.project-tree-more { position: relative; }
+.project-tree-more > summary { list-style: none; display: grid; place-items: center; box-sizing: border-box; width: var(--tree-control-size); height: var(--tree-control-size); border: 1px solid #e1e6ef; border-radius: 7px; background: #fff; color: #56627a; cursor: pointer; font-size: 15px; line-height: 1; }
+.project-tree-more > summary::-webkit-details-marker { display: none; }
+.project-tree-more > summary:focus-visible { outline: 3px solid #aac7ff; outline-offset: 2px; }
+.project-tree-menu { position: absolute; right: 0; top: calc(var(--tree-control-size) + 6px); z-index: 30; width: 220px; padding: 10px; display: grid; gap: 10px; background: #fff; border: 1px solid #e1e6ef; border-radius: 10px; box-shadow: 0 12px 32px rgba(28, 35, 50, .14); }
+/* Grouping presets read like the menu items below: one row each, the chosen one checked. */
+.project-tree-presets { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.project-tree-presets legend { padding: 0 8px 4px; font-size: 11px; font-weight: 600; color: #8a95a8; }
+.project-tree .project-tree-presets label { position: relative; margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px; border-radius: 6px; font-size: 13px; color: #273247; cursor: pointer; }
+.project-tree .project-tree-presets label:hover { background: #f4f7fd; }
+.project-tree-presets input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.project-tree .project-tree-presets label:has(input:checked) { color: #2350c4; font-weight: 650; }
+.project-tree .project-tree-presets label:has(input:checked)::after { content: "✓"; font-size: 12px; }
+.project-tree-presets label:has(input:focus-visible) { outline: 3px solid #aac7ff; outline-offset: -1px; }
+.project-tree-menu nav { display: grid; gap: 2px; border-top: 1px solid #eef1f6; padding-top: 8px; }
+.project-tree-menu nav a { padding: 7px 8px; border-radius: 6px; font-size: 13px; color: #273247; }
+.project-tree-menu nav a:hover { background: #f4f7fd; }
+.project-tree-note { margin: 0; font-size: 12px; line-height: 1.5; color: #6d7a91; }
+.project-tree-error { color: #9a3b2b; }
+.project-tree-error button { margin-left: 6px; padding: 2px 8px !important; font-size: 12px !important; }
+.project-tree-list { list-style: none; margin: 0; padding: 0; min-width: 0; }
+.project-tree-list > li { min-width: 0; }
+.project-tree-list .project-tree-list { padding-left: 14px; }
+.project-tree-row { min-width: 0; display: flex; align-items: center; gap: 2px; min-height: 30px; border-radius: 7px; color: #44506a; font-size: 13px; }
+.project-tree-row:hover { background: #f4f7fd; }
+button.project-tree-row { width: 100%; padding: 0 6px 0 0 !important; border: 0 !important; background: transparent; text-align: left; font-weight: 650; color: #273247; font-size: 13px !important; }
+button.project-tree-row:hover { background: #f4f7fd; }
+.project-tree-caret, .project-tree-caret-space { flex: 0 0 18px; width: 18px; display: grid; place-items: center; color: #9aa4b6; font-size: 11px; }
+button.project-tree-caret { height: 26px; padding: 0 !important; border: 0 !important; background: transparent !important; border-radius: 5px !important; cursor: pointer; }
+button.project-tree-caret:hover { color: #44506a; background: #e9eef8 !important; }
+.project-tree-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; padding: 5px 6px 5px 2px; border-radius: 7px; color: inherit; text-decoration: none; }
+.project-tree-link[aria-current="page"] { background: #eef3ff; color: #2350c4; font-weight: 700; box-shadow: inset 0 0 0 1px #d6e2fb; }
+.project-tree-link:focus-visible, button.project-tree-row:focus-visible, button.project-tree-caret:focus-visible { outline: 3px solid #aac7ff; outline-offset: 1px; }
+.project-tree-icon { flex: 0 0 auto; color: #7b8598; }
+.project-tree-icon-folder { color: #b98a3e; }
+.project-tree-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-tree-status { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #eef0f4; color: #56627a; }
+.project-tree-status-review { background: #eaf1fc; color: #2f66c9; }
+.project-tree-status-idea { background: #fcf0e2; color: #9a5410; }
+.project-tree-status-approved { background: #e6f2ea; color: #2d7a4f; }
+.project-tree-child .project-tree-link { font-size: 12.5px; color: #5f6b82; }
+.project-tree-archived .project-tree-label { color: #9aa4b6; text-decoration: line-through; }
+.project-tree-missing { color: #9a3b2b; font-size: 12px; }
+.project-tree-missing .project-tree-icon { color: #c06a5a; margin-right: 6px; }
+/* Base world (ADR 0127): another project's modules, set apart from this project's own tree. */
+.base-world { min-width: 0; padding-top: 8px; border-top: 1px solid #e1e6ef; }
+.base-world > h2 { margin: 0; font-size: 13px; }
+.base-world > h2 .chrome-icon { flex: 0 0 auto; margin-right: 5px; color: #2f66c9; }
+.base-world > .project-tree-note { padding: 2px 6px 4px 20px; }
+.base-world-module { margin: 4px 0 2px 20px; font-size: 11px; font-weight: 600; color: #6d7a91; }
+.project-tree button.base-world-copy { flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; padding: 0 !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: #7b8598; cursor: pointer; }
+.project-tree button.base-world-copy:hover { background: #e9eef8 !important; color: #2350c4; }
+.project-tree button.base-world-copy:focus-visible { outline: 3px solid #aac7ff; outline-offset: 1px; }
+@media (max-width: 760px) {
+  .project-tree button.base-world-copy { width: 44px; height: 44px; }
+  .project-tree-row, .project-tree-link { min-height: 44px; }
+  .project-tree-tools { --tree-control-size: 44px; }
+  .project-tree-tools input[type="search"] { font-size: 16px; }
+  .project-tree-menu { width: min(260px, calc(100vw - 32px)); }
+  .project-tree .project-tree-presets label, .project-tree-menu nav a { min-height: 44px; box-sizing: border-box; display: flex; align-items: center; font-size: 15px; }
+  .project-tree .project-tree-presets label { justify-content: space-between; }
+}
+
+/* Left sidebar icon tabs (프로젝트 · 변경 사항 · 커밋 이력), resizable edge and Git views. */
+.project-sidebar-tabs { overflow: hidden; }
+.project-sidebar-tabs .doc-sidebar-heading { flex: 0 0 auto; gap: 4px; padding: 6px 7px 0 6px; border-bottom: 1px solid var(--dv-line, var(--doc-line)); background: inherit; }
+.project-sidebar-tabs .doc-sidebar-heading > .doc-panel-tabs-icons { flex: 1 1 auto; min-width: 0; align-self: flex-end; gap: 2px; padding: 0; border: 0; }
+.project-sidebar-tabs .doc-panel-tabs-icons > button { position: relative; flex: 0 1 34px; min-width: 22px; height: 36px; margin-bottom: -1px; padding: 0 !important; border: 1px solid transparent; border-radius: 7px 7px 0 0 !important; }
+.project-sidebar-tabs .doc-panel-tabs-icons > button[aria-selected="true"] { border-color: var(--dv-line); border-bottom-color: #fff; background: #fff; color: var(--dv-green-2); box-shadow: inset 0 2px 0 var(--dv-green); }
+.doc-sidebar-actions { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; margin-bottom: 5px; padding-left: 5px; border-left: 1px solid var(--dv-line); }
+.doc-sidebar-heading .doc-sidebar-action { display: inline-grid; place-items: center; width: 27px; height: 27px; padding: 0; border: 1px solid var(--dv-line); border-radius: 7px; background: #fff; color: var(--dv-ink); cursor: pointer; }
+.doc-sidebar-heading .doc-sidebar-action:hover:not(:disabled) { background: var(--dv-soft-2); }
+.doc-sidebar-heading .doc-sidebar-action-primary { border-color: var(--dv-green); background: var(--dv-green); color: #fff; }
+.doc-sidebar-heading .doc-sidebar-action-primary:hover:not(:disabled) { background: var(--dv-green-2); }
+.doc-sidebar-heading .doc-sidebar-action:disabled { opacity: .45; cursor: default; }
+.doc-panel-tab-dot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: #d18a2a; }
+.project-sidebar-tabs .doc-sidebar-toggle { flex: 0 0 auto; width: 22px; height: 28px; padding: 0 !important; display: inline-grid; place-items: center; border-radius: 7px; background: transparent; color: var(--dv-muted, #697461); font-size: 16px; line-height: 1; cursor: pointer; }
+.project-sidebar-tabs .doc-sidebar-toggle:hover { background: var(--dv-soft-2, #eef2e8); color: var(--dv-green-2, #2f5a3f); }
+.project-sidebar-tabs > .doc-sidebar-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 12px 20px; }
+.project-sidebar-tabs > .doc-sidebar-content-git { padding: 0; overflow: hidden; }
+.project-sidebar-tabs .doc-sidebar-content[hidden] { display: none !important; }
+.doc-sidebar-resizer { position: absolute; top: 0; right: 0; bottom: 0; width: 6px; z-index: 6; cursor: col-resize; touch-action: none; }
+.doc-sidebar-resizer::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 2px; background: transparent; transition: background-color .14s ease; }
+.doc-sidebar-resizer:hover::after, .doc-sidebar-resizer:focus-visible::after, .doc-sidebar-resizer.is-resizing::after { background: var(--dv-green, #365d45); }
+.doc-sidebar-resizer:focus-visible { outline: none; }
+
+.sidebar-changes, .sidebar-history { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.sidebar-changes-tools { display: flex; align-items: center; gap: 6px; padding: 8px 10px 8px 12px; border-bottom: 1px solid var(--dv-line, var(--doc-line)); flex: 0 0 auto; }
+.doc-workspace .sidebar-check-all { display: inline-flex; align-items: center; gap: 6px; margin: 0; min-height: 28px; font-size: 12px; font-weight: 600; color: var(--dv-ink); cursor: pointer; }
+.doc-workspace .sidebar-check-all input { display: inline-block; width: 15px; height: 15px; margin: 0; padding: 0; accent-color: var(--dv-green); flex: 0 0 auto; }
+.sidebar-changes-alert { margin: 8px 12px 0; }
+.sidebar-changes-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 10px 12px; }
+.sidebar-changes-orphans { margin-top: 6px; }
+.sidebar-change-node { display: flex; align-items: center; min-width: 0; }
+.sidebar-change-row { flex: 1 1 auto; gap: 4px; padding-left: 4px; }
+.sidebar-change-row.is-active { background: var(--dv-soft); color: var(--dv-green-2); font-weight: 650; }
+.doc-workspace .sidebar-change-check { flex: 0 0 auto; display: inline-block; width: 15px; height: 15px; margin: 0 2px 0 0; padding: 0; accent-color: var(--dv-green); cursor: pointer; }
+.sidebar-change-item { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 6px 4px 2px !important; border: 0 !important; background: transparent !important; border-radius: 6px !important; color: inherit; font: inherit; font-size: 12.5px !important; text-align: left; cursor: pointer; }
+.sidebar-change-item .git-badge { margin-left: auto; font-size: 10px; padding: 0 5px; line-height: 16px; }
+.sidebar-change-ancestor { opacity: .78; }
+.sidebar-change-ancestor-label { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 2px; font-size: 12.5px; }
+.sidebar-commit-form { flex: 0 0 auto; display: grid; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--dv-line); background: var(--dv-side); }
+.doc-workspace .sidebar-commit-form label { display: block; margin: 0; font-size: 12px; font-weight: 700; color: var(--dv-ink); }
+.doc-workspace .sidebar-commit-form textarea { width: 100%; min-height: 64px; max-height: 180px; margin: 0; padding: 7px 9px; border: 1px solid var(--dv-line); border-radius: 8px; background: #fff; font-size: 12.5px; line-height: 1.45; resize: vertical; }
+.sidebar-history-title { font-size: 12px; font-weight: 700; color: var(--dv-ink); display: inline-flex; align-items: baseline; gap: 6px; }
+.sidebar-history-title small { font-size: 11px; font-weight: 600; color: var(--dv-muted); }
+.sidebar-history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sidebar-history-item { width: 100%; display: grid; gap: 3px; padding: 8px 9px !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; text-align: left; color: var(--dv-ink); cursor: pointer; }
+.sidebar-history-item:hover { background: var(--dv-soft-2) !important; }
+.sidebar-history-item[aria-current="true"] { background: var(--dv-soft) !important; color: var(--dv-green-2); box-shadow: inset 3px 0 var(--dv-green); }
+.sidebar-history-item[aria-current="true"] .sidebar-history-subject { font-weight: 750; }
+.sidebar-history-subject { font-size: 12.5px; font-weight: 650; overflow-wrap: anywhere; line-height: 1.35; }
+.sidebar-history-item small { font-size: 11px; color: var(--dv-muted); line-height: 1.4; overflow-wrap: anywhere; }
+.sidebar-history-more { width: 100%; margin-top: 8px; }
+@media (max-width: 760px) {
+  .project-sidebar-tabs { overflow-y: auto; }
+  .project-sidebar-tabs > .doc-sidebar-content-git { overflow: visible; }
+  .sidebar-changes-scroll { overflow: visible; }
+  .doc-sidebar-resizer { display: none; }
+  .doc-layout > .project-sidebar-tabs:has(.doc-sidebar-actions),
+  .doc-sidebar-closed > .doc-layout > .project-sidebar-tabs:has(.doc-sidebar-actions) { width: min(calc(100vw - 16px), 340px); }
+  .doc-sidebar-closed > .doc-layout > .project-sidebar-tabs .doc-sidebar-heading { padding: 6px 7px 0 6px; }
+  .project-sidebar-tabs .doc-panel-tabs-icons > button { flex: 0 0 44px; height: 50px; }
+  .doc-sidebar-heading .doc-sidebar-action { width: 44px; height: 44px; }
+  .sidebar-change-item { min-height: 44px; }
+  .doc-workspace .sidebar-change-check { width: 20px; height: 20px; }
+  .sidebar-history-item { min-height: 48px; }
+  .doc-workspace .sidebar-commit-form textarea { font-size: 16px; }
+}
+
+/* Folder display name and order (browser-only preferences; originals are unchanged). */
+.project-tree-folder { position: relative; display: flex; align-items: center; min-width: 0; border-radius: 7px; }
+.project-tree-folder > .project-tree-group { flex: 1 1 auto; min-width: 0; }
+.project-tree-folder-actions { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); display: none; gap: 1px; padding-left: 6px; background: linear-gradient(90deg, transparent, #f4f7fd 6px); }
+.project-tree-folder:is(:hover, :focus-within) > .project-tree-folder-actions { display: inline-flex; }
+.project-tree-folder-actions > button { display: grid; place-items: center; width: 22px; height: 22px; padding: 0 !important; border: 0 !important; border-radius: 5px !important; background: transparent !important; color: #6d7a91; font-size: 12px !important; line-height: 1; cursor: pointer; }
+.project-tree-folder-actions > button:hover:not(:disabled) { background: #e3e9f5 !important; color: #273247; }
+.project-tree-folder-actions > button:disabled { opacity: .35; cursor: default; }
+.project-tree-folder-actions > button:focus-visible { outline: 2px solid #aac7ff; outline-offset: 0; }
+.project-tree-folder[draggable="true"] { cursor: grab; }
+.project-tree-dragging > .project-tree-folder { opacity: .5; }
+/* Where the dragged folder will land. */
+.project-tree-drop-before > .project-tree-folder { box-shadow: inset 0 2px 0 #3b6fd8; }
+.project-tree-drop-after > .project-tree-folder { box-shadow: inset 0 -2px 0 #3b6fd8; }
+.project-tree-drop-before > .project-tree-row { box-shadow: inset 0 2px 0 #3b6fd8; }
+.project-tree-drop-after > .project-tree-row { box-shadow: inset 0 -2px 0 #3b6fd8; }
+.project-tree-drop-into > .project-tree-folder { background: #e6eefc; box-shadow: inset 0 0 0 1px #3b6fd8; border-radius: 7px; }
+.project-tree-dragging > .project-tree-row { opacity: .5; }
+.project-tree-row[draggable="true"] { cursor: grab; }
+.project-tree-rename { gap: 4px; padding-right: 4px; background: #fff; box-shadow: inset 0 0 0 1px #c9d6ef; }
+.project-tree-rename input { flex: 1; min-width: 0; height: 24px; margin: 0; padding: 0 6px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 650; color: #273247; }
+.project-tree-rename input:focus { outline: none; }
+.project-tree-reset { padding: 7px 8px !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; text-align: left; font-size: 13px !important; color: #273247; cursor: pointer; }
+.project-tree-reset:hover { background: #f4f7fd !important; }
+@media (hover: none) { .project-tree-folder-actions { position: static; transform: none; display: inline-flex; background: none; } .project-tree-folder-actions > button { width: 36px; height: 36px; } }

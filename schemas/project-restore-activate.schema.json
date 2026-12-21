@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "expected_restore_id": {
+      "pattern": "^prestore_[a-f0-9]{32}$",
+      "title": "Expected Restore Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "expected_restore_id"
+  ],
+  "title": "ProjectRestoreActivateInput",
+  "type": "object"
+}

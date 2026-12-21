@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ReferenceTarget": {
+      "additionalProperties": false,
+      "description": "A fixed location without an observation digest; same shape rules as search.",
+      "properties": {
+        "target_kind": {
+          "enum": [
+            "doc",
+            "block",
+            "sheet",
+            "row",
+            "cell",
+            "asset",
+            "view"
+          ],
+          "title": "Target Kind",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "block_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Id"
+        },
+        "row_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Id"
+        },
+        "column_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Id"
+        }
+      },
+      "required": [
+        "target_kind",
+        "resource_id"
+      ],
+      "title": "ReferenceTarget",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "target": {
+      "$ref": "#/$defs/ReferenceTarget"
+    },
+    "direction": {
+      "default": "incoming",
+      "enum": [
+        "incoming",
+        "outgoing"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "scope": {
+      "default": "contained",
+      "enum": [
+        "contained",
+        "exact"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "kinds": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "embed_media",
+              "embed_sheet",
+              "embed_view",
+              "link",
+              "cell_ref",
+              "related",
+              "view_of"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kinds"
+    },
+    "archive": {
+      "default": "current_first",
+      "enum": [
+        "current_first",
+        "current_only",
+        "archived_only"
+      ],
+      "title": "Archive",
+      "type": "string"
+    },
+    "limit": {
+      "default": 50,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "cursor": {
+      "anyOf": [
+        {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cursor"
+    }
+  },
+  "required": [
+    "target"
+  ],
+  "title": "ReferenceQueryInput",
+  "type": "object"
+}

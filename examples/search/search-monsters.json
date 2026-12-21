@@ -1,0 +1,7 @@
+{
+  "query": "몬스터",
+  "kinds": ["sheet", "row", "cell"],
+  "module": "combat",
+  "archive": "current_only",
+  "limit": 20
+}

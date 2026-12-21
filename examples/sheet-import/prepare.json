@@ -1,0 +1,31 @@
+{
+  "request_id": "req_import_prepare_example",
+  "source_id": "isource_11111111111111111111111111111111",
+  "expected_source_sha256": "0e9766e6f3711e2ea171c609996d270099331721f852f3bf18b2cac2a534c434",
+  "mode": "new",
+  "target_sheet_id": null,
+  "has_header": true,
+  "columns": [
+    {
+      "position": 0,
+      "column_id": null,
+      "label": "코드",
+      "kind": "text",
+      "nullable": false,
+      "null_token": null,
+      "constraints": null
+    },
+    {
+      "position": 1,
+      "column_id": null,
+      "label": "설명",
+      "kind": "text",
+      "nullable": false,
+      "null_token": null,
+      "constraints": null
+    }
+  ],
+  "row_id_position": null,
+  "title": "명시 매핑 가상 시트",
+  "module": "imported"
+}

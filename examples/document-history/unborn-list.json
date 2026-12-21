@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "project_id": "proj_example",
+  "document_id": "doc_example",
+  "head_oid": null,
+  "scope": "first_parent",
+  "items": [],
+  "offset": 0,
+  "limit": 20,
+  "scanned_commits": 0,
+  "next_offset": null,
+  "has_more": false,
+  "shallow": false,
+  "limits": {
+    "max_page_commits": 100,
+    "max_document_paths": 2000,
+    "max_tree_bytes": 1048576,
+    "max_blocks_per_document": 2000,
+    "max_snapshot_blocks": 10000,
+    "max_document_bytes": 262144,
+    "max_snapshot_document_bytes": 16777216,
+    "max_request_object_bytes": 33554432,
+    "max_raw_diff_bytes": 1048576,
+    "max_commit_message_bytes": 65536,
+    "request_timeout_seconds": 20
+  },
+  "exclusions": [
+    "unkeyed_markdown", "sheet_cells", "media_versions", "restore", "uncommitted_changes"
+  ]
+}

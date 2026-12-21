@@ -1,0 +1,8 @@
+{
+  "request_id": "req_media_revert_example",
+  "head_oid": "1111111111111111111111111111111111111111",
+  "commit_oid": "2222222222222222222222222222222222222222",
+  "block_id": "blk_media",
+  "asset_id": "asset_reference",
+  "expected_document_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

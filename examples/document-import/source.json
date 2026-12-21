@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "id": "idsource_11111111111111111111111111111111",
+  "project_id": "proj_fixture",
+  "storage_mode": "local",
+  "request_id": "req_document_import_source_example",
+  "sha256": "15852fa73818d90821bf2c1540a1d5ded7bc19fb15c4a92919088419ec250445",
+  "size_bytes": 150,
+  "created_at": "2026-10-15T03:00:00Z",
+  "preview": null
+}

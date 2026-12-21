@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "SheetImportIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_utf8",
+            "invalid_csv",
+            "zip_invalid",
+            "zip_entries",
+            "zip_size",
+            "zip_manifest",
+            "zip_hash",
+            "source_scope",
+            "file_limit",
+            "row_limit",
+            "column_limit",
+            "cell_limit",
+            "empty_file",
+            "row_width",
+            "unmapped_column",
+            "duplicate_mapping",
+            "target_missing",
+            "unknown_column",
+            "unknown_row",
+            "duplicate_row",
+            "missing_column",
+            "invalid_value",
+            "readonly_column",
+            "schema_mismatch",
+            "row_status",
+            "unsupported_mode",
+            "source_changed",
+            "unique_value",
+            "reference_missing",
+            "invalid_original",
+            "operation_size"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "row_number": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Number"
+        },
+        "column_position": {
+          "anyOf": [
+            {
+              "maximum": 257,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Position"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "SheetImportIssue",
+      "type": "object"
+    },
+    "SheetImportSourcePreview": {
+      "additionalProperties": false,
+      "properties": {
+        "row_count": {
+          "maximum": 10001,
+          "minimum": 0,
+          "title": "Row Count",
+          "type": "integer"
+        },
+        "column_count": {
+          "maximum": 258,
+          "minimum": 0,
+          "title": "Column Count",
+          "type": "integer"
+        },
+        "headers": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 256,
+          "title": "Headers",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "maxItems": 10,
+          "title": "Rows",
+          "type": "array"
+        },
+        "samples_truncated": {
+          "title": "Samples Truncated",
+          "type": "boolean"
+        },
+        "errors": {
+          "items": {
+            "$ref": "#/$defs/SheetImportIssue"
+          },
+          "maxItems": 100,
+          "title": "Errors",
+          "type": "array"
+        },
+        "error_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "manifest_project_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manifest Project Id"
+        },
+        "manifest_sheet_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manifest Sheet Id"
+        }
+      },
+      "required": [
+        "row_count",
+        "column_count",
+        "rows",
+        "samples_truncated",
+        "errors",
+        "error_count"
+      ],
+      "title": "SheetImportSourcePreview",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^isource_[a-f0-9]{32}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "storage_mode": {
+      "const": "local",
+      "title": "Storage Mode",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "csv",
+        "tsv",
+        "parkd_zip"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "size_bytes": {
+      "maximum": 67108864,
+      "minimum": 0,
+      "title": "Size Bytes",
+      "type": "integer"
+    },
+    "created_at": {
+      "maxLength": 32,
+      "title": "Created At",
+      "type": "string"
+    },
+    "preview": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SheetImportSourcePreview"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "storage_mode",
+    "request_id",
+    "kind",
+    "sha256",
+    "size_bytes",
+    "created_at"
+  ],
+  "title": "SheetImportSourceView",
+  "type": "object"
+}

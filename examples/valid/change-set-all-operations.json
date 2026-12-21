@@ -1,0 +1,330 @@
+{
+  "change_set_id": "changeset_all_operations",
+  "format_version": 1,
+  "operations": [
+    {
+      "blocks": [
+        {
+          "attrs": {},
+          "body": "예제 블록",
+          "id": "blk_created",
+          "kind": "gd-block"
+        }
+      ],
+      "metadata": {
+        "aliases": [
+          "안개숲"
+        ],
+        "format_version": 1,
+        "id": "doc_example",
+        "module": "exploration",
+        "related_ids": [
+          "sheet_monsters",
+          "asset_reference"
+        ],
+        "status": "draft",
+        "summary": "M0 검증을 위한 가상 게임 원본이며 확정 기획이 아닙니다.",
+        "tags": [
+          "예제",
+          "탐험"
+        ],
+        "title": "안개숲 탐험 — 가상 예제"
+      },
+      "op": "create_document"
+    },
+    {
+      "block_id": "blk_overview",
+      "body": "변경 예제\n",
+      "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "op": "replace_block",
+      "resource_id": "doc_example"
+    },
+    {
+      "after_block_id": "blk_overview",
+      "block": {
+        "body": "삽입 예제\n",
+        "id": "blk_inserted",
+        "kind": "gd-block"
+      },
+      "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "op": "insert_block",
+      "resource_id": "doc_example"
+    },
+    {
+      "after_block_id": null,
+      "block_ids": [
+        "blk_overview"
+      ],
+      "op": "move_blocks",
+      "source_id": "doc_example",
+      "target_id": "doc_destination"
+    },
+    {
+      "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "op": "patch_metadata",
+      "patch": {
+        "title": "검토용 가상 제목"
+      },
+      "resource_id": "doc_example"
+    },
+    {
+      "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "op": "archive_resource",
+      "redirect_id": "doc_destination",
+      "resource_id": "doc_example"
+    },
+    {
+      "op": "create_sheet",
+      "schema": {
+        "aliases": [],
+        "columns": [
+          {
+            "description": "선행 0을 보존하는 업무 코드",
+            "editable": true,
+            "id": "col_code",
+            "kind": "text",
+            "label": "코드",
+            "nullable": false
+          },
+          {
+            "description": "가상 몬스터 이름",
+            "editable": true,
+            "id": "col_name",
+            "kind": "text",
+            "label": "이름",
+            "nullable": false
+          },
+          {
+            "constraints": {
+              "maximum": 100000,
+              "minimum": 0
+            },
+            "description": "검증용 정수",
+            "editable": true,
+            "id": "col_hp",
+            "kind": "integer",
+            "label": "체력",
+            "nullable": false
+          },
+          {
+            "description": "보스 여부",
+            "editable": true,
+            "id": "col_is_boss",
+            "kind": "boolean",
+            "label": "보스",
+            "nullable": false
+          },
+          {
+            "constraints": {
+              "rounding": "half_even",
+              "scale": 2
+            },
+            "description": "검증용 소수 정밀도",
+            "editable": true,
+            "id": "col_drop_rate",
+            "kind": "decimal",
+            "label": "드롭률",
+            "nullable": true
+          }
+        ],
+        "description": "M0 예제, 사용자 게임 기획 아님",
+        "format_version": 1,
+        "id": "sheet_monsters",
+        "module": "exploration",
+        "related_ids": [
+          "doc_example"
+        ],
+        "status": "draft",
+        "tags": [
+          "예제"
+        ],
+        "title": "가상 몬스터"
+      }
+    },
+    {
+      "expected_schema_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "op": "insert_rows",
+      "rows": [
+        {
+          "row_id": "row_goblin",
+          "status": "draft",
+          "values": {
+            "col_code": "001",
+            "col_drop_rate": "0.10",
+            "col_hp": 120,
+            "col_is_boss": false,
+            "col_name": "고블린"
+          }
+        }
+      ],
+      "sheet_id": "sheet_monsters"
+    },
+    {
+      "cells": [
+        {
+          "column_id": "col_hp",
+          "expected_row_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "row_id": "row_goblin",
+          "value": 140
+        }
+      ],
+      "expected_schema_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "op": "patch_cells",
+      "sheet_id": "sheet_monsters"
+    },
+    {
+      "op": "archive_rows",
+      "row_ids": [
+        "row_goblin"
+      ],
+      "sheet_id": "sheet_monsters"
+    },
+    {
+      "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "migration": {
+        "affected_row_ids": [],
+        "column_mapping": {},
+        "description": "동일 스키마의 형식 예제"
+      },
+      "op": "update_sheet_schema",
+      "schema": {
+        "aliases": [],
+        "columns": [
+          {
+            "description": "선행 0을 보존하는 업무 코드",
+            "editable": true,
+            "id": "col_code",
+            "kind": "text",
+            "label": "코드",
+            "nullable": false
+          },
+          {
+            "description": "가상 몬스터 이름",
+            "editable": true,
+            "id": "col_name",
+            "kind": "text",
+            "label": "이름",
+            "nullable": false
+          },
+          {
+            "constraints": {
+              "maximum": 100000,
+              "minimum": 0
+            },
+            "description": "검증용 정수",
+            "editable": true,
+            "id": "col_hp",
+            "kind": "integer",
+            "label": "체력",
+            "nullable": false
+          },
+          {
+            "description": "보스 여부",
+            "editable": true,
+            "id": "col_is_boss",
+            "kind": "boolean",
+            "label": "보스",
+            "nullable": false
+          },
+          {
+            "constraints": {
+              "rounding": "half_even",
+              "scale": 2
+            },
+            "description": "검증용 소수 정밀도",
+            "editable": true,
+            "id": "col_drop_rate",
+            "kind": "decimal",
+            "label": "드롭률",
+            "nullable": true
+          }
+        ],
+        "description": "M0 예제, 사용자 게임 기획 아님",
+        "format_version": 1,
+        "id": "sheet_monsters",
+        "module": "exploration",
+        "related_ids": [
+          "doc_example"
+        ],
+        "status": "draft",
+        "tags": [
+          "예제"
+        ],
+        "title": "가상 몬스터"
+      },
+      "sheet_id": "sheet_monsters"
+    },
+    {
+      "asset_id": "asset_replacement",
+      "op": "replace_media_reference",
+      "target": {
+        "block_id": "blk_reference",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "block",
+        "resource_id": "doc_example"
+      }
+    },
+    {
+      "asset_id": "asset_reference",
+      "description": "사용자가 제공한 새 설명",
+      "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "op": "update_asset_description",
+      "source_capture_id": "capture_example",
+      "tags": [
+        "예제"
+      ]
+    },
+    {
+      "expected_digest": null,
+      "op": "upsert_view",
+      "view": {
+        "filter": {
+          "column_id": "col_is_boss",
+          "op": "eq",
+          "value": false
+        },
+        "id": "view_monsters",
+        "sheet_id": "sheet_monsters",
+        "sort": [
+          {
+            "column_id": "col_hp",
+            "direction": "desc"
+          }
+        ],
+        "title": "일반 몬스터",
+        "visible_columns": [
+          "col_name",
+          "col_hp"
+        ]
+      }
+    },
+    {
+      "expected_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "op": "update_settings",
+      "patches": [
+        {
+          "path": "/combat/max_level",
+          "value": 10
+        }
+      ],
+      "settings_id": "settings_combat"
+    }
+  ],
+  "read_set": [
+    {
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "resource_id": "doc_example"
+    },
+    {
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "schema",
+      "resource_id": "sheet_monsters"
+    }
+  ],
+  "reason": null,
+  "request_id": "req_all_operations",
+  "summary": "16종 교환 계약 형식 예제. 실제 적용 계획이 아닙니다.",
+  "warnings": [
+    "독립적인 작업 형태를 한 배열에 담은 fixture이며 실제 적용은 금지합니다."
+  ]
+}

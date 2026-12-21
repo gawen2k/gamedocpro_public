@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "project_id": "proj_history",
+  "sheet_id": "sheet_history",
+  "head_oid": null,
+  "scope": "first_parent",
+  "items": [],
+  "offset": 0,
+  "limit": 20,
+  "scanned_commits": 0,
+  "next_offset": null,
+  "has_more": false,
+  "shallow": false
+}

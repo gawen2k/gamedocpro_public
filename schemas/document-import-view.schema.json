@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DocumentImportCheckpoint": {
+      "additionalProperties": false,
+      "description": "Legacy evidence of the pre-ADR 0111 checkpoint commit; new applies record none.",
+      "properties": {
+        "initial_head_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Initial Head Oid",
+          "type": "string"
+        },
+        "commit_oid": {
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+          "title": "Commit Oid",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "digest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Digest"
+        },
+        "committed": {
+          "const": true,
+          "default": true,
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "verified_at": {
+          "maxLength": 32,
+          "title": "Verified At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "initial_head_oid",
+        "commit_oid",
+        "document_id",
+        "path",
+        "digest",
+        "verified_at"
+      ],
+      "title": "DocumentImportCheckpoint",
+      "type": "object"
+    },
+    "DocumentImportCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "source_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Source Bytes",
+          "type": "integer"
+        },
+        "projected_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Projected Bytes",
+          "type": "integer"
+        },
+        "block_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Block Count",
+          "type": "integer"
+        },
+        "unsupported_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Unsupported Count",
+          "type": "integer"
+        },
+        "changed_blocks": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Changed Blocks",
+          "type": "integer"
+        },
+        "error_count": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_bytes",
+        "projected_bytes",
+        "block_count",
+        "unsupported_count",
+        "changed_blocks",
+        "error_count"
+      ],
+      "title": "DocumentImportCounts",
+      "type": "object"
+    },
+    "DocumentImportIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_utf8",
+            "file_limit",
+            "invalid_metadata",
+            "embedded_id",
+            "unsupported_mode",
+            "target_missing",
+            "identity_conflict",
+            "module_mismatch",
+            "block_set",
+            "duplicate_block",
+            "unissued_block",
+            "reference_missing",
+            "invalid_original",
+            "operation_size",
+            "source_changed"
+          ],
+          "title": "Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "DocumentImportIssue",
+      "type": "object"
+    },
+    "DocumentImportPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "counts": {
+          "$ref": "#/$defs/DocumentImportCounts"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DocumentImportRawPreview"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DocumentImportRawPreview"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reference_coverage": {
+          "const": "supported_only",
+          "default": "supported_only",
+          "title": "Reference Coverage",
+          "type": "string"
+        },
+        "opaque_references_unverified": {
+          "const": true,
+          "default": true,
+          "title": "Opaque References Unverified",
+          "type": "boolean"
+        },
+        "errors": {
+          "items": {
+            "$ref": "#/$defs/DocumentImportIssue"
+          },
+          "maxItems": 100,
+          "title": "Errors",
+          "type": "array"
+        },
+        "errors_truncated": {
+          "title": "Errors Truncated",
+          "type": "boolean"
+        },
+        "read_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Read Digest",
+          "type": "string"
+        },
+        "head_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Head Oid"
+        }
+      },
+      "required": [
+        "digest",
+        "counts",
+        "before",
+        "after",
+        "errors",
+        "errors_truncated",
+        "read_digest",
+        "head_oid"
+      ],
+      "title": "DocumentImportPreview",
+      "type": "object"
+    },
+    "DocumentImportRawPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 8388608,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "excerpt": {
+          "maxLength": 8192,
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "excerpt_truncated": {
+          "title": "Excerpt Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sha256",
+        "size_bytes",
+        "excerpt",
+        "excerpt_truncated"
+      ],
+      "title": "DocumentImportRawPreview",
+      "type": "object"
+    },
+    "ProposalError": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProposalError",
+      "type": "object"
+    },
+    "ProposalReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        },
+        "saved": {
+          "const": true,
+          "default": true,
+          "title": "Saved",
+          "type": "boolean"
+        },
+        "committed": {
+          "title": "Committed",
+          "type": "boolean"
+        },
+        "synced": {
+          "const": false,
+          "default": false,
+          "title": "Synced",
+          "type": "boolean"
+        },
+        "commit_oid": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Commit Oid"
+        }
+      },
+      "required": [
+        "operation_id",
+        "generation",
+        "committed"
+      ],
+      "title": "ProposalReceipt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "id": {
+      "pattern": "^dimport_[a-f0-9]{32}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "source_id": {
+      "pattern": "^idsource_[a-f0-9]{32}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "new",
+        "replace"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "document_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Document Id"
+    },
+    "target_title": {
+      "maxLength": 512,
+      "title": "Target Title",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "invalid",
+        "ready",
+        "no_changes",
+        "applied",
+        "discarded",
+        "conflicted"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "preview_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Preview Digest",
+      "type": "string"
+    },
+    "preview": {
+      "$ref": "#/$defs/DocumentImportPreview"
+    },
+    "created_at": {
+      "maxLength": 32,
+      "title": "Created At",
+      "type": "string"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "maxLength": 32,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finished At"
+    },
+    "revision": {
+      "default": 1,
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "checkpoint_status": {
+      "default": "not_started",
+      "enum": [
+        "not_started",
+        "pending",
+        "recorded"
+      ],
+      "title": "Checkpoint Status",
+      "type": "string"
+    },
+    "checkpoint": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DocumentImportCheckpoint"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "receipt": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProposalReceipt"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProposalError"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "request_id",
+    "source_id",
+    "source_sha256",
+    "mode",
+    "document_id",
+    "target_title",
+    "status",
+    "preview_digest",
+    "preview",
+    "created_at"
+  ],
+  "title": "DocumentImportView",
+  "type": "object"
+}

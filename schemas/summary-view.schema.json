@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ReadSetEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Resource Id",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "block_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Id"
+        },
+        "row_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Id"
+        },
+        "column_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Id"
+        },
+        "kind": {
+          "default": "resource",
+          "enum": [
+            "resource",
+            "block",
+            "row",
+            "schema",
+            "query"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource_id",
+        "digest"
+      ],
+      "title": "ReadSetEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scope": {
+      "default": "project",
+      "enum": [
+        "project",
+        "module"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "module": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Module"
+    },
+    "project_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "missing",
+        "unverified",
+        "fresh",
+        "stale",
+        "partial",
+        "empty"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "markdown": {
+      "title": "Markdown",
+      "type": "string"
+    },
+    "summary_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Summary Digest"
+    },
+    "metadata_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Metadata Digest"
+    },
+    "manifest_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Manifest Digest",
+      "type": "string"
+    },
+    "inventory_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Inventory Digest",
+      "type": "string"
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "empty"
+      ],
+      "title": "Coverage",
+      "type": "string"
+    },
+    "source_count": {
+      "minimum": 0,
+      "title": "Source Count",
+      "type": "integer"
+    },
+    "omitted_count": {
+      "minimum": 0,
+      "title": "Omitted Count",
+      "type": "integer"
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/ReadSetEntry"
+      },
+      "maxItems": 512,
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "modules": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$",
+        "type": "string"
+      },
+      "maxItems": 512,
+      "title": "Modules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "state",
+    "markdown",
+    "summary_digest",
+    "metadata_digest",
+    "manifest_digest",
+    "inventory_digest",
+    "coverage",
+    "source_count",
+    "omitted_count",
+    "dependencies",
+    "modules"
+  ],
+  "title": "SummaryView",
+  "type": "object"
+}

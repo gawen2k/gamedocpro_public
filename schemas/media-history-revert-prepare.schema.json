@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "head_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Head Oid",
+      "type": "string"
+    },
+    "commit_oid": {
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$",
+      "title": "Commit Oid",
+      "type": "string"
+    },
+    "block_id": {
+      "maxLength": 128,
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Block Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "pattern": "^[a-z]+_[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "expected_document_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Expected Document Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "head_oid",
+    "commit_oid",
+    "block_id",
+    "asset_id",
+    "expected_document_digest"
+  ],
+  "title": "MediaHistoryRevertPrepareInput",
+  "type": "object"
+}

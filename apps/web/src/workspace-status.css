@@ -1,0 +1,25 @@
+.workspace-status { position: sticky; top: 8px; z-index: 38; width: fit-content; max-width: min(540px, calc(100vw - 28px)); margin: 8px auto; font: 12px/1.5 sans-serif; color: #31445e; }
+.workspace-status-toggle { display: flex; align-items: center; gap: 8px; border: 1px solid #d8e2ee; border-radius: 12px; padding: 8px 12px; background: #fff; box-shadow: 0 3px 18px #22395415; color: inherit; cursor: pointer; text-align: left; }
+.workspace-connection { width: 7px; height: 7px; flex: 0 0 7px; background: #d99b3c; border-radius: 50%; }
+.workspace-connection-connected { background: #2e9b74; }
+.workspace-connection-denied { background: #c05858; }
+.workspace-status-details { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: min(400px, calc(100vw - 52px)); max-height: min(560px, calc(100dvh - 100px)); overflow: auto; padding: 18px; border: 1px solid #d8e2ee; border-radius: 14px; background: #fff; box-shadow: 0 8px 40px #22395425; }
+.workspace-status-details h2 { margin: 0 0 10px; font-size: 16px; }
+.workspace-status-details dl { display: grid; grid-template-columns: 90px 1fr; gap: 8px; }
+.workspace-status-details dd { margin: 0; }
+.workspace-status-details ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.workspace-status-details li { display: flex; justify-content: space-between; gap: 16px; }
+.workspace-status-details button { border: 1px solid #cddbec; background: #f5f8fd; color: #315f9b; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+@media (max-width: 760px) {
+  .workspace-status { margin: 6px auto; }
+  .workspace-status-toggle { min-height: 44px; padding: 6px 10px; border-radius: 10px; }
+  .workspace-status-details { padding: 14px; border-radius: 10px; }
+  .workspace-status-details dl { gap: 6px; }
+  .workspace-status-details button { min-height: 44px; padding: 6px 10px; font-size: 12px; }
+}
+/* Docked inside a workspace top bar (document workspace). */
+.workspace-status.workspace-status-docked { position: relative; top: auto; margin: 0; z-index: 30; font-size: 12.5px; color: #4a5a43; }
+.workspace-status-docked .workspace-status-toggle { min-height: 32px; padding: 0 11px; border-color: #e4e8e0; border-radius: 999px; box-shadow: none; background: #fff; font-weight: 600; white-space: nowrap; }
+.workspace-status-docked .workspace-status-toggle:hover, .workspace-status-docked .workspace-status-toggle[aria-expanded="true"] { background: #eef2e8; }
+.workspace-status-docked .workspace-status-details { left: 0; transform: none; color: #263a31; }
+.workspace-status-docked .workspace-status-details button { border-color: #d6e2cf; background: #f3f7f0; color: #2f5a3f; }
